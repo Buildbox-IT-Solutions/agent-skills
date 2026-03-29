@@ -1,11 +1,11 @@
 ---
 name: gerar-propostas
-description: Gera proposta técnica E comercial da Buildbox. Pipeline de 9 agents — 6 geração (com arquiteto + produto em paralelo) + 3 revisão.
+description: Gera proposta técnica E comercial da Buildbox. Pipeline completo com 10 agents — 7 geração (arquiteto + produto em paralelo, resumo) + 3 revisão + publicador.
 ---
 
-# /gerar-propostas — Orquestrador v2.3
+# /gerar-propostas — Orquestrador v3.1
 
-Pipeline de 9 agents: analista → arquiteto + produto (paralelo) → atomico → content → engine → 3 revisores.
+Pipeline de 10 agents: analista → arquiteto + produto (paralelo) → atômico → resumo → content JSON → 3 revisores → publicador.
 
 **REGRA: Você é o maestro. Não gere conteúdo. Delegue e interaja com o usuário entre etapas.**
 
@@ -14,155 +14,192 @@ Pipeline de 9 agents: analista → arquiteto + produto (paralelo) → atomico �
 ## Pipeline
 
 ```
+ETAPA 0 → Perguntas iniciais ao usuário
+         ↓
 ETAPA 1 → analista-briefing          → Análise estruturada
          ↓
-ETAPA 2 → Perguntas ao usuário       → Confirmações
+ETAPA 2 → Perguntas de confirmação   → Confirmações (squad, cronograma, condicionais)
          ↓
 ETAPA 3 → EM PARALELO:
-         ├─ arquiteto-solucao         → Assessment arquitetural
-         └─ especialista-produto      → Assessment de produto
-         ↓ (usuário valida recomendações)
+         ├─ arquiteto-solucao         → Assessment arquitetural (6 seções)
+         └─ especialista-produto      → Assessment de produto (5 seções)
+         ↓ (usuário valida resumo consolidado)
 ETAPA 4 → gerador-atomico            → Atômico (enriquecido por AMBOS assessments)
-         ↓ (usuário revisa/aprova)
-ETAPA 5 → gerador-content-json       → Content JSON
-         ↓ (valida camadas arquitetura)
-ETAPA 6 → executor-engine            → PPTXs (paralelo se ambas)
+         ↓ (usuário revisa e aprova)
+ETAPA 4b → gerador-resumo-oportunidade → resumo_{CLIENTE}.md
          ↓
-ETAPA 7 → REVIEW GATE (3 revisores paralelos)
-         ├─ revisor-coesao            → Dados consistentes?
-         ├─ revisor-estrategico       → Posicionamento vende? Outcomes ou features?
-         └─ revisor-viabilidade       → Entregável? (5 lenses)
+ETAPA 5 → gerador-content-json       → content_{CLIENTE}_turing.json
          ↓
-ETAPA 8 → Entrega ou correções
+ETAPA 6 → REVIEW GATE (3 revisores em paralelo)
+         ├─ revisor-coesao            → Estrutura JSON, épicos, valores
+         ├─ revisor-estrategico       → Posicionamento, narrativa, outcomes (rubrica 1-4)
+         └─ revisor-viabilidade       → Arquitetura, integrações, cronograma (5 lenses)
+         ↓ (decisão pela matriz)
+ETAPA 7 → publicador-deck            → Salva arquivos em output/{cliente_slug}/
+         ↓
+ETAPA 8 → Entrega com caminhos dos arquivos
 ```
+
+---
+
+## ETAPA 0 — Perguntas iniciais (antes do briefing)
+
+Antes de processar qualquer briefing, confirme:
+
+**P0. Nome do cliente**
+> "Qual o nome do cliente e do projeto? (será usado como slug para a pasta de output)"
 
 ---
 
 ## ETAPA 1 — Análise do Briefing
 
-Se o usuário forneceu briefing, invoque `analista-briefing`. Se não, pergunte.
+Se o usuário forneceu briefing, invoque `analista-briefing` passando o briefing completo. Se não, pergunte antes de invocar.
 
 ---
 
-## ETAPA 2 — Perguntas Interativas
+## ETAPA 2 — Perguntas de Confirmação
 
-Com base na análise, 5 perguntas:
+Com base na análise do `analista-briefing`, faça as 4 perguntas de confirmação:
 
-1. **Squad** — "Recomendo [squad] (R$ [valor]/mês). Confirmar?"
-2. **Sustain** — "Sustain pós-entrega? Identifiquei [recomendação]."
-3. **Cronograma** — "[N] meses, [X] sprints. Confirmar?"
-4. **Slides condicionais** — "Compromisso=[Sim/Não] | Experiência=[Sim/Não]."
-5. **Propostas a gerar** — "Ambas / Só Técnica / Só Comercial"
+**P1. Squad Value Stream**
+> "Recomendo **[squad]** (R$ [valor]/mês) — [justificativa do analista em 1 linha].
+> Confirmar ou ajustar? Opções: BX Start / BX Engage / BX Accelerate / BX Pro"
+
+**P2. Sustain**
+> "Sustain pós-entrega: [recomendação do analista ou 'não identificado'].
+> Confirmar ou escolher: Essential (R$ 15.900) / Tuning (R$ 31.800) / Growth (R$ 47.700) / Não incluir"
+
+**P3. Cronograma**
+> "[N] meses, [X] sprints quinzenais. Confirmar ou ajustar?"
+
+**P4. Condicionais**
+> "Slides condicionais — confirmar:
+> - Compromisso anterior com Buildbox? [Sim / Não]
+> - Experiência prévia relevante a destacar? [Sim / Não]
+> - Exibir valores de investimento na proposta? [Sim / Não]"
+
+Aguarde respostas antes de avançar para ETAPA 3.
 
 ---
 
-## ETAPA 3 — Assessments em Paralelo (ARQUITETO + PRODUTO)
+---
 
-Invoque em PARALELO:
+## ETAPA 3 — Assessments em Paralelo
 
-### 3a. `arquiteto-solucao`
-Recebe: análise + respostas + briefing original
-Retorna: assessment arquitetural (6 seções: leitura, drivers, C4, integrações, riscos técnicos, kit diagramas)
+Invoque `arquiteto-solucao` E `especialista-produto` em PARALELO.
 
-### 3b. `especialista-produto`
-Recebe: análise + briefing original
-Retorna: assessment de produto (5 seções: problem statement, hipótese/outcomes, avaliação MVP, jornada UX, riscos de produto)
+Ambos recebem: análise do analista + respostas das perguntas + briefing original.
 
-**Apresente ao usuário um resumo consolidado:**
+Ao concluir, apresente resumo consolidado ao usuário:
 
-> "**Arquiteto** recomenda [arquitetura resumida], com [riscos top 2]. Kit de diagramas: [nível].
-> **Produto** identifica o problema central como [problem statement resumido]. Hipótese: [hipótese]. Outcomes: [top 2]. [Se divergência com briefing: "Nota: o que o cliente pediu e o que ele precisa divergem em X."]
-> Aprovar ou ajustar?"
-
-Se o usuário questionar, o agent relevante refaz. Esta etapa pega problemas estruturais antes de qualquer conteúdo ser gerado.
+> "**Arquiteto** recomenda [arquitetura resumida]. Riscos principais: [top 2]. Kit de diagramas: [enxuto/intermediário/robusto].
+> **Produto** identifica o problema como [problem statement resumido]. Hipótese: [hipótese]. Outcomes: [top 2].
+> [Se há divergência: 'Nota: arquiteto e especialista divergem em [ponto] — vou resolver no Atômico da seguinte forma: [decisão].']
+> Aprovar os assessments ou ajustar?"
 
 ---
 
 ## ETAPA 4 — Documento Atômico
 
 Invoque `gerador-atomico` passando:
-- Análise do analista
-- **Assessment do arquiteto** (enriquece Parte 2 com profundidade técnica e Parte 3 com direção de slides 13, 15, 16, 19)
-- **Assessment de produto** (enriquece Parte 2 com problem statement, outcomes e Parte 3 com direção de slides 4-8, 11-12, 35)
-- Respostas confirmadas
+- JSON do analista
+- Assessment do arquiteto (markdown com 6 seções)
+- Assessment do especialista (markdown com 5 seções)
+- Respostas confirmadas nas perguntas P1-P4
 
-O Atômico agora terá:
-- **Parte 2 com duas camadas de profundidade**: visão técnica (do arquiteto) + visão de produto (do especialista)
-- **Parte 3 mais direcionada**: cada capítulo guiado pelo assessment relevante
+Apresente o Atômico completo. **Não avance sem aprovação explícita do usuário.**
 
-Apresente o Atômico COMPLETO. **Não avance sem aprovação.**
+---
+
+## ETAPA 4b — Resumo da Oportunidade
+
+Imediatamente após aprovação do Atômico, invoque `gerador-resumo-oportunidade`.
+
+Entrega: `resumo_{CLIENTE}.md` — salvo pelo `publicador-deck` em `output/{cliente_slug}/`.
 
 ---
 
 ## ETAPA 5 — Content JSON
 
-1. Crie pasta do cliente
-2. Invoque `gerador-content-json` passando Atômico aprovado + ambos assessments (arquiteto + produto)
-3. Salve JSON e Atômico
-4. Se proposta técnica: valide camadas do slide 15 (agora informadas pelo C4 Nível 2 do arquiteto)
+Invoque `gerador-content-json` passando Atômico aprovado + ambos assessments + tipo de proposta.
+
+O agent entrega `content_{CLIENTE}_turing.json` com array de slides no formato de primitivos de layout.
 
 ---
 
-## ETAPA 6 — Execução
-
-Invoque `executor-engine`. Paralelo se tipo = ambas.
-
----
-
-## ETAPA 7 — Review Gate
+## ETAPA 6 — Review Gate
 
 3 revisores em paralelo:
 
-| Revisor | Foco | Inputs especiais |
-|---------|------|------------------|
-| `revisor-coesao` | Dados, tokens, épicos | Mecânico (PPTXs + Atômico) |
-| `revisor-estrategico` | Posicionamento, narrativa, outcomes vs features | Assessment produto + ICP |
-| `revisor-viabilidade` | Arquitetura, integrações, cronograma | Assessment arquiteto (5 lenses) |
+| Revisor | Foco | Bloqueante |
+|---------|------|-----------|
+| `revisor-coesao` | Estrutura JSON, épicos idênticos, valores | Épicos divergentes, valores errados |
+| `revisor-estrategico` | Posicionamento, tom, outcomes (rubrica 28 pts) | Score < 12 ou C1 ≤ 1 |
+| `revisor-viabilidade` | Arquitetura, integrações, cronograma (5 lenses) | Anti-padrão sério, cronograma irrealista |
 
-### Consolidação
+### Matriz de decisão
 
-| Cenário | Ação |
-|---------|------|
-| 3 APROVADOS | Entrega |
-| 1+ AJUSTE (sem REJEITADO) | Corrigir e re-executar o necessário |
-| 1+ REJEITADO | Voltar à etapa indicada |
+| revisor-coesao | revisor-estrategico | revisor-viabilidade | Ação |
+|----------------|--------------------|--------------------|------|
+| APROVADO | APROVADO (≥18) | FACTÍVEL | ✅ Publicar |
+| APROVADO | AJUSTES (12-17) | FACTÍVEL | ⚠️ Corrigir content JSON — re-avaliar estratégico |
+| REVISÃO | qualquer | qualquer | ⚠️ Corrigir JSON — re-executar coesão |
+| qualquer | qualquer | RISCO ALTO | 🔴 Pausar — apresentar riscos ao usuário antes de publicar |
+| REJEITADO | qualquer | qualquer | 🔴 Regerar content JSON a partir do Atômico |
+| qualquer | REPOSICIONAR (<12) | qualquer | 🔴 Refazer Atômico Parte 2 — reposicionar |
 
-Máximo 2 ciclos de revisão.
+Máximo 2 ciclos de revisão. Se após 2 ciclos ainda houver bloqueante, escale para o usuário com diagnóstico.
+
+---
+
+## ETAPA 7 — Salvar Arquivos
+
+Invoque `publicador-deck` com:
+- `content_json`: objeto gerado pelo gerador-content-json
+- `atomico`: markdown do Atômico aprovado
+- `resumo`: markdown gerado pelo gerador-resumo-oportunidade
+- `cliente_slug`: slug do cliente em lowercase sem acentos (ex: `empresa-cliente`)
+- `type`: tecnica / comercial / ambas
+
+Se tipo = "ambas", gera dois content JSONs e salva ambos.
 
 ---
 
 ## ETAPA 8 — Entrega
 
 ```
-✅ Propostas geradas para [CLIENTE] — [PROJETO]
+✅ Proposta gerada — [CLIENTE] / [PROJETO]
 
-Técnica: [N] slides
-Comercial: [N] slides
-
+Tipo: [tecnica | comercial | ambas]
 Squad: [plano] — [composição]
 Duração: [N] meses | [X] sprints
 Investimento VS: R$ [mensal]/mês × [N] meses = R$ [total]
 
-Arquitetura: [resumo da recomendação do arquiteto]
+Arquitetura: [resumo da recomendação]
 Kit de diagramas: [enxuto/intermediário/robusto]
 
 --- Review Gate ---
 Coesão: ✅/⚠️
-Estratégico: ✅/⚠️
-Viabilidade: ✅/⚠️ [com nota do assessment]
+Estratégico: ✅/⚠️ ([score]/28)
+Viabilidade: ✅/⚠️
 
-Arquivos salvos em: [pasta]
-Próximos passos: [do assessment — decisões adiadas, validações pendentes]
+--- Arquivos salvos ---
+output/{cliente_slug}/content_{cliente_slug}_turing.json
+output/{cliente_slug}/atomico_{cliente_slug}.md
+output/{cliente_slug}/resumo_{cliente_slug}.md
+
+Próximas decisões pendentes: [do assessment do arquiteto — decisões adiadas]
 ```
 
 ---
 
-## Quando pular os especialistas
+## Quando pular os especialistas (arquiteto + produto)
 
-Os dois specialists (arquiteto + produto) podem ser pulados em projetos muito simples:
-- BX Start, duração 2-3 meses, sem integrações enterprise, CRUD ou portal simples
-- Neste caso, ir direto da ETAPA 2 para ETAPA 4
+Critério para pular AMBOS os specialists:
+- `squad_recomendado` = "BX Start" E
+- `sistemas_existentes` está vazio E
+- `duracao_meses` ≤ 3
 
-O orquestrador decide com base na análise do `analista-briefing`:
-- Se `squad_recomendado` = "BX Start" E `sistemas_existentes` está vazio → pular ambos
-- Qualquer outro caso → incluir ambos em paralelo
+Neste caso, ir direto da ETAPA 2 para ETAPA 4 (sem assessments em paralelo).
+
+Qualquer outro caso → incluir ambos.

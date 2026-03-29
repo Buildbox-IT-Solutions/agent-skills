@@ -1,127 +1,147 @@
-# Buildbox — Pipeline de Geração de Propostas v2
-**Versão:** 2.0 | **Atualizado:** Março de 2026
+# Buildbox — Pipeline de Geração de Propostas v3.1
+**Versão:** 3.1 | **Atualizado:** Março de 2026
 
-Este documento descreve o pipeline de geração de propostas usando 4 agents especializados e o motor determinístico `buildbox_engine_v4.py`.
+Este documento descreve o pipeline de geração de propostas usando agents especializados e publicação no sistema Turing via API REST.
 
 > **REGRA FUNDAMENTAL:** O pipeline é orquestrado pelos commands (`/gerar-propostas`, etc.) que delegam para agents. Cada agent opera com contexto isolado. Nunca pule etapas nem misture responsabilidades entre agents.
 
 ---
 
-## O Pipeline — 4 Agents + Orquestrador
+## O Pipeline
 
 ```
 COMMAND (orquestrador)
   │
+  ├─ ETAPA 0: Pergunta nome do cliente/projeto ao usuário
+  │
   ├─ AGENT: analista-briefing
   │    Input:  briefing / RFP / transcrição
   │    Output: JSON estruturado com análise
-  │    Skill:  intelligence.md
   │
-  ├─ INTERAÇÃO: Perguntas ao usuário (squad, sustain, cronograma, condicionais)
+  ├─ INTERAÇÃO: Perguntas P1-P4 (squad, sustain, cronograma, condicionais)
+  │
+  ├─ AGENTS (paralelo): arquiteto-solucao + especialista-produto
+  │    Input:  JSON do analista + briefing original
+  │    Output: Assessments em markdown (headings canônicos)
+  │
+  ├─ INTERAÇÃO: Usuário valida resumo consolidado dos assessments
   │
   ├─ AGENT: gerador-atomico
-  │    Input:  JSON do analista + respostas confirmadas
+  │    Input:  JSON do analista + assessments + respostas confirmadas
   │    Output: Documento Atômico (Partes 1, 2, 3)
-  │    Skill:  intelligence.md
   │
-  ├─ INTERAÇÃO: Usuário revisa e aprova Atômico
+  ├─ INTERAÇÃO: Usuário aprova Atômico
+  │
+  ├─ AGENT: gerador-resumo-oportunidade
+  │    Input:  Atômico aprovado + assessments
+  │    Output: resumo_{CLIENTE}.md (YAML frontmatter + corpo markdown)
   │
   ├─ AGENT: gerador-content-json
-  │    Input:  Atômico aprovado + tipo de proposta
-  │    Output: content_{CLIENTE}_v4.json
-  │    Skill:  SKILL.md (schema de tokens)
+  │    Input:  Atômico aprovado + ambos assessments + tipo
+  │    Output: content_{CLIENTE}_turing.json (array de slides com layouts)
   │
-  ├─ INTERAÇÃO: Usuário valida camadas do diagrama de arquitetura
+  ├─ REVIEW GATE (paralelo): revisor-coesao + revisor-estrategico + revisor-viabilidade
+  │    Input:  content JSON + Atômico
+  │    Output: relatórios de aprovação/revisão
   │
-  ├─ AGENT: executor-engine
-  │    Input:  content JSON + caminhos de saída
-  │    Output: PPTXs validados
-  │    Tools:  Bash (engine Python)
+  ├─ AGENT: publicador-deck
+  │    Input:  content JSON + Atômico + resumo + cliente_slug + type
+  │    Output: arquivos salvos em output/{cliente_slug}/
   │
-  └─ ENTREGA: PPTXs + resumo ao usuário
+  └─ ENTREGA: caminhos dos arquivos ao usuário
 ```
-
-### Por que agents isolados?
-
-1. **Contexto limpo**: Cada agent entra sem o acúmulo das etapas anteriores. O `executor-engine` não carrega o Atômico inteiro no contexto — só precisa do JSON e dos caminhos.
-
-2. **Qualidade consistente**: O `gerador-content-json` foca exclusivamente em preencher tokens. Não precisa se preocupar com análise de briefing ou execução de engine.
-
-3. **Reuso**: O `analista-briefing` pode ser usado sozinho pra analisar um briefing sem gerar proposta. O `executor-engine` pode re-executar com um JSON corrigido sem refazer tudo.
-
-4. **Paralelismo futuro**: Técnica e comercial podem ser geradas em paralelo pelo `executor-engine` (dois sub-agents simultâneos).
 
 ---
 
 ## Responsabilidades de cada Agent
 
 ### analista-briefing
+- Lê o briefing e extrai: cliente, projeto, dor principal, stack, épicos, squad recomendado, cronograma, flags condicionais, premissas implícitas
+- Separa output em JSON estruturado + seção de pontos a confirmar
+- **Não gera conteúdo de proposta**
 
-Lê o briefing e extrai:
-- Cliente, Projeto, tipo de demanda
-- Dor principal e dores secundárias
-- Stack tecnológico (termos exatos do cliente)
-- Épicos identificados com nomes canônicos
-- Recomendação de squad e justificativa
-- Recomendação de cronograma (meses + sprints)
-- Flags condicionais (sustain, compromisso, experiência prévia)
+### arquiteto-solucao
+- Análise técnica profunda com headings canônicos (Seções 1-6)
+- Valida e pode ajustar épicos do analista
+- Detalha integrações, riscos e kit de diagramas
+- Documenta divergências com `especialista-produto` em `## DIVERGÊNCIA`
 
-**Não gera conteúdo de proposta.** Apenas estrutura fatos.
+### especialista-produto
+- Análise de produto com headings canônicos (Seções 1-5)
+- Problem statement, hipótese, outcomes mensuráveis, jornada UX, riscos de produto
+- Documenta divergências com `arquiteto-solucao` em `## DIVERGÊNCIA`
 
 ### gerador-atomico
-
-Recebe a análise + respostas confirmadas e produz o Documento Atômico:
-
-- **Parte 1** — Registro de Fatos Canônicos (dados imutáveis)
-- **Parte 2** — Análise Estratégica (posicionamento, mensagens-chave, tom)
-- **Parte 3** — Narrativa por Seção (direção de cada capítulo)
-
-**O Atômico é a fonte única de verdade.** Todo conteúdo gerado depois deriva dele.
+- Integra 3 inputs (analista + arquiteto + especialista)
+- Resolve divergências entre assessments com protocolo definido
+- Produz fonte única de verdade (Partes 1, 2, 3)
+- **O Atômico é imutável após aprovação**
 
 ### gerador-content-json
+- Transforma Atômico em `content_{CLIENTE}_turing.json`
+- Formato: `{ type, briefing.conditional, slides: [{key, layout, data}] }`
+- Layouts disponíveis: `cover | bullets | text | two_col | timeline | squad | investment | closing`
+- Garante coesão: épicos idênticos entre slide de lista e tags dos sprints
 
-Transforma o Atômico em tokens preenchidos:
+### revisor-coesao
+- Valida JSON diretamente (sem PPTX)
+- Verifica: estrutura de slides, épicos × sprints, valores numéricos, conditional fields
+- Bloqueante: épicos divergentes, valores errados, campos obrigatórios ausentes
 
-- Consulta a spec do tipo de proposta para saber quais tokens existem
-- Preenche cada token respeitando o formato esperado
-- Garante coesão: épicos idênticos entre slide 16 e slide 34, valores consistentes entre técnica e comercial
-- Valida internamente antes de entregar
+### revisor-estrategico
+- Rubrica 1-4 por critério, 28 pontos total
+- Aprovação: ≥18 / Ajustes: 12-17 / Reposicionar: <12
+- Sugestões no formato "Substituir X por Y — motivo"
 
-### executor-engine
+### revisor-viabilidade
+- 5 lenses: arquitetura, integrações, cronograma, time, operação
+- Baseline: BX Start ≤ 4m / BX Engage 4-6m / BX Accelerate 6-12m
+- Top 3 recomendações específicas e acionáveis
 
-Executa a infraestrutura Python:
+### gerador-resumo-oportunidade
+- Ativado logo após aprovação do Atômico, antes do gerador-content-json
+- Produz `resumo_{CLIENTE}.md` com YAML frontmatter + corpo markdown
+- Frontmatter: `cliente, projeto, slug, data_proposta, setor, tipo_demanda, squad, duracao_meses, investimento_mensal, investimento_total, decisor, epicos[], tags[], status`
+- Status inicial sempre `proposta_gerada`; atualizado manualmente ao longo do ciclo de vida
 
-1. Setup da pasta do cliente (`setup_cliente.py`)
-2. Engine de geração (`buildbox_engine_v4.py`)
-3. Diagrama de arquitetura (`draw_architecture.py`)
-4. Validação de tokens não substituídos
-5. Correção automática (até 2 tentativas)
-6. Relatório de execução
+### publicador-deck
+- Salva todos os artefatos em `output/{cliente_slug}/`:
+  - `content_{cliente_slug}_turing.json` — input para o Turing
+  - `atomico_{cliente_slug}.md` — fonte única de verdade
+  - `resumo_{cliente_slug}.md` — brief da oportunidade
+- Não faz chamadas de API — apenas persiste os arquivos localmente
 
 ---
 
 ## Regras de Coesão (aplicam-se a todos os agents)
 
 ### Regra 1 — Fonte única de verdade
-Todo fato é definido UMA VEZ no Atômico. Slides puxam do Atômico — nunca criam fatos novos.
+Todo fato é definido UMA VEZ no Atômico. Content JSON deriva do Atômico — nunca cria fatos novos.
+> **Validado por:** `revisor-coesao`
 
 ### Regra 2 — Terminologia canônica
 Nome de sistema/épico/stack definido no Atômico aparece idêntico em todos os slides.
+> **Validado por:** `revisor-coesao`
 
 ### Regra 3 — Épicos imutáveis
-Lista de épicos do Atômico aparece idêntica em slide 16 (Épicos), slides de Sprint (34), slide 48 (Squad), slide 34_comercial (Squad Card).
+`items[]` do slide de lista de épicos = `tags[]` de todos os entries de timeline. Nenhum sinônimo.
+> **Validado por:** `revisor-coesao`
 
 ### Regra 4 — Sprints referenciam épicos pelo nome exato
-Nenhum sinônimo, abreviação ou reformulação.
+Nenhum sinônimo, abreviação ou reformulação nos `tags[]` da timeline.
+> **Validado por:** `revisor-coesao`
 
 ### Regra 5 — Valores numéricos consistentes
-Meses, sprints, investimento idênticos entre Técnica e Comercial.
+Investimento mensal × duração = total. Idênticos entre técnica e comercial se ambas geradas.
+> **Validado por:** `revisor-coesao`
 
 ### Regra 6 — Mensagens-chave resgatadas
-Considerações Finais reforça mensagens do Atômico — nunca cria mensagens novas.
+Slide de key_messages resgata mensagens do Atômico Parte 2 — nunca cria mensagens novas.
+> **Validado por:** `revisor-estrategico`
 
-### Regra 7 — Premissas idênticas
-Técnica (slide 33) e Comercial (slide 42) têm as mesmas premissas em conteúdo.
+### Regra 7 — Premissas consistentes
+Técnica e comercial derivam das mesmas premissas do Atômico.
+> **Validado por:** `revisor-viabilidade`
 
 ---
 
@@ -144,45 +164,38 @@ Técnica (slide 33) e Comercial (slide 42) têm as mesmas premissas em conteúdo
 | Tuning | R$ 31.800,00 | 35 | 4h |
 | Growth | R$ 47.700,00 | 65 | 2h |
 
-Cálculo: `valor_mensal × duração_meses`.
-BX Pro: "A definir — Gate de Viabilidade em andamento".
-
 ---
 
-## Checklist de Qualidade — Antes de entregar qualquer proposta
+## Checklist de Qualidade — Antes de salvar qualquer proposta
 
-- [ ] Todo épico mencionado existe na lista canônica do Atômico?
-- [ ] Todo sprint referencia épicos pelos nomes exatos?
-- [ ] A composição do time é idêntica entre Técnica e Comercial?
-- [ ] Os valores de investimento são idênticos entre Técnica e Comercial?
-- [ ] As premissas são consistentes entre Técnica e Comercial?
-- [ ] O tom é coerente com a calibração definida no Atômico?
-- [ ] As mensagens de Considerações Finais resgatam as mensagens-chave?
-- [ ] Nenhum slide cria informação nova que contradiga o Atômico?
-- [ ] A terminologia é consistente (mesmos nomes para mesmos conceitos)?
-- [ ] Os slides condicionais foram incluídos/excluídos conforme as flags?
-- [ ] Zero tokens não substituídos nos PPTXs gerados?
+- [ ] Atômico foi aprovado explicitamente pelo usuário?
+- [ ] `resumo_{CLIENTE}.md` gerado com frontmatter YAML completo?
+- [ ] Todo épico da lista aparece em ao menos uma entry de timeline?
+- [ ] Todos os `tags[]` existem na lista canônica de épicos?
+- [ ] Valores de investimento idênticos entre técnica e comercial (se ambas)?
+- [ ] `briefing.conditional` tem os 3 campos booleanos?
+- [ ] Slide `closing` tem ao menos 2 próximos passos?
+- [ ] Tom é coerente com o tipo de decisor definido no Atômico?
+- [ ] Slides de key_messages resgatam (não criam) mensagens do Atômico?
+- [ ] Review gate: coesão ✅ + estratégico ≥18 + viabilidade factível?
+- [ ] Pasta `output/{cliente_slug}/` criada com os 3 arquivos?
 
 ---
 
 ## Erros Comuns e Soluções
 
-### Tokens não substituídos no output
-**Causa:** Chave no content JSON não bate com token no template.
-**Solução:** Verificar token exato no spec. Chave deve ser IDÊNTICA: `"[BULLET_1]"`, não `"bullet_1"`.
+### Pasta de output não criada
+**Causa:** `publicador-deck` não criou `output/{cliente_slug}/`.
+**Solução:** Verificar se o `cliente_slug` foi passado corretamente (lowercase, sem acentos, sem espaços).
 
-### Output muito menor que o template
-**Causa:** Uso de python-pptx em vez do engine XML.
-**Solução:** Sempre usar `buildbox_engine_v4.py`, nunca python-pptx.
+### Épicos divergentes no revisor-coesao
+**Causa:** `tags[]` da timeline tem nome diferente do `items[]` de épicos.
+**Solução:** Copiar nomes literalmente da lista canônica do Atômico — sem sinônimos.
 
-### Slide 34 não duplicado
-**Causa:** Array `"sprints"` ausente ou vazio.
-**Solução:** Chave `"34"` deve ter `{ "sprints": [...] }` com pelo menos 1 objeto.
+### Atômico sem resolução de divergência
+**Causa:** Assessments conflitam e `gerador-atomico` não aplicou o protocolo.
+**Solução:** Relembrar o agent do protocolo: arquitetura → segue arquiteto; escopo → segue especialista; ambíguo → apresentar ao usuário.
 
-### Sprint tokens não substituídos
-**Causa:** Chaves sem colchetes no array de sprints.
-**Solução:** Usar `"[SPRINT_TITULO]"`, não `"titulo"`.
-
-### Squad tokens não substituídos
-**Causa:** Chave sem colchetes ou slide errado.
-**Solução:** Técnica usa `"48"` e `"49"`. Comercial usa `"34_comercial"` e `"36_comercial"`.
+### resumo_{CLIENTE}.md com campos em branco
+**Causa:** Informação não estava no briefing ou no Atômico.
+**Solução:** Preencher `"A CONFIRMAR"` no campo — nunca inventar. Atualizar manualmente após confirmação com o cliente.

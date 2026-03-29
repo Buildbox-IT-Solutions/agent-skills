@@ -66,7 +66,7 @@
 ## ROADMAP MACRO
 
 > Os nomes dos épicos abaixo serão CANÔNICOS — aparecerão idênticos
-> nos slides de Épicos (slide 16) e em todos os cartões de Sprint (slide 34).
+> no slide de épicos e em todos os cartões de sprint.
 > Não use sinônimos depois de definido aqui.
 
 ### Épicos do Projeto
@@ -109,8 +109,8 @@
 ---
 
 ## SLIDES CONDICIONAIS
-- Incluir slide **Compromisso de Parceria** (slide 64)? [ ] Sim  [ ] Não
-- Incluir slide **Experiência Prévia** (slides 57-58)?  [ ] Sim  [ ] Não
+- Incluir slide **Compromisso de Parceria**? [ ] Sim  [ ] Não
+- Incluir slide **Experiência Prévia**?      [ ] Sim  [ ] Não
   - Se sim, projeto anterior: ___ / ano: ___
 
 ---
