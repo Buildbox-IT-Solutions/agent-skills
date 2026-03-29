@@ -1,0 +1,161 @@
+{
+  "_meta": {
+    "versao": "1.0",
+    "tipo": "proposta_executiva",
+    "template_fonte": "Proposta Técnica - Template.pptx",
+    "total_slides": 12,
+    "descricao": "Deck executivo condensado — narrativa de negócio para primeiras reuniões ou apresentações a C-levels e comitês. Seleciona slides de alto impacto da proposta técnica e adapta o tom ao perfil do decisor.",
+    "status_possiveis": {
+      "FIXO": "Copia o slide do template sem nenhuma alteração",
+      "MODIFICAR": "Copia o slide e preenche os placeholders listados",
+      "CONDICIONAL": "Incluído ou excluído conforme a condição"
+    }
+  },
+  "perfis_decisor": {
+    "CTO_VP": {
+      "id": "CTO / VP Tecnologia",
+      "tom": "Técnico-executivo. Referenciar stack, arquitetura e entregáveis mensuráveis. Pode usar siglas técnicas com contexto.",
+      "enfase": ["arquitetura", "squad sênior", "governança técnica", "qualidade de entrega"]
+    },
+    "CEO_CFO": {
+      "id": "CEO / CFO",
+      "tom": "Negócio + ROI. Evitar siglas técnicas. Focar em risco reduzido, velocidade, custo de não agir e retorno esperado.",
+      "enfase": ["risco mitigado", "prazo e previsibilidade", "valor de negócio", "ROI estimado"]
+    },
+    "COMITE_MISTO": {
+      "id": "Comitê misto",
+      "tom": "Equilibrado. Evidência técnica na arquitetura, linguagem de valor no investimento. Slides duplos onde possível.",
+      "enfase": ["visão técnica e de negócio", "clareza de escopo", "roadmap de valor"]
+    },
+    "BOARD": {
+      "id": "Conselho / Board",
+      "tom": "Estratégico. Problema de escala de negócio, visão de futuro. Sem operacional. Slides 5 e 6 com impacto estratégico.",
+      "enfase": ["transformação digital", "posicionamento competitivo", "visão de longo prazo"]
+    }
+  },
+  "secoes": [
+    {
+      "id": "abertura",
+      "nome": "Abertura",
+      "slides": [3, 4],
+      "instrucao_secao": "Primeiros 90 segundos. Capa impactante e slide institucional ultra-resumido. O decisor deve saber imediatamente: quem somos e por que estamos aqui."
+    },
+    {
+      "id": "contexto_e_dor",
+      "nome": "Contexto e Dor",
+      "slides": [5, 6],
+      "instrucao_secao": "O coração do deck executivo. Demonstrar que entendemos o problema do cliente melhor que qualquer outro fornecedor. Usar linguagem do cliente, não jargão de fornecedor. Slide 5 = contexto, Slide 6 = dor específica."
+    },
+    {
+      "id": "solucao_e_diferenciais",
+      "nome": "Solução e Diferenciais",
+      "slides": [8, 9],
+      "instrucao_secao": "Nossa resposta ao problema. Slide 8 = visão de solução (sem mergulhar em arquitetura técnica). Slide 9 = por que a Buildbox — diferenciais relevantes para ESTE cliente neste contexto."
+    },
+    {
+      "id": "escopo_e_arquitetura",
+      "nome": "Escopo e Arquitetura Macro",
+      "slides": [15, 16],
+      "instrucao_secao": "Prova de que temos um plano concreto. Slide 15 = arquitetura em camadas (visual, não textual). Slide 16 = épicos/entregas com nomes CANÔNICOS — exatamente os mesmos que serão usados nos sprints se a proposta avançar."
+    },
+    {
+      "id": "roadmap_e_squad",
+      "nome": "Roadmap e Squad",
+      "slides": [32, 33, 35],
+      "instrucao_secao": "Clareza de cronograma e equipe. Slide 32 = visão macro de meses/sprints. Slide 33 = squad proposto (incluso apenas se investimento confirmado para exibição). Slide 35 = evolução do valor entregue sprint a sprint."
+    },
+    {
+      "id": "fechamento",
+      "nome": "Fechamento e Próximos Passos",
+      "slides": [62],
+      "instrucao_secao": "Proposta de próximo passo de baixo risco e alta clareza. Ex: alinhamento de premissas, kickoff discovery, assinatura. Deve ser específico (data, responsável). Remover qualquer ambiguidade sobre o que acontece depois."
+    }
+  ],
+  "slides": {
+    "3": {
+      "numero": 3,
+      "status": "MODIFICAR",
+      "nome": "Capa",
+      "tokens": ["[CLIENTE]", "[PROJETO]", "[MES_ANO]"],
+      "instrucao": "Capa limpa com nome do cliente, projeto e data. Deck Executivo não tem subtítulo técnico — usar 'Apresentação Executiva' ou 'Proposta de Parceria'."
+    },
+    "4": {
+      "numero": 4,
+      "status": "MODIFICAR",
+      "nome": "Quem é a Buildbox",
+      "tokens": ["[BULLET_1]", "[BULLET_2]", "[BULLET_3]", "[BULLET_4]", "[BULLET_5]"],
+      "instrucao": "Versão ultra-condensada: 3-4 bullets de alto impacto. Foco em: anos de mercado, projetos críticos, setores atendidos, diferenciais. Adaptar os bullets ao perfil do decisor: CTO/VP → competência técnica; CEO/CFO → resultado de negócio."
+    },
+    "5": {
+      "numero": 5,
+      "status": "MODIFICAR",
+      "nome": "Nosso entendimento do contexto",
+      "tokens": ["[CONTEXTO_TITULO]", "[BULLET_1]", "[BULLET_2]", "[BULLET_3]", "[BULLET_4]", "[BULLET_5]"],
+      "instrucao": "Demonstrar espelhamento: mostramos que entendemos o momento do cliente. Bullets descrevem o cenário atual — sistemas, operação, pressões de mercado, momento da empresa. Tom: observação empática, não diagnóstico frio."
+    },
+    "6": {
+      "numero": 6,
+      "status": "MODIFICAR",
+      "nome": "A dor que queremos resolver",
+      "tokens": ["[DOR_TITULO]", "[BULLET_1]", "[BULLET_2]", "[BULLET_3]"],
+      "instrucao": "Máximo 3 bullets de dor real — em linguagem do cliente, não de fornecedor. CTO/VP: dores técnicas com impacto em operação. CEO/CFO: dores de negócio com custo visível. Board: dores estratégicas com risco competitivo."
+    },
+    "8": {
+      "numero": 8,
+      "status": "MODIFICAR",
+      "nome": "Nossa visão da solução",
+      "tokens": ["[SOLUCAO_TITULO]", "[BULLET_1]", "[BULLET_2]", "[BULLET_3]", "[BULLET_4]"],
+      "instrucao": "Proposta de valor em formato executivo: o que vamos fazer, não como. CTO/VP pode ter referência à abordagem técnica (ex: 'arquitetura de microsserviços escalável'). CEO/CFO: foco em outcomes (ex: 'redução de 40% no tempo de processamento'). Sem features técnicas aqui."
+    },
+    "9": {
+      "numero": 9,
+      "status": "MODIFICAR",
+      "nome": "Por que a Buildbox",
+      "tokens": ["[DIFERENCIAIS_TITULO]", "[BULLET_1]", "[BULLET_2]", "[BULLET_3]", "[BULLET_4]"],
+      "instrucao": "Diferenciais CONTEXTUALIZADOS para este cliente — não lista genérica de capabilities. Conectar cada diferencial a uma dor ou contexto específico do cliente. Ex: 'Time 100% sênior → sem ramp-up, entrega desde o sprint 1'."
+    },
+    "15": {
+      "numero": 15,
+      "status": "MODIFICAR",
+      "nome": "Arquitetura macro da solução",
+      "tokens": ["[BULLET_1]", "[BULLET_2]", "[BULLET_3]", "[BULLET_4]", "[BULLET_5]"],
+      "instrucao": "Versão simplificada para executivos: camadas nomeadas com propósito de negócio. Ex: 'Camada de Integração (APIs): conecta sistemas legados sem reescrever' em vez de detalhes de protocolo. No deck executivo, o diagrama gerado por draw_architecture.py deve ser visível mas não o centro do slide."
+    },
+    "16": {
+      "numero": 16,
+      "status": "MODIFICAR",
+      "nome": "Épicos e entregas principais",
+      "tokens": ["[EPICO_1]", "[EPICO_2]", "[EPICO_3]", "[EPICO_4]", "[EPICO_5]"],
+      "instrucao": "Nomes CANÔNICOS dos épicos — idênticos ao Documento Atômico. Deck executivo: cada épico com 1 linha de valor de negócio. Ex: 'Discovery & Arquitetura → fundação técnica sem surpresas'. Não listar features, listar outcomes por épico."
+    },
+    "32": {
+      "numero": 32,
+      "status": "MODIFICAR",
+      "nome": "Cronograma macro",
+      "tokens": ["[CAP7_SUBTITULO]"],
+      "instrucao": "Visão de meses e sprints em linguagem executiva. Subtítulo deve comunicar prazo total de forma clara: ex: 'Entrega em 8 meses — 16 sprints quinzenais'. Sem detalhes de sprint por sprint — apenas macro."
+    },
+    "33": {
+      "numero": 33,
+      "status": "CONDICIONAL",
+      "condicao": "investimento_exibir == true",
+      "nome": "Squad proposto",
+      "tokens": ["[SQUAD_NOME]", "[SQUAD_COMPOSICAO]", "[SQUAD_DESCRICAO]"],
+      "instrucao": "Squad em linguagem executiva: foco no que a composição garante (ex: 'Tech Lead sênior + 3 especialistas → zero aprendizado em produção'). Incluir apenas se o investimento foi confirmado para exibição."
+    },
+    "35": {
+      "numero": 35,
+      "status": "MODIFICAR",
+      "nome": "Roadmap de valor — evolução entregue",
+      "tokens": ["[BULLET_1]", "[BULLET_2]", "[BULLET_3]", "[BULLET_4]"],
+      "instrucao": "O que o cliente recebe mês a mês em termos de valor de negócio. CTO/VP: pode incluir marcos técnicos. CEO/CFO: foco em valor operacional entregue. Board: transformação digital em fases."
+    },
+    "62": {
+      "numero": 62,
+      "status": "MODIFICAR",
+      "nome": "Próximos passos",
+      "tokens": ["[PROXIMOS_PASSOS_1]", "[PROXIMOS_PASSOS_2]", "[PROXIMOS_PASSOS_3]"],
+      "instrucao": "3 próximos passos concretos, com ação e data. Passos de baixo risco: ex: 'Alinhamento de premissas (até DD/MM)', 'Kickoff Discovery (DD/MM)', 'Início Sprint 1 (DD/MM)'. O decisor deve sair sabendo exatamente o que acontece a seguir."
+    }
+  }
+}

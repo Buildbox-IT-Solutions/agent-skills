@@ -1,0 +1,1237 @@
+{
+  "_meta": {
+    "versao": "1.0",
+    "tipo": "proposta_tecnica",
+    "template_fonte": "Proposta Técnica - Template.pptx",
+    "total_slides": 66,
+    "status_possiveis": {
+      "FIXO": "Copia o slide do template sem nenhuma alteração",
+      "MODIFICAR": "Copia o slide e preenche os placeholders listados",
+      "GERAR": "Slide gerado pelo engine com conteúdo do briefing",
+      "CONDICIONAL": "Incluído ou excluído conforme a 'condicao'. Se incluído, segue como MODIFICAR ou GERAR",
+      "DUPLICAVEL": "Slide-template que é duplicado N vezes conforme o roadmap"
+    }
+  },
+  "secoes": [
+    {
+      "id": "sumario_executivo",
+      "nome": "Sumário Executivo",
+      "slides": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "instrucao_secao": "O Sumário Executivo é a seção mais importante — o decisor pode ler só isso. Arco narrativo: Contexto (problema) → Visão (o que vamos fazer) → Abordagem (como começamos) → Estratégia (como executamos) → Resultados (o que muda) → Compromisso (por que nós). O leitor deve sair pensando: 'Eles entenderam o nosso problema melhor que os outros fornecedores'. Usar dados concretos do briefing, terminologia do cliente, tom consultivo."
+    },
+    {
+      "id": "contexto_objetivos",
+      "nome": "Contexto e Objetivos",
+      "slides": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "instrucao_secao": "Detalhamento técnico do que o Sumário apresentou em alto nível. O AS-IS deve mapear o cenário atual com profundidade. Objetivos divididos em visão de negócio (KPIs, operação) e visão técnica (stack, arquitetura, integrações). Manter consistência total com os termos usados no Sumário."
+    },
+    {
+      "id": "arquitetura",
+      "nome": "Arquitetura Geral da Solução",
+      "slides": [
+        14,
+        15,
+        16
+      ],
+      "instrucao_secao": "Demonstrar competência técnica e visão de solução. O diagrama de arquitetura mostra as camadas da solução. A lista de épicos é CANÔNICA — os mesmos nomes aparecerão nos sprints (Cap 7) e devem ser idênticos ao Registro de Fatos do Documento Atômico."
+    },
+    {
+      "id": "governanca",
+      "nome": "Governança de Projeto",
+      "slides": [
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "instrucao_secao": "Capítulo majoritariamente fixo/institucional. Apenas o slide 19 (Riscos Operacionais) é variável — personalizado com riscos específicos do projeto extraídos do briefing."
+    },
+    {
+      "id": "testes",
+      "nome": "Estratégia de Testes e Qualidade",
+      "slides": [
+        24,
+        25,
+        26,
+        27
+      ],
+      "instrucao_secao": "Inteiramente fixo/institucional. Nenhuma geração de conteúdo."
+    },
+    {
+      "id": "entregas_parciais",
+      "nome": "Entregas Parciais em Produção",
+      "slides": [
+        28,
+        29,
+        30,
+        31
+      ],
+      "instrucao_secao": "Conceito de incremental delivery. Slides 29 e 30 têm apenas token [CLIENTE]. Conteúdo institucional adaptado com o nome do cliente."
+    },
+    {
+      "id": "plano_implementacao",
+      "nome": "Plano de Implementação e Cronograma Macro",
+      "slides": [
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "instrucao_secao": "Coração operacional da proposta. REGRA CRÍTICA: épicos e sprints DEVEM ser idênticos ao Registro de Fatos do Documento Atômico. Premissas DEVEM ser idênticas às listadas no Atômico. Sprint slide é DUPLICAVEL — gera N cópias, uma por sprint. Evoluções do roadmap mostram o que vem depois do MVP."
+    },
+    {
+      "id": "time_projeto",
+      "nome": "Time de Projeto",
+      "slides": [
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49
+      ],
+      "instrucao_secao": "Slides 37-47 são fixos/institucionais (explicação dos planos). Slides 48-49 são os squad cards recomendados — DEVEM usar a composição exata do Registro de Fatos do Documento Atômico. Slide 49 é CONDICIONAL (só se Sustain)."
+    },
+    {
+      "id": "hypercare",
+      "nome": "Hypercare e Transição Operacional",
+      "slides": [
+        50,
+        51,
+        52,
+        53
+      ],
+      "instrucao_secao": "Inteiramente fixo/institucional. Nenhuma geração de conteúdo."
+    },
+    {
+      "id": "diferenciais",
+      "nome": "Diferenciais da Build",
+      "slides": [
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60
+      ],
+      "instrucao_secao": "Slide 55 é personalizado com contexto do projeto. Slide 56 é fixo. Slides 57-58 são CONDICIONAIS (experiência prévia). Slide 59 tem 3 seções: 2 fixas + 1 personalizada. Slide 60 fixo. USAR APENAS os diferenciais listados na Análise Estratégica do Documento Atômico, na ordem de relevância definida lá."
+    },
+    {
+      "id": "consideracoes_finais",
+      "nome": "Considerações Finais",
+      "slides": [
+        61,
+        62,
+        63,
+        64,
+        65,
+        66
+      ],
+      "instrucao_secao": "Slide 62 resgata mensagens-chave do Atômico — NÃO cria novas. Slide 63 lista próximos passos acionáveis. Slide 64 é CONDICIONAL (compromisso de parceria). Slides 65-66 fixos."
+    }
+  ],
+  "slides": [
+    {
+      "num": 1,
+      "titulo": "Capa",
+      "status": "FIXO",
+      "layout_template": "Title and Content",
+      "descricao": "Visual puro. Identidade Buildbox — 'Building Impact, Driven by Purpose'.",
+      "notas": ""
+    },
+    {
+      "num": 2,
+      "titulo": "Contracapa",
+      "status": "MODIFICAR",
+      "layout_template": "Title and Content",
+      "descricao": "Capa interna com identificação da proposta técnica.",
+      "notas": "",
+      "tokens": [
+        {
+          "token": "[CLIENTE]",
+          "instrucao": "Nome do cliente"
+        },
+        {
+          "token": "[PROJETO]",
+          "instrucao": "Nome do projeto"
+        },
+        {
+          "token": "[Data atual por extenso]",
+          "instrucao": "Data de emissão por extenso"
+        }
+      ]
+    },
+    {
+      "num": 3,
+      "titulo": "Divisor — Cap 1. Sumário Executivo",
+      "status": "FIXO",
+      "layout_template": "SECTION_HEADER",
+      "descricao": "Slide de seção. Copia do template sem alteração.",
+      "notas": ""
+    },
+    {
+      "num": 4,
+      "titulo": "Sumário Executivo — Contexto do Projeto",
+      "status": "GERAR",
+      "layout_template": "Title and Content",
+      "descricao": "Resumo do contexto do projeto em visão executiva.",
+      "notas": "",
+      "tokens": [
+        {
+          "token": "[BULLET_1]",
+          "instrucao": "Contexto atual — o sistema/processo que existe hoje, há quanto tempo, sobre que plataforma"
+        },
+        {
+          "token": "[BULLET_2]",
+          "instrucao": "Problema técnico ou operacional principal em produção (bugs, instabilidade, limitações)"
+        },
+        {
+          "token": "[BULLET_3]",
+          "instrucao": "Driver externo ou prazo que cria urgência (EOL, regulação, programa estratégico)"
+        },
+        {
+          "token": "[BULLET_4]",
+          "instrucao": "Exigência ou demanda que o projeto precisa atender (migração, modernização, novo modelo)"
+        },
+        {
+          "token": "[BULLET_5]",
+          "instrucao": "Escala ou criticidade estratégica — por que isso importa para o negócio (números, operação global, receita)"
+        }
+      ]
+    },
+    {
+      "num": 5,
+      "titulo": "Sumário Executivo — Visão da Build",
+      "status": "GERAR",
+      "layout_template": "Title and Content",
+      "descricao": "Como a Buildbox enxerga o projeto e a oportunidade.",
+      "notas": "",
+      "tokens": [
+        {
+          "token": "[BULLET_1]",
+          "instrucao": "O que a Buildbox propõe construir — visão conceitual da solução em 1 frase"
+        },
+        {
+          "token": "[BULLET_2]",
+          "instrucao": "Escopo principal: paridade funcional + evoluções core, com prazo e modelo de entrega"
+        },
+        {
+          "token": "[BULLET_3]",
+          "instrucao": "Garantia de continuidade: como a engine de integrações/tokens existente será preservada"
+        },
+        {
+          "token": "[BULLET_4]",
+          "instrucao": "Resolução dos problemas estruturais do sistema atual (bugs, instabilidades conhecidas)"
+        },
+        {
+          "token": "[BULLET_5]",
+          "instrucao": "Visão de longo prazo: como o projeto posiciona o cliente para o futuro (referência arquitetural, roadmap fase 2)"
+        }
+      ]
+    },
+    {
+      "num": 6,
+      "titulo": "Sumário Executivo — Abordagem Inicial Proposta",
+      "status": "GERAR",
+      "layout_template": "Title and Content",
+      "descricao": "Abordagem de discovery e MVP — como começamos.",
+      "notas": "",
+      "tokens": [
+        {
+          "token": "[BULLET_1]",
+          "instrucao": "Discovery como primeiro passo: imersão técnica antes de qualquer código"
+        },
+        {
+          "token": "[BULLET_2]",
+          "instrucao": "Entregas da discovery: o que será produzido (ADR, contratos, backlog refinado)"
+        },
+        {
+          "token": "[BULLET_3]",
+          "instrucao": "Composição do squad e dedicação: quem estará envolvido, qual o modelo"
+        },
+        {
+          "token": "[BULLET_4]",
+          "instrucao": "Governança proposta: check-points, cadência, modelo de validação"
+        }
+      ]
+    },
+    {
+      "num": 7,
+      "titulo": "Sumário Executivo — Estratégia de Execução",
+      "status": "GERAR",
+      "layout_template": "Title and Content",
+      "descricao": "Estratégia macro de execução do projeto.",
+      "notas": "",
+      "tokens": [
+        {
+          "token": "[BULLET_1]",
+          "instrucao": "Modelo de sprints e entregas incrementais com timeline (ex: sprints quinzenais, N meses)"
+        },
+        {
+          "token": "[BULLET_2]",
+          "instrucao": "Progressão das entregas: o que acontece em cada fase macro (discovery → core → integrações → go-live)"
+        },
+        {
+          "token": "[BULLET_3]",
+          "instrucao": "Entregas parciais em produção a partir de que sprint e critérios de validação"
+        },
+        {
+          "token": "[BULLET_4]",
+          "instrucao": "Paralelismo ou sequenciamento entre frentes/épicos — como o roadmap é organizado"
+        },
+        {
+          "token": "[BULLET_5]",
+          "instrucao": "Gestão de risco: registro ativo, check-points de fase, KPIs de aderência ao cronograma"
+        }
+      ]
+    },
+    {
+      "num": 8,
+      "titulo": "Sumário Executivo — Resultados Esperados",
+      "status": "GERAR",
+      "layout_template": "Title and Content",
+      "descricao": "Resultados de negócio esperados com o projeto.",
+      "notas": "",
+      "tokens": [
+        {
+          "token": "[BULLET_1]",
+          "instrucao": "Resultado técnico principal: o que muda na arquitetura/plataforma"
+        },
+        {
+          "token": "[BULLET_2]",
+          "instrucao": "Resultado operacional: como o dia-a-dia muda para o usuário final"
+        },
+        {
+          "token": "[BULLET_3]",
+          "instrucao": "Resultado de processo: ganho de agilidade, redução de ciclos, eliminação de gargalos"
+        },
+        {
+          "token": "[BULLET_4]",
+          "instrucao": "Resultado de risco: o que é eliminado ou mitigado (EOL, dependências, instabilidades)"
+        },
+        {
+          "token": "[BULLET_5]",
+          "instrucao": "Resultado estratégico: como o projeto posiciona o cliente para evolução futura"
+        }
+      ]
+    },
+    {
+      "num": 9,
+      "titulo": "Sumário Executivo — Compromisso",
+      "status": "GERAR",
+      "layout_template": "Title and Content",
+      "descricao": "Compromisso da Build com o cliente — texto institucional adaptado.",
+      "notas": "Substituir [CLIENTE] pelo nome do cliente no texto gerado.",
+      "tokens": [
+        {
+          "token": "[CLIENTE]",
+          "instrucao": "Nome do cliente"
+        },
+        {
+          "token": "[COMPROMISSO_CORPO]",
+          "instrucao": "Texto de compromisso adaptado ao cliente (2-3 parágrafos). Resgatar mensagens-chave do Atômico. Template base: 'A Build deseja se consolidar como a parceira estratégica do [CLIENTE]...'"
+        }
+      ]
+    },
+    {
+      "num": 10,
+      "titulo": "Divisor — Cap 2. Contexto e Objetivos do Projeto",
+      "status": "FIXO",
+      "layout_template": "SECTION_HEADER",
+      "descricao": "Slide de seção. Copia do template sem alteração.",
+      "notas": ""
+    },
+    {
+      "num": 11,
+      "titulo": "Contexto e Objetivos — Visão Atual (AS-IS)",
+      "status": "GERAR",
+      "layout_template": "Title and Content",
+      "descricao": "Descrição detalhada do cenário atual do cliente.",
+      "notas": "",
+      "tokens": [
+        {
+          "token": "[BULLET_1]",
+          "instrucao": "Descrição do sistema/processo atual: o que é, como funciona, sobre que plataforma opera"
+        },
+        {
+          "token": "[BULLET_2]",
+          "instrucao": "Fluxo operacional atual: como o processo roda no dia-a-dia (passo a passo simplificado)"
+        },
+        {
+          "token": "[BULLET_3]",
+          "instrucao": "Problemas técnicos em produção: bugs conhecidos, instabilidades, limitações"
+        },
+        {
+          "token": "[BULLET_4]",
+          "instrucao": "Limitações arquiteturais: acoplamento, builds lentos, deploys arriscados, impossibilidade de evolução independente"
+        },
+        {
+          "token": "[BULLET_5]",
+          "instrucao": "Impacto na operação: como os problemas técnicos afetam o negócio, usuários ou processos comerciais"
+        }
+      ]
+    },
+    {
+      "num": 12,
+      "titulo": "Contexto e Objetivos — Objetivos de Negócio",
+      "status": "GERAR",
+      "layout_template": "Title and Content",
+      "descricao": "Objetivos do projeto na visão de negócio.",
+      "notas": "",
+      "tokens": [
+        {
+          "token": "[BULLET_1]",
+          "instrucao": "Objetivo principal de negócio: o que o projeto resolve para a operação do cliente"
+        },
+        {
+          "token": "[BULLET_2]",
+          "instrucao": "Eliminação de riscos operacionais: EOL, dependências, instabilidades"
+        },
+        {
+          "token": "[BULLET_3]",
+          "instrucao": "Ganho de produtividade: como melhora o dia-a-dia das equipes que usam o sistema"
+        },
+        {
+          "token": "[BULLET_4]",
+          "instrucao": "Modernização da experiência: o que muda para o usuário final"
+        },
+        {
+          "token": "[BULLET_5]",
+          "instrucao": "Posicionamento estratégico: como o projeto habilita evolução futura do negócio"
+        }
+      ]
+    },
+    {
+      "num": 13,
+      "titulo": "Contexto e Objetivos — Objetivos Técnicos",
+      "status": "GERAR",
+      "layout_template": "Title and Content",
+      "descricao": "Objetivos do projeto na visão técnica.",
+      "notas": "",
+      "tokens": [
+        {
+          "token": "[BULLET_1]",
+          "instrucao": "Objetivo arquitetural: modelo de arquitetura alvo (SCS, microserviços, cloud-native, etc.)"
+        },
+        {
+          "token": "[BULLET_2]",
+          "instrucao": "Objetivo de migração: o que é migrado de qual plataforma para qual"
+        },
+        {
+          "token": "[BULLET_3]",
+          "instrucao": "Objetivo de integração: quais sistemas serão integrados, via quais contratos/protocolos"
+        },
+        {
+          "token": "[BULLET_4]",
+          "instrucao": "Objetivo de qualidade: estabilização de bugs, parsing robusto, testes automatizados"
+        },
+        {
+          "token": "[BULLET_5]",
+          "instrucao": "Objetivo de escalabilidade: multi-tenancy, multi-idioma, controle de acesso granular, etc."
+        }
+      ]
+    },
+    {
+      "num": 14,
+      "titulo": "Divisor — Cap 3. Arquitetura Geral da Solução",
+      "status": "FIXO",
+      "layout_template": "SECTION_HEADER",
+      "descricao": "Slide de seção. Copia do template sem alteração.",
+      "notas": ""
+    },
+    {
+      "num": 15,
+      "titulo": "Arquitetura — Diagrama da Solução",
+      "status": "GERAR",
+      "layout_template": "Title and Content",
+      "descricao": "Diagrama de arquitetura da solução (produto, cloud, integrações). Pode ser quebrado em mais slides se necessário.",
+      "notas": "Se a arquitetura for complexa, o engine pode duplicar este slide para detalhar camadas separadas.",
+      "tokens": [
+        {
+          "token": "[BULLET_1]",
+          "instrucao": "Camada 1 da arquitetura: componente principal (ex: microserviço SCS com API REST)"
+        },
+        {
+          "token": "[BULLET_2]",
+          "instrucao": "Camada 2: integration layer — quais sistemas e via quais protocolos"
+        },
+        {
+          "token": "[BULLET_3]",
+          "instrucao": "Camada 3: engine de processamento (templates, geração de documentos, etc.)"
+        },
+        {
+          "token": "[BULLET_4]",
+          "instrucao": "Camada 4: storage e persistência"
+        },
+        {
+          "token": "[BULLET_5]",
+          "instrucao": "Camada 5: frontend e experiência do usuário"
+        }
+      ]
+    },
+    {
+      "num": 16,
+      "titulo": "Arquitetura — Sugestão de Épicos",
+      "status": "GERAR",
+      "layout_template": "Title and Content",
+      "descricao": "Lista de épicos identificados, ordenados por dependência. Pode ser duplicado se a lista for grande.",
+      "notas": "Se mais de 8-10 épicos, considerar duplicar o slide.",
+      "tokens": [
+        {
+          "token": "[BULLET_1]",
+          "instrucao": "Épico 1 — nome exato do Atômico + descrição em 1 linha"
+        },
+        {
+          "token": "[BULLET_2]",
+          "instrucao": "Épico 2 — nome exato do Atômico + descrição em 1 linha"
+        },
+        {
+          "token": "[BULLET_3]",
+          "instrucao": "Épico 3 — nome exato do Atômico + descrição em 1 linha"
+        },
+        {
+          "token": "[BULLET_4]",
+          "instrucao": "Épico 4 — nome exato do Atômico + descrição em 1 linha"
+        },
+        {
+          "token": "[BULLET_5]",
+          "instrucao": "Épico 5 — nome exato do Atômico + descrição em 1 linha"
+        },
+        {
+          "token": "[BULLET_6]",
+          "instrucao": "Épico 6 — nome exato do Atômico + descrição em 1 linha"
+        },
+        {
+          "token": "[BULLET_7]",
+          "instrucao": "Épico 7 — nome exato do Atômico + descrição em 1 linha (se aplicável)"
+        },
+        {
+          "token": "[BULLET_8]",
+          "instrucao": "Épico 8 — nome exato do Atômico + descrição em 1 linha (se aplicável, senão omitir)"
+        }
+      ]
+    },
+    {
+      "num": 17,
+      "titulo": "Divisor — Cap 4. Governança de Projeto",
+      "status": "FIXO",
+      "layout_template": "SECTION_HEADER",
+      "descricao": "Slide de seção. Copia do template sem alteração.",
+      "notas": ""
+    },
+    {
+      "num": 18,
+      "titulo": "Governança — Modelo de Governança Sugerido",
+      "status": "FIXO",
+      "layout_template": "Title and Content",
+      "descricao": "Modelo híbrido PMI + Ágil. Conteúdo institucional fixo.",
+      "notas": ""
+    },
+    {
+      "num": 19,
+      "titulo": "Governança — Gestão de Riscos e Issues",
+      "status": "MODIFICAR",
+      "layout_template": "Title and Content",
+      "descricao": "Categorias de risco. Riscos Operacionais são específicos do projeto.",
+      "notas": "Apenas o campo de Riscos Operacionais é variável. Demais categorias (Negócio, Técnicos, Projeto) são fixas.",
+      "tokens": [
+        {
+          "token": "[RISCOS_OPERACIONAIS]",
+          "instrucao": "Risco(s) operacional(is) específicos do projeto, extraídos do briefing. Ex: 'Dependência de equipe local para validação; Prazo agressivo com escopo de migração completa'"
+        }
+      ]
+    },
+    {
+      "num": 20,
+      "titulo": "Governança — Gestão de Riscos (Processo)",
+      "status": "FIXO",
+      "layout_template": "Title and Content",
+      "descricao": "Processo de gestão de riscos e resultados esperados. Conteúdo institucional fixo.",
+      "notas": ""
+    },
+    {
+      "num": 21,
+      "titulo": "Governança — Comunicação e Cadência",
+      "status": "FIXO",
+      "layout_template": "Title and Content",
+      "descricao": "Comunicação estruturada e decisões. Conteúdo institucional fixo.",
+      "notas": ""
+    },
+    {
+      "num": 22,
+      "titulo": "Governança — Fluxo de Escalonamento",
+      "status": "FIXO",
+      "layout_template": "Title and Content",
+      "descricao": "Fluxo de escalonamento e rastreabilidade. Conteúdo institucional fixo.",
+      "notas": ""
+    },
+    {
+      "num": 23,
+      "titulo": "Governança — Artefatos de Comunicação",
+      "status": "FIXO",
+      "layout_template": "Title and Content",
+      "descricao": "Artefatos e resultados esperados de comunicação. Conteúdo institucional fixo.",
+      "notas": ""
+    },
+    {
+      "num": 24,
+      "titulo": "Divisor — Cap 5. Estratégia de Testes e Qualidade",
+      "status": "FIXO",
+      "layout_template": "SECTION_HEADER",
+      "descricao": "Slide de seção. Copia do template sem alteração.",
+      "notas": ""
+    },
+    {
+      "num": 25,
+      "titulo": "Testes — Estratégia de Execução",
+      "status": "FIXO",
+      "layout_template": "Title and Content",
+      "descricao": "QA como pilar estratégico. Cobertura E2E, regras, integrações, performance, segurança. Conteúdo institucional fixo.",
+      "notas": ""
+    },
+    {
+      "num": 26,
+      "titulo": "Testes — Metodologias e Kit Ferramental",
+      "status": "FIXO",
+      "layout_template": "Title and Content",
+      "descricao": "Shift-left testing, event-driven, risk-based, UAT, automação Maestro. Conteúdo institucional fixo.",
+      "notas": ""
+    },
+    {
+      "num": 27,
+      "titulo": "Testes — Estratégia de Homologação",
+      "status": "FIXO",
+      "layout_template": "Title and Content",
+      "descricao": "Ambientes isolados, homologação colaborativa, sign-off formal, hypercare. Conteúdo institucional fixo.",
+      "notas": ""
+    },
+    {
+      "num": 28,
+      "titulo": "Divisor — Cap 6. Estratégia de Entregas Parciais em Produção",
+      "status": "FIXO",
+      "layout_template": "SECTION_HEADER",
+      "descricao": "Slide de seção. Copia do template sem alteração.",
+      "notas": ""
+    },
+    {
+      "num": 29,
+      "titulo": "Entregas Parciais — Conceito",
+      "status": "MODIFICAR",
+      "layout_template": "Title and Content",
+      "descricao": "Conceito de incremental delivery. Texto institucional com token [CLIENTE].",
+      "notas": "",
+      "tokens": [
+        {
+          "token": "[CLIENTE]",
+          "instrucao": "Nome do cliente"
+        }
+      ]
+    },
+    {
+      "num": 30,
+      "titulo": "Entregas Parciais — Benefícios",
+      "status": "MODIFICAR",
+      "layout_template": "Title and Content",
+      "descricao": "Benefícios da entrega parcial. Texto institucional com token [CLIENTE].",
+      "notas": "",
+      "tokens": [
+        {
+          "token": "[CLIENTE]",
+          "instrucao": "Nome do cliente"
+        }
+      ]
+    },
+    {
+      "num": 31,
+      "titulo": "Entregas Parciais — Redução de Risco",
+      "status": "FIXO",
+      "layout_template": "Title and Content",
+      "descricao": "Redução de risco e geração de valor contínuo. Conteúdo institucional fixo.",
+      "notas": ""
+    },
+    {
+      "num": 32,
+      "titulo": "Divisor — Cap 7. Plano de Implementação e Cronograma Macro",
+      "status": "MODIFICAR",
+      "layout_template": "SECTION_HEADER",
+      "descricao": "Slide de seção com subtítulo variável: duração e número de sprints do projeto.",
+      "notas": "Calcular: N meses = ceil(total_sprints / 2). Total sprints quinzenais = len(sprints).",
+      "tokens": [
+        {
+          "token": "[CAP7_SUBTITULO]",
+          "instrucao": "Subtítulo do capítulo: 'MVP em X meses (Y Sprints quinzenais)'. X = duração total, Y = total de sprints."
+        }
+      ]
+    },
+    {
+      "num": 33,
+      "titulo": "Plano de Implementação — Premissas",
+      "status": "GERAR",
+      "layout_template": "Title and Content",
+      "descricao": "Premissas do plano: horizonte, discovery, dinâmica proposta, MVP.",
+      "notas": "Substituir X e Y pelos valores calculados a partir do roadmap de sprints.",
+      "tokens": [
+        {
+          "token": "[BULLET_1]",
+          "instrucao": "Premissa 1 do Registro de Fatos do Atômico — copiar ipsis litteris"
+        },
+        {
+          "token": "[BULLET_2]",
+          "instrucao": "Premissa 2 do Registro de Fatos do Atômico — copiar ipsis litteris"
+        },
+        {
+          "token": "[BULLET_3]",
+          "instrucao": "Premissa 3 do Registro de Fatos do Atômico — copiar ipsis litteris"
+        },
+        {
+          "token": "[BULLET_4]",
+          "instrucao": "Premissa 4 do Registro de Fatos do Atômico — copiar ipsis litteris"
+        },
+        {
+          "token": "[BULLET_5]",
+          "instrucao": "Premissa 5 do Registro de Fatos do Atômico — copiar ipsis litteris"
+        },
+        {
+          "token": "[BULLET_6]",
+          "instrucao": "Premissa 6 do Registro de Fatos do Atômico — copiar ipsis litteris (se aplicável)"
+        }
+      ]
+    },
+    {
+      "num": 34,
+      "titulo": "Sprint N | [NOME DA SPRINT]",
+      "status": "DUPLICAVEL",
+      "layout_template": "Title and Content",
+      "descricao": "Template de sprint que é duplicado N vezes (1 slide por sprint do roadmap). Cada cópia recebe conteúdo único.",
+      "duplicacao": {
+        "fonte_briefing": "ROADMAP MACRO (sprints quinzenais)",
+        "regra": "Criar 1 cópia deste slide para cada sprint do roadmap. Se roadmap tem 8 sprints, gera 8 slides.",
+        "campos_por_copia": [
+          {
+            "id": "titulo_sprint",
+            "token": "Sprint 1 | [NOME DA SPRINT]",
+            "instrucao": "Número da sprint + nome descritivo. Ex: 'Sprint 1 | Discovery & Setup', 'Sprint 2 | Backoffice Base'"
+          },
+          {
+            "id": "objetivo",
+            "token": "Objetivo:",
+            "instrucao": "1-2 linhas com o objetivo da sprint"
+          },
+          {
+            "id": "entregas",
+            "token": "Entregas:",
+            "instrucao": "Lista de entregas previstas para a sprint"
+          },
+          {
+            "id": "epicos_cobertos",
+            "token": "Épicos cobertos:",
+            "instrucao": "Quais épicos (do slide 16) esta sprint avança"
+          }
+        ]
+      },
+      "notas": "Subtítulo fixo do template: 'Plano de Implementação | MVP em Y meses (2*Y Sprints quinzenais)'. Ajustar Y conforme roadmap.",
+      "tokens": [
+        {
+          "token": "[SPRINT_TITULO]",
+          "instrucao": "Título da sprint no formato: 'Sprint N — Nome descritivo'. Usar nome EXATO do Atômico."
+        },
+        {
+          "token": "[SPRINT_OBJETIVO]",
+          "instrucao": "Objetivo da sprint em 1-2 frases. Extrair do Atômico."
+        },
+        {
+          "token": "[SPRINT_ENTREGAS]",
+          "instrucao": "Lista de entregas da sprint, separadas por vírgula. Extrair do Atômico."
+        },
+        {
+          "token": "[SPRINT_EPICOS]",
+          "instrucao": "Épico(s) cobertos nesta sprint — usar nomes EXATOS da lista canônica de épicos do Atômico."
+        }
+      ]
+    },
+    {
+      "num": 35,
+      "titulo": "Plano de Implementação — Evoluções do Roadmap",
+      "status": "GERAR",
+      "layout_template": "Title and Content",
+      "descricao": "Épicos e evoluções que vêm depois do MVP — roadmap de longo prazo.",
+      "notas": "",
+      "tokens": [
+        {
+          "token": "[BULLET_1]",
+          "instrucao": "Evolução/fase futura 1: descrição + entregáveis"
+        },
+        {
+          "token": "[BULLET_2]",
+          "instrucao": "Evolução/fase futura 2: descrição + entregáveis"
+        },
+        {
+          "token": "[BULLET_3]",
+          "instrucao": "Evolução/fase futura 3: descrição + entregáveis"
+        },
+        {
+          "token": "[BULLET_4]",
+          "instrucao": "Evolução/fase futura 4: expansão ou próximos módulos (se aplicável)"
+        }
+      ]
+    },
+    {
+      "num": 36,
+      "titulo": "Plano de Implementação — Squad Sustain",
+      "status": "CONDICIONAL",
+      "condicao": {
+        "campo_briefing": "SQUAD(S) SUGERIDO(S)",
+        "regra": "Incluir se briefing contém Sustain (Essential | Tuning | Growth)",
+        "se_nao": "Pular — não copiar do template"
+      },
+      "layout_template": "Title and Content",
+      "descricao": "Quando o Sustain entra no roadmap (pós go-live). Incidentes, SLAs, causa raiz.",
+      "notas": "",
+      "tokens": [
+        {
+          "token": "[BULLET_1]",
+          "instrucao": "Quando o Sustain começa e qual plano (mês, modelo)"
+        },
+        {
+          "token": "[BULLET_2]",
+          "instrucao": "Escopo de atuação: o que o Sustain cobre (incidentes, melhorias, SLA)"
+        },
+        {
+          "token": "[BULLET_3]",
+          "instrucao": "Como o Sustain protege a operação em produção"
+        }
+      ]
+    },
+    {
+      "num": 37,
+      "titulo": "Divisor — Cap 8. Time de Projeto",
+      "status": "FIXO",
+      "layout_template": "SECTION_HEADER",
+      "descricao": "Slide de seção: 'Time de Projeto — Como funcionam os Squads da Buildbox e o que estamos sugerindo para o projeto?'",
+      "notas": ""
+    },
+    {
+      "num": 38,
+      "titulo": "Time de Projeto — Squads Buildbox (Explicação)",
+      "status": "FIXO",
+      "layout_template": "Title and Content",
+      "descricao": "Explicação institucional dos dois formatos: Squad Value Stream e Squad Sustain. Conteúdo fixo.",
+      "notas": ""
+    },
+    {
+      "num": 39,
+      "titulo": "Time de Projeto — Cards Value Stream (Start/Engage/Accelerate)",
+      "status": "FIXO",
+      "layout_template": "TITLE",
+      "descricao": "Cards visuais dos 3 planos Value Stream com preços. Conteúdo institucional fixo.",
+      "notas": "Preços: BX Start R$79.600/mês, BX Engage R$122.200/mês, BX Accelerate R$158.700/mês."
+    },
+    {
+      "num": 40,
+      "titulo": "Time de Projeto — Squad Value Stream (Detalhe operacional)",
+      "status": "FIXO",
+      "layout_template": "TITLE_ONLY",
+      "descricao": "Detalhes operacionais do Value Stream: sprints quinzenais, Scrum, SLA, horários. Conteúdo institucional fixo.",
+      "notas": ""
+    },
+    {
+      "num": 41,
+      "titulo": "Time de Projeto — Cards Sustain (Essential/Tuning/Growth)",
+      "status": "FIXO",
+      "layout_template": "TITLE",
+      "descricao": "Cards visuais dos 3 planos Sustain com preços e créditos. Conteúdo institucional fixo.",
+      "notas": "Preços: Essential R$15.900/mês (20 créditos), Tuning R$31.800/mês (35 créditos), Growth R$47.700/mês (65 créditos)."
+    },
+    {
+      "num": 42,
+      "titulo": "Time de Projeto — Squad Sustain (Detalhe operacional)",
+      "status": "FIXO",
+      "layout_template": "TITLE_ONLY",
+      "descricao": "Detalhes operacionais do Sustain: Service Desk, SLA, homologação. Conteúdo institucional fixo.",
+      "notas": ""
+    },
+    {
+      "num": 43,
+      "titulo": "Time de Projeto — Squad Sustain (Escopo de Chamados)",
+      "status": "FIXO",
+      "layout_template": "TITLE_ONLY",
+      "descricao": "Tipos de chamados: Dúvidas, Incidentes, Melhorias. Conteúdo institucional fixo.",
+      "notas": ""
+    },
+    {
+      "num": 44,
+      "titulo": "Time de Projeto — Squad Sustain (Melhorias)",
+      "status": "FIXO",
+      "layout_template": "TITLE_ONLY",
+      "descricao": "Detalhes de melhorias incrementais vs evolutivas. Conteúdo institucional fixo.",
+      "notas": ""
+    },
+    {
+      "num": 45,
+      "titulo": "Time de Projeto — Squad Sustain (Chamados de Incidentes)",
+      "status": "FIXO",
+      "layout_template": "TITLE_ONLY",
+      "descricao": "SLA de primeiro atendimento, trabalho investigativo, pacotes adicionais. Conteúdo institucional fixo.",
+      "notas": ""
+    },
+    {
+      "num": 46,
+      "titulo": "Time de Projeto — Squad Sustain (Chamados de Melhorias)",
+      "status": "FIXO",
+      "layout_template": "TITLE_ONLY",
+      "descricao": "Limite mensal de créditos, negociação de excedentes. Conteúdo institucional fixo.",
+      "notas": ""
+    },
+    {
+      "num": 47,
+      "titulo": "Time de Projeto — Squad Sustain (Compromisso)",
+      "status": "FIXO",
+      "layout_template": "TITLE_ONLY",
+      "descricao": "SLA, horário comercial, painel de chamados, Kanban, homologação. Conteúdo institucional fixo.",
+      "notas": ""
+    },
+    {
+      "num": 48,
+      "titulo": "Time de Projeto Sugerido — Value Stream",
+      "status": "GERAR",
+      "layout_template": "DEFAULT",
+      "descricao": "Card do plano Value Stream recomendado para o projeto, com composição e justificativa.",
+      "notas": "",
+      "tokens": [
+        {
+          "token": "[SQUAD_PLANO]",
+          "instrucao": "Nome do plano: BX Start, BX Engage, BX Accelerate ou BX Pro"
+        },
+        {
+          "token": "[SQUAD_DESCRICAO]",
+          "instrucao": "Composição do time: papéis + senioridades. Usar composição EXATA do Atômico."
+        },
+        {
+          "token": "[SQUAD_JUSTIFICATIVA]",
+          "instrucao": "Justificativa de por que este plano foi recomendado: escopo, complexidade, prazo, exigências do cliente."
+        }
+      ]
+    },
+    {
+      "num": 49,
+      "titulo": "Time de Projeto Sugerido — Sustain",
+      "status": "CONDICIONAL",
+      "condicao": {
+        "campo_briefing": "SQUAD(S) SUGERIDO(S)",
+        "regra": "Incluir se briefing contém Sustain (Essential | Tuning | Growth)",
+        "se_nao": "Pular — não copiar do template"
+      },
+      "layout_template": "DEFAULT",
+      "descricao": "Card do plano Sustain recomendado para o projeto, com composição e justificativa.",
+      "notas": "",
+      "tokens": [
+        {
+          "token": "[SQUAD_PLANO]",
+          "instrucao": "Nome do plano Sustain: Essential, Tuning ou Growth"
+        },
+        {
+          "token": "[SQUAD_DESCRICAO]",
+          "instrucao": "Descrição do plano: créditos, SLA, tipos de chamado"
+        },
+        {
+          "token": "[SQUAD_JUSTIFICATIVA]",
+          "instrucao": "Justificativa: criticidade da operação, volume esperado, necessidade de SLA"
+        }
+      ]
+    },
+    {
+      "num": 50,
+      "titulo": "Divisor — Cap 9. Hypercare e Transição Operacional",
+      "status": "FIXO",
+      "layout_template": "SECTION_HEADER",
+      "descricao": "Slide de seção. Copia do template sem alteração.",
+      "notas": ""
+    },
+    {
+      "num": 51,
+      "titulo": "Hypercare — Estratégia de Go-Live",
+      "status": "FIXO",
+      "layout_template": "Title and Content",
+      "descricao": "Go-live progressivo, checklist de prontidão, plano de rollback. Conteúdo institucional fixo.",
+      "notas": ""
+    },
+    {
+      "num": 52,
+      "titulo": "Hypercare — Período de Hypercare",
+      "status": "FIXO",
+      "layout_template": "Title and Content",
+      "descricao": "7-15 dias pós go-live, prontidão estendida, monitoramento proativo. Conteúdo institucional fixo.",
+      "notas": ""
+    },
+    {
+      "num": 53,
+      "titulo": "Hypercare — Transferência de Conhecimento",
+      "status": "FIXO",
+      "layout_template": "Title and Content",
+      "descricao": "KT para Squad Sustain: documentação, treinamento hands-on, runbooks. Conteúdo institucional fixo.",
+      "notas": ""
+    },
+    {
+      "num": 54,
+      "titulo": "Divisor — Cap 10. Diferenciais da Build",
+      "status": "FIXO",
+      "layout_template": "SECTION_HEADER",
+      "descricao": "Slide de seção. Copia do template sem alteração.",
+      "notas": ""
+    },
+    {
+      "num": 55,
+      "titulo": "Diferenciais — Introdução",
+      "status": "GERAR",
+      "layout_template": "TITLE_ONLY",
+      "descricao": "Texto introdutório dos diferenciais, personalizado para o contexto do projeto.",
+      "notas": "",
+      "tokens": [
+        {
+          "token": "[BULLET_1]",
+          "instrucao": "Parágrafo adaptado ao projeto: contexto específico que exige mais que capacidade de entrega"
+        },
+        {
+          "token": "[BULLET_2]",
+          "instrucao": "O que esse cenário exige: maturidade técnica, clareza arquitetural, responsabilidade"
+        },
+        {
+          "token": "[BULLET_3]",
+          "instrucao": "Como a Buildbox se encaixa: experiência específica relevante ao contexto do cliente"
+        },
+        {
+          "token": "[BULLET_4]",
+          "instrucao": "Compromisso: a Buildbox atua como parceira responsável por resultado, não fornecedora de código"
+        }
+      ]
+    },
+    {
+      "num": 56,
+      "titulo": "Diferenciais — Detalhamento",
+      "status": "FIXO",
+      "layout_template": "TITLE_ONLY",
+      "descricao": "Entendimento de negócio, excelência técnica, governança prática, visão de longo prazo. Conteúdo institucional fixo.",
+      "notas": ""
+    },
+    {
+      "num": 57,
+      "titulo": "Diferenciais — Experiência Prévia (1/2)",
+      "status": "CONDICIONAL",
+      "condicao": {
+        "campo_briefing": "RELACIONAMENTO ANTERIOR",
+        "regra": "Incluir se existe relacionamento anterior com o cliente (campo preenchido com projetos anteriores)",
+        "se_nao": "Pular — não copiar do template"
+      },
+      "layout_template": "TITLE_ONLY",
+      "descricao": "Slide de experiência prévia com o cliente: projetos anteriores.",
+      "notas": "",
+      "tokens": [
+        {
+          "token": "[CLIENTE]",
+          "instrucao": "Nome do cliente"
+        },
+        {
+          "token": "[EXP_ANO]",
+          "instrucao": "Ano do projeto anterior"
+        },
+        {
+          "token": "[EXP_PROJETO_ANTERIOR]",
+          "instrucao": "Nome do projeto anterior"
+        }
+      ]
+    },
+    {
+      "num": 58,
+      "titulo": "Diferenciais — Experiência Prévia (2/2)",
+      "status": "CONDICIONAL",
+      "condicao": {
+        "campo_briefing": "RELACIONAMENTO ANTERIOR",
+        "regra": "Mesmo critério do slide 57",
+        "se_nao": "Pular — não copiar do template"
+      },
+      "layout_template": "TITLE_ONLY",
+      "descricao": "Por que a experiência prévia importa para este projeto.",
+      "notas": "",
+      "tokens": [
+        {
+          "token": "[CLIENTE]",
+          "instrucao": "Nome do cliente"
+        },
+        {
+          "token": "[PROJETO]",
+          "instrucao": "Nome do projeto atual"
+        },
+        {
+          "token": "[BULLET_1]",
+          "instrucao": "Por que a experiência prévia acelera: conhecimento do contexto, áreas, dinâmica"
+        },
+        {
+          "token": "[BULLET_2]",
+          "instrucao": "Menor curva de aprendizado"
+        },
+        {
+          "token": "[BULLET_3]",
+          "instrucao": "Mais previsibilidade de execução"
+        },
+        {
+          "token": "[BULLET_4]",
+          "instrucao": "Parceria de longo prazo consolidada"
+        }
+      ]
+    },
+    {
+      "num": 59,
+      "titulo": "Diferenciais — Abordagem Consultiva Transformacional",
+      "status": "GERAR",
+      "layout_template": "TITLE_ONLY",
+      "descricao": "Abordagem consultiva da Build, personalizada para o contexto do projeto.",
+      "notas": "As duas primeiras seções são fixas/institucionais. Apenas a terceira ('No contexto desta RFP') é personalizada.",
+      "tokens": [
+        {
+          "token": "[CONTEXTO_RFP_1]",
+          "instrucao": "Bullet 1 personalizado: como a abordagem consultiva se aplica ao projeto — traduzir processos em regras sistêmicas"
+        },
+        {
+          "token": "[CONTEXTO_RFP_2]",
+          "instrucao": "Bullet 2 personalizado: reduzir dependência ou eliminar gargalo específico do projeto"
+        },
+        {
+          "token": "[CONTEXTO_RFP_3]",
+          "instrucao": "Bullet 3 personalizado: estruturar solução sustentável para o cenário do cliente"
+        }
+      ]
+    },
+    {
+      "num": 60,
+      "titulo": "Diferenciais — Parcerias de Longo Prazo",
+      "status": "FIXO",
+      "layout_template": "TITLE_ONLY",
+      "descricao": "Exemplos de parcerias longas: Grupo Petrópolis 7 anos, Lactalis 2 anos, Informa Markets 4 anos, B3 5 anos, UNICAMP 5 anos, Estadão 7 anos. Conteúdo institucional fixo.",
+      "notas": ""
+    },
+    {
+      "num": 61,
+      "titulo": "Divisor — Cap 11. Considerações Finais",
+      "status": "FIXO",
+      "layout_template": "SECTION_HEADER",
+      "descricao": "Slide de seção. Copia do template sem alteração.",
+      "notas": ""
+    },
+    {
+      "num": 62,
+      "titulo": "Considerações Finais — Compromisso e Visão",
+      "status": "GERAR",
+      "layout_template": "Title and Content",
+      "descricao": "Reforço do compromisso da Build e visão de parceria estratégica.",
+      "notas": "Substituir [CLIENTE] pelo nome do cliente no texto gerado.",
+      "tokens": [
+        {
+          "token": "[CLIENTE]",
+          "instrucao": "Nome do cliente"
+        },
+        {
+          "token": "[BULLET_1]",
+          "instrucao": "Resgatar mensagem-chave 1 do Atômico com linguagem de fechamento"
+        },
+        {
+          "token": "[BULLET_2]",
+          "instrucao": "Resgatar mensagem-chave 2 do Atômico — compromisso de dedicação e continuidade"
+        },
+        {
+          "token": "[BULLET_3]",
+          "instrucao": "Resgatar mensagem-chave 3 do Atômico — visão de parceria de longo prazo"
+        }
+      ]
+    },
+    {
+      "num": 63,
+      "titulo": "Considerações Finais — Próximos Passos",
+      "status": "GERAR",
+      "layout_template": "Title and Content",
+      "descricao": "Próximos passos e agradecimento.",
+      "notas": "",
+      "tokens": [
+        {
+          "token": "[BULLET_1]",
+          "instrucao": "Próximo passo 1: aprovação e assinatura"
+        },
+        {
+          "token": "[BULLET_2]",
+          "instrucao": "Próximo passo 2: kick-off com equipe técnica"
+        },
+        {
+          "token": "[BULLET_3]",
+          "instrucao": "Próximo passo 3: Sprint 1 — Discovery"
+        },
+        {
+          "token": "[BULLET_4]",
+          "instrucao": "Próximo passo 4: apresentação de resultados da discovery para validação"
+        },
+        {
+          "token": "[BULLET_5]",
+          "instrucao": "Próximo passo 5: disponibilidade para apresentação presencial/remota"
+        }
+      ]
+    },
+    {
+      "num": 64,
+      "titulo": "Compromisso de Parceria",
+      "status": "CONDICIONAL",
+      "condicao": {
+        "campo_briefing": "INCLUIR SLIDE COMPROMISSO COMERCIAL",
+        "regra": "Incluir se valor = 'Sim'",
+        "se_nao": "Pular — não copiar do template"
+      },
+      "layout_template": "Title and Content",
+      "descricao": "Oferta de revisão de preço frente a proposta concorrente equivalente. Texto fixo, apenas [CLIENTE] varia.",
+      "notas": "",
+      "tokens": [
+        {
+          "token": "[CLIENTE]",
+          "instrucao": "Nome do cliente"
+        }
+      ]
+    },
+    {
+      "num": 65,
+      "titulo": "Premissa — Execução Ágil com Escopo Controlado",
+      "status": "FIXO",
+      "layout_template": "Title and Content",
+      "descricao": "Premissa institucional de execução ágil. Conteúdo institucional fixo.",
+      "notas": ""
+    },
+    {
+      "num": 66,
+      "titulo": "Encerramento",
+      "status": "FIXO",
+      "layout_template": "Title and Content",
+      "descricao": "Slide final com identidade Buildbox, endereço Campinas, São Paulo e Troy-Michigan, ano 2026.",
+      "notas": ""
+    }
+  ]
+}

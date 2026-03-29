@@ -1,0 +1,456 @@
+{
+  "_meta": {
+    "versao": "2.0",
+    "tipo": "proposta_comercial",
+    "template_fonte": "Proposta Comercial - Template.pptx",
+    "total_slides": 43,
+    "status_possiveis": {
+      "FIXO": "Copia o slide do template sem nenhuma alteração",
+      "MODIFICAR": "Copia o slide e preenche os tokens listados",
+      "GERAR": "Slide gerado pelo engine com conteúdo do briefing",
+      "CONDICIONAL": "Incluído ou excluído conforme a 'condicao'. Se incluído, segue como MODIFICAR ou GERAR"
+    }
+  },
+
+  "secoes": [
+    {
+      "id": "institucional",
+      "nome": "Apresentação Institucional Buildbox",
+      "slides": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27],
+      "instrucao_secao": "Conteúdo institucional fixo. Apresenta quem é a Buildbox, modelo de squads, metodologia, cases. Nenhum slide desta seção é personalizado."
+    },
+    {
+      "id": "proposta_cliente",
+      "nome": "Proposta para o Cliente",
+      "slides": [28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43],
+      "instrucao_secao": "Seção personalizada com conteúdo derivado do Documento Atômico. Tom: focado em impacto de negócio e valor. O leitor pode ser não-técnico (financeiro, comercial). Manter coerência TOTAL com a Proposta Técnica: mesmos épicos, mesma composição de time, mesmos valores, mesmas premissas. A diferença é o ângulo: a Técnica fala COMO resolver; a Comercial fala POR QUE escolher a Buildbox e QUANTO custa."
+    }
+  ],
+
+  "slides": [
+
+    {
+      "num": 1,
+      "titulo": "Capa",
+      "status": "FIXO",
+      "layout_template": "Title and Content",
+      "descricao": "Visual puro. Identidade Buildbox.",
+      "notas": ""
+    },
+
+    {
+      "num": 2,
+      "titulo": "Contracapa",
+      "status": "MODIFICAR",
+      "layout_template": "Title and Content",
+      "descricao": "Capa interna com identificação da proposta.",
+      "tokens": [
+        {"token": "[CLIENTE]", "instrucao": "Nome completo do cliente"},
+        {"token": "[PROJETO]", "instrucao": "Nome do projeto"},
+        {"token": "[Data atual por extenso]", "instrucao": "Data de emissão por extenso (ex: 19 de Março de 2026)"}
+      ],
+      "notas": ""
+    },
+
+    {
+      "num": 3,
+      "titulo": "Quote Jean Jereissati",
+      "status": "FIXO",
+      "layout_template": "Title and Content",
+      "descricao": "Slide de abertura com citação institucional.",
+      "notas": ""
+    },
+
+    {
+      "num": 4,
+      "titulo": "DESAFIO / Ano",
+      "status": "MODIFICAR",
+      "layout_template": "Title and Content",
+      "descricao": "Slide de contexto do mercado. Apenas o ano é variável.",
+      "tokens": [
+        {"token": "[ANO]", "instrucao": "Ano da proposta (ex: 2026)"}
+      ],
+      "notas": ""
+    },
+
+    {
+      "num": 5,
+      "titulo": "Dor 1 — TI sobrecarregada",
+      "status": "FIXO",
+      "layout_template": "Title and Content",
+      "descricao": "Slide de dor institucional.",
+      "notas": ""
+    },
+
+    {
+      "num": 6,
+      "titulo": "Dor 2 — Falta de agilidade",
+      "status": "FIXO",
+      "layout_template": "Title and Content",
+      "descricao": "Slide de dor institucional.",
+      "notas": ""
+    },
+
+    {
+      "num": 7,
+      "titulo": "Dor 3 — Custos e credibilidade",
+      "status": "FIXO",
+      "layout_template": "Title and Content",
+      "descricao": "Slide de dor institucional.",
+      "notas": ""
+    },
+
+    {
+      "num": 8,
+      "titulo": "Dor 4 — Modelo de parceria",
+      "status": "FIXO",
+      "layout_template": "Title and Content",
+      "descricao": "Slide de dor institucional.",
+      "notas": ""
+    },
+
+    {
+      "num": 9,
+      "titulo": "Onde a Buildbox entra? (1/3)",
+      "status": "FIXO",
+      "layout_template": "Title and Content",
+      "descricao": "Posicionamento Buildbox.",
+      "notas": ""
+    },
+
+    {
+      "num": 10,
+      "titulo": "Onde a Buildbox entra? (2/3)",
+      "status": "FIXO",
+      "layout_template": "Title and Content",
+      "descricao": "Posicionamento Buildbox.",
+      "notas": ""
+    },
+
+    {
+      "num": 11,
+      "titulo": "Onde a Buildbox entra? (3/3)",
+      "status": "FIXO",
+      "layout_template": "Title and Content",
+      "descricao": "Posicionamento Buildbox.",
+      "notas": ""
+    },
+
+    {
+      "num": 12,
+      "titulo": "Estratégia e Arquitetura",
+      "status": "FIXO",
+      "layout_template": "Title and Content",
+      "descricao": "Slide de diferenciais.",
+      "notas": ""
+    },
+
+    {
+      "num": 13,
+      "titulo": "Nossa Metodologia",
+      "status": "FIXO",
+      "layout_template": "Title and Content",
+      "descricao": "Slide de metodologia.",
+      "notas": ""
+    },
+
+    {
+      "num": 14,
+      "titulo": "Falamos sua língua",
+      "status": "FIXO",
+      "layout_template": "Title and Content",
+      "descricao": "Slide de metodologia.",
+      "notas": ""
+    },
+
+    {
+      "num": 15,
+      "titulo": "Double Diamond",
+      "status": "FIXO",
+      "layout_template": "Title and Content",
+      "descricao": "Processo Double Diamond.",
+      "notas": ""
+    },
+
+    {
+      "num": 16,
+      "titulo": "Você não está sozinho",
+      "status": "FIXO",
+      "layout_template": "Title and Content",
+      "descricao": "Slide emocional de parceria.",
+      "notas": ""
+    },
+
+    {
+      "num": 17,
+      "titulo": "Cases de Sucesso — Abertura",
+      "status": "FIXO",
+      "layout_template": "Title and Content",
+      "descricao": "Slide de transição para cases.",
+      "notas": ""
+    },
+
+    {"num": 18, "titulo": "Case 1", "status": "FIXO", "layout_template": "DEFAULT", "descricao": "Visual puro.", "notas": ""},
+    {"num": 19, "titulo": "Case 2", "status": "FIXO", "layout_template": "DEFAULT", "descricao": "Visual puro.", "notas": ""},
+    {"num": 20, "titulo": "Case 3", "status": "FIXO", "layout_template": "DEFAULT", "descricao": "Visual puro.", "notas": ""},
+    {"num": 21, "titulo": "Case 4", "status": "FIXO", "layout_template": "DEFAULT", "descricao": "Visual puro.", "notas": ""},
+    {"num": 22, "titulo": "Case 5", "status": "FIXO", "layout_template": "DEFAULT", "descricao": "Visual puro.", "notas": ""},
+    {"num": 23, "titulo": "Case 6", "status": "FIXO", "layout_template": "DEFAULT", "descricao": "Visual puro.", "notas": ""},
+    {"num": 24, "titulo": "Case 7", "status": "FIXO", "layout_template": "DEFAULT", "descricao": "Visual puro.", "notas": ""},
+    {"num": 25, "titulo": "Case 8", "status": "FIXO", "layout_template": "DEFAULT", "descricao": "Visual puro.", "notas": ""},
+    {"num": 26, "titulo": "Case 9", "status": "FIXO", "layout_template": "DEFAULT", "descricao": "Visual puro.", "notas": ""},
+    {"num": 27, "titulo": "Case 10", "status": "FIXO", "layout_template": "DEFAULT", "descricao": "Visual puro.", "notas": ""},
+
+    {
+      "num": 28,
+      "titulo": "Divisor — Início da Proposta do Cliente",
+      "status": "MODIFICAR",
+      "layout_template": "SECTION_HEADER",
+      "descricao": "Separa o template institucional do conteúdo específico do cliente.",
+      "tokens": [
+        {"token": "[CLIENTE]", "instrucao": "Nome do cliente"},
+        {"token": "[PROJETO]", "instrucao": "Nome do projeto"}
+      ],
+      "notas": ""
+    },
+
+    {
+      "num": 29,
+      "titulo": "Contexto",
+      "status": "GERAR",
+      "layout_template": "Title and Content",
+      "descricao": "Situação atual do cliente (AS-IS). Cenário, dores e oportunidade.",
+      "tokens": [
+        {"token": "[CLIENTE]", "instrucao": "Nome do cliente (usado no título se aplicável)"},
+        {"token": "[BULLET_1]", "instrucao": "Contexto atual: sistema/processo existente, plataforma, tempo de operação, escala (usuários, fábricas, países)"},
+        {"token": "[BULLET_2]", "instrucao": "Problema principal em produção: bugs, instabilidades, limitações operacionais"},
+        {"token": "[BULLET_3]", "instrucao": "Driver de urgência: EOL, regulação, programa estratégico, prazo"},
+        {"token": "[BULLET_4]", "instrucao": "Exigência do programa/RFP: modelo de arquitetura, migração, modernização"},
+        {"token": "[BULLET_5]", "instrucao": "Oportunidade estratégica: por que este projeto é porta de entrada para algo maior"}
+      ],
+      "notas": ""
+    },
+
+    {
+      "num": 30,
+      "titulo": "Objetivos Centrais",
+      "status": "GERAR",
+      "layout_template": "Title and Content",
+      "descricao": "O que o cliente quer alcançar com o projeto.",
+      "tokens": [
+        {"token": "[BULLET_1]", "instrucao": "Objetivo central 1: o que será construído e em que modelo (SCS, microserviço, etc.)"},
+        {"token": "[BULLET_2]", "instrucao": "Objetivo central 2: paridade funcional com o sistema legado + prazo"},
+        {"token": "[BULLET_3]", "instrucao": "Objetivo central 3: resolução de problemas operacionais específicos"},
+        {"token": "[BULLET_4]", "instrucao": "Objetivo central 4: evoluções planejadas além da paridade (fase 2)"},
+        {"token": "[BULLET_5]", "instrucao": "Objetivo central 5: posicionamento como referência para programa futuro"}
+      ],
+      "notas": ""
+    },
+
+    {
+      "num": 31,
+      "titulo": "Potencial de Impacto no Negócio",
+      "status": "GERAR",
+      "layout_template": "Title and Content",
+      "descricao": "Impacto esperado — métricas, resultados, ROI.",
+      "tokens": [
+        {"token": "[BULLET_1]", "instrucao": "Impacto 1: eliminação de risco operacional (EOL, dependências)"},
+        {"token": "[BULLET_2]", "instrucao": "Impacto 2: melhoria operacional direta para usuários finais"},
+        {"token": "[BULLET_3]", "instrucao": "Impacto 3: ganho de agilidade (deploys, builds, evolução independente)"},
+        {"token": "[BULLET_4]", "instrucao": "Impacto 4: modernização da experiência (real-time, múltiplos layouts, etc.)"},
+        {"token": "[BULLET_5]", "instrucao": "Impacto 5: fundação estratégica para programa de modernização futuro"}
+      ],
+      "notas": ""
+    },
+
+    {
+      "num": 32,
+      "titulo": "Divisor — Sugestão de Squads",
+      "status": "FIXO",
+      "layout_template": "SECTION_HEADER",
+      "descricao": "Slide de seção. Copia do template sem alteração.",
+      "notas": ""
+    },
+
+    {
+      "num": 33,
+      "titulo": "Value Stream — Squad Card",
+      "status": "GERAR",
+      "layout_template": "TITLE",
+      "descricao": "Card visual do plano Value Stream recomendado.",
+      "tokens": [
+        {"token": "[SQUAD_PLANO]", "instrucao": "Nome do plano: BX Start, BX Engage, BX Accelerate ou BX Pro"},
+        {"token": "[SQUAD_COMPOSICAO]", "instrucao": "Composição: 'Time customizado: Tech Lead + Senior Backend + Senior Frontend + Equipe de apoio completa' — usar composição EXATA do Atômico"}
+      ],
+      "notas": ""
+    },
+
+    {
+      "num": 34,
+      "titulo": "Value Stream — Time de Projeto (Detalhe)",
+      "status": "GERAR",
+      "layout_template": "DEFAULT",
+      "descricao": "Composição e justificativa do squad Value Stream.",
+      "tokens": [
+        {"token": "[SQUAD_PLANO]", "instrucao": "Nome do plano"},
+        {"token": "[SQUAD_DESCRICAO]", "instrucao": "Descrição detalhada de cada papel: responsabilidades e foco técnico. Usar composição EXATA do Atômico."},
+        {"token": "[SQUAD_JUSTIFICATIVA]", "instrucao": "Justificativa: por que esta composição atende às exigências do projeto/RFP"}
+      ],
+      "notas": ""
+    },
+
+    {
+      "num": 35,
+      "titulo": "Sustain — Squad Card",
+      "status": "CONDICIONAL",
+      "condicao": {
+        "campo_briefing": "SQUAD(S) SUGERIDO(S)",
+        "regra": "Incluir se briefing contém Sustain (Essential | Tuning | Growth)",
+        "se_nao": "Pular — não copiar do template"
+      },
+      "layout_template": "TITLE",
+      "descricao": "Card visual dos planos Sustain. Destaca o plano recomendado.",
+      "tokens": [
+        {"token": "[SQUAD_PLANO]", "instrucao": "Nome do plano Sustain"},
+        {"token": "[SQUAD_COMPOSICAO]", "instrucao": "Descrição do plano: créditos, SLA, tipos de chamado"}
+      ],
+      "notas": ""
+    },
+
+    {
+      "num": 36,
+      "titulo": "Sustain — Time de Projeto (Detalhe)",
+      "status": "CONDICIONAL",
+      "condicao": {
+        "campo_briefing": "SQUAD(S) SUGERIDO(S)",
+        "regra": "Mesmo critério do slide 35",
+        "se_nao": "Pular — não copiar do template"
+      },
+      "layout_template": "DEFAULT",
+      "descricao": "Composição e justificativa do squad Sustain.",
+      "tokens": [
+        {"token": "[SQUAD_PLANO]", "instrucao": "Nome do plano Sustain"},
+        {"token": "[SQUAD_DESCRICAO]", "instrucao": "Descrição detalhada do Sustain"},
+        {"token": "[SQUAD_JUSTIFICATIVA]", "instrucao": "Justificativa da escolha do plano Sustain"}
+      ],
+      "notas": ""
+    },
+
+    {
+      "num": 37,
+      "titulo": "Divisor — Proposta de Investimento",
+      "status": "FIXO",
+      "layout_template": "SECTION_HEADER",
+      "descricao": "Slide de seção. Copia do template sem alteração.",
+      "notas": ""
+    },
+
+    {
+      "num": 38,
+      "titulo": "Investimento — Value Stream",
+      "status": "GERAR",
+      "layout_template": "SECTION_HEADER",
+      "descricao": "Card financeiro do squad Value Stream.",
+      "tokens": [
+        {"token": "[SQUAD_PLANO]", "instrucao": "Nome do plano Value Stream"},
+        {"token": "[INVESTIMENTO_MESES]", "instrucao": "Duração em meses (ex: '4 meses')"},
+        {"token": "[INVESTIMENTO_MENSAL]", "instrucao": "Valor mensal ou 'A definir após Gate de Viabilidade — estimativa indicativa: R$ X'"},
+        {"token": "[INVESTIMENTO_TOTAL]", "instrucao": "Valor total ou 'Estimativa indicativa: R$ X (sujeita a confirmação pelo Gate de Viabilidade)'"}
+      ],
+      "notas": ""
+    },
+
+    {
+      "num": 39,
+      "titulo": "Investimento — Sustain",
+      "status": "CONDICIONAL",
+      "condicao": {
+        "campo_briefing": "SQUAD(S) SUGERIDO(S)",
+        "regra": "Incluir se briefing contém Sustain",
+        "se_nao": "Pular — não copiar do template"
+      },
+      "layout_template": "SECTION_HEADER",
+      "descricao": "Card financeiro do squad Sustain.",
+      "tokens": [
+        {"token": "[SQUAD_PLANO]", "instrucao": "Nome do plano Sustain"},
+        {"token": "[INVESTIMENTO_MENSAL]", "instrucao": "Valor mensal do Sustain"},
+        {"token": "[INVESTIMENTO_TOTAL]", "instrucao": "Valor total do Sustain para o período contratado"}
+      ],
+      "notas": ""
+    },
+
+    {
+      "num": 40,
+      "titulo": "Compromisso de Parceria",
+      "status": "CONDICIONAL",
+      "condicao": {
+        "campo_briefing": "INCLUIR SLIDE COMPROMISSO COMERCIAL",
+        "regra": "Incluir se valor = 'Sim'",
+        "se_nao": "Pular — não copiar do template"
+      },
+      "layout_template": "DEFAULT",
+      "descricao": "Oferta de revisão de preço frente a proposta concorrente equivalente. Texto fixo, apenas [CLIENTE] varia.",
+      "tokens": [
+        {"token": "[CLIENTE]", "instrucao": "Nome do cliente"}
+      ],
+      "notas": ""
+    },
+
+    {
+      "num": 41,
+      "titulo": "Considerações Finais",
+      "status": "GERAR",
+      "layout_template": "DEFAULT",
+      "descricao": "Visão de parceria estratégica e próximos passos.",
+      "tokens": [
+        {"token": "[CLIENTE]", "instrucao": "Nome do cliente"},
+        {"token": "[BULLET_1]", "instrucao": "Resgatar mensagem-chave 1 do Atômico — parceria estratégica, não pontual"},
+        {"token": "[BULLET_2]", "instrucao": "Resgatar mensagem-chave 2 do Atômico — conhecimento específico do stack/contexto"},
+        {"token": "[BULLET_3]", "instrucao": "Resgatar mensagem-chave 3 do Atômico — transferência de conhecimento, autonomia futura"}
+      ],
+      "notas": ""
+    },
+
+    {
+      "num": 42,
+      "titulo": "Premissas da Proposta",
+      "status": "GERAR",
+      "layout_template": "Title and Content",
+      "descricao": "Premissas adotadas e pontos a confirmar. Protege ambos os lados.",
+      "tokens": [
+        {"token": "[BULLET_1]", "instrucao": "Premissa 1 — copiar do Registro de Fatos do Atômico"},
+        {"token": "[BULLET_2]", "instrucao": "Premissa 2 — copiar do Atômico"},
+        {"token": "[BULLET_3]", "instrucao": "Premissa 3 — copiar do Atômico"},
+        {"token": "[BULLET_4]", "instrucao": "Premissa 4 — copiar do Atômico"},
+        {"token": "[BULLET_5]", "instrucao": "Item a confirmar 1 (ex: valor final após Gate de Viabilidade)"},
+        {"token": "[BULLET_6]", "instrucao": "Item a confirmar 2 (ex: critérios de aceite por fase)"},
+        {"token": "[BULLET_7]", "instrucao": "Item a confirmar 3 (ex: custos adicionais de infraestrutura) — se aplicável"}
+      ],
+      "notas": ""
+    },
+
+    {
+      "num": 43,
+      "titulo": "Encerramento",
+      "status": "FIXO",
+      "layout_template": "Title and Content",
+      "descricao": "Slide final com identidade Buildbox, endereço e contato.",
+      "notas": ""
+    }
+
+  ],
+
+  "resumo": {
+    "FIXO": {"quantidade": 22, "slides": [1, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 32, 37, 43]},
+    "MODIFICAR": {"quantidade": 3, "slides": [2, 4, 28]},
+    "GERAR": {"quantidade": 7, "slides": [29, 30, 31, 33, 34, 38, 41, 42]},
+    "CONDICIONAL": {
+      "quantidade": 4,
+      "slides": [35, 36, 39, 40],
+      "detalhe": {
+        "com_sustain": [35, 36, 39],
+        "com_compromisso": [40]
+      }
+    }
+  }
+}
