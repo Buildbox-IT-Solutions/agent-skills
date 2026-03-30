@@ -1,47 +1,126 @@
-# proposals — Buildbox Proposal Engine v2.3
+# proposals — Buildbox Proposal Engine v3.1
 
-Skill de geração automática de propostas técnicas, comerciais e executivas da Buildbox para Claude Code.
+Squad de geração de propostas técnicas, comerciais e executivas da Buildbox para Claude Code.
+Pipeline de 10 agents com assessment arquitetural e de produto em paralelo, review gate com 3 revisores e resume capability entre sessões.
 
 ## Quick Start
 
 ```bash
-cd packages/skills-catalog/skills/\(sales\)/proposals/
 ./install.sh        # Instala globalmente — disponível em qualquer projeto
 ```
 
 Depois, em qualquer pasta no Claude Code:
 
 ```bash
-claude
-/gerar-propostas    # Pipeline completo
+/gerar-propostas      # Técnica + comercial (pipeline completo)
+/proposta-tecnica     # Só técnica
+/proposta-comercial   # Só comercial
+/proposta-executiva   # Deck executivo ~12 slides para C-levels
 ```
 
 ## O que faz
 
-Pipeline de **9 agents** que transforma um briefing de cliente em propostas PPTX completas:
+Transforma um briefing de cliente em propostas estruturadas com validações de qualidade em múltiplas camadas.
 
 ```
-briefing → análise → [arquiteto + produto] → atômico → content JSON → PPTX → review gate
+briefing
+  → analista-briefing (análise estruturada)
+  → [arquiteto-solucao + especialista-produto] (paralelo)
+  → gerador-atomico (fonte única de verdade — aprovação obrigatória)
+  → gerador-resumo-oportunidade
+  → gerador-content-json (array de slides para o Turing)
+  → [revisor-coesao + revisor-estrategico + revisor-viabilidade] (review gate paralelo)
+  → publicador-deck
+  → output/{slug}/
 ```
 
-### Agents de Geração (6)
+**Saída:** 3 arquivos em `output/{cliente_slug}/`:
+- `content_{slug}_turing.json` — input para o Turing (web renderer)
+- `atomico_{slug}.md` — fonte única de verdade
+- `resumo_{slug}.md` — brief da oportunidade com metadados YAML
 
-- **analista-briefing** — Extrai fatos, recomenda squad
-- **arquiteto-solucao** — Assessment técnico com C4, integrações, riscos
-- **especialista-produto** — Outcomes, hipótese, jornada UX, MVP
-- **gerador-atomico** — Documento Atômico (fonte única de verdade)
-- **gerador-content-json** — Preenche tokens dos slides
-- **executor-engine** — Gera PPTXs e valida
+## Interações obrigatórias com o usuário
 
-### Agents de Revisão (3)
+O pipeline não roda de forma autônoma. Há 4 pontos de parada obrigatórios:
 
-- **revisor-coesao** — Dados consistentes entre propostas
-- **revisor-estrategico** — Posicionamento vende? Outcomes ou features?
-- **revisor-viabilidade** — Buildbox consegue entregar? (5 lenses arquiteturais)
+| Etapa | O que valida |
+|---|---|
+| ETAPA 0 | Nome do cliente e projeto |
+| ETAPA 2 | Squad, Sustain, cronograma e condicionais (P1-P4) |
+| ETAPA 3 | Resumo consolidado dos assessments — aprovação antes do Atômico |
+| ETAPA 4 | Documento Atômico completo — sem aprovação explícita o pipeline não avança |
+
+## Resume entre sessões
+
+Se uma execução for interrompida, o pipeline retoma de onde parou na próxima sessão:
+
+```bash
+/gerar-propostas
+# → "Encontrei execução pausada para [cliente] em phase_5. Retomar?"
+```
+
+O estado é persistido em `output/{slug}/STATE.md` e atualizado a cada fase concluída.
+
+## Agents
+
+### Tier 1 — Geração (7)
+
+| Agent | Responsabilidade |
+|---|---|
+| `analista-briefing` | Extrai análise estruturada do briefing, recomenda squad |
+| `arquiteto-solucao` | Assessment técnico com 6 seções — integrações, riscos, kit de diagramas |
+| `especialista-produto` | Assessment de produto com 5 seções — outcomes, hipótese, jornada UX |
+| `gerador-atomico` | Integra assessments, resolve divergências, produz Documento Atômico |
+| `gerador-resumo-oportunidade` | Gera `resumo_{slug}.md` com YAML frontmatter para base de conhecimento |
+| `gerador-content-json` | Transforma Atômico em array de slides com 8 layouts primitivos |
+| `publicador-deck` | Salva os 3 artefatos em `output/{slug}/` e finaliza STATE.md |
+
+### Tier 2 — Revisão (3)
+
+| Agent | Foco | Decisão |
+|---|---|---|
+| `revisor-coesao` | Épicos × sprints, valores numéricos, estrutura JSON | APROVADO / REVISÃO / REJEITADO |
+| `revisor-estrategico` | Posicionamento, tom, outcomes (rubrica 28 pts) | ≥18 APROVADO / 12-17 AJUSTES / <12 REPOSICIONAR |
+| `revisor-viabilidade` | Arquitetura, integrações, cronograma (5 lenses) | FACTÍVEL / COM RESSALVAS / RISCO ALTO |
+
+## Estrutura do projeto
+
+```
+proposals/
+├── squad.yaml              ← Manifesto Buildbox Squad (padrão reutilizável)
+├── SKILL.md                ← Metadata e triggers da skill
+├── install.sh              ← Script de instalação
+├── agents/                 ← 10 agents (7 geração + 3 revisão)
+├── tasks/                  ← 10 definições atômicas de tasks (input/output/checklist)
+├── workflows/              ← Fluxos declarativos YAML com fases e checkpoints
+│   ├── wf-proposta-completa.yaml
+│   ├── wf-proposta-tecnica.yaml
+│   ├── wf-proposta-comercial.yaml
+│   └── wf-proposta-executiva.yaml
+├── checklists/             ← Quality gates declarativos
+│   ├── checklist-atomico.md    ← PROPOSALS-CL-001: gate antes do content JSON
+│   └── output-quality.md       ← PROPOSALS-CL-002: gate final (3 revisores)
+├── commands/               ← 4 slash commands (orquestradores)
+├── config/
+│   └── config.yaml         ← Tiers, handoffs, skip conditions, resume config
+├── references/             ← 6 knowledge files (squads, preços, ICP, narrativa...)
+├── templates/              ← Templates reutilizáveis
+└── content_examples/       ← Exemplo fictício de content JSON
+```
+
+### Output por execução
+
+```
+output/{cliente_slug}/
+├── STATE.md                        ← Estado da execução (resume capability)
+├── content_{slug}_turing.json      ← Input para o Turing
+├── atomico_{slug}.md               ← Fonte única de verdade
+└── resumo_{slug}.md                ← Brief da oportunidade
+```
 
 ## Instalação
 
-### Default: global (recomendado)
+### Global (recomendado)
 
 ```bash
 ./install.sh
@@ -49,18 +128,13 @@ briefing → análise → [arquiteto + produto] → atômico → content JSON �
 
 Instala em:
 
-| O que | Onde | Escopo |
-|-------|------|--------|
-| 9 agents | `~/.claude/agents/` | Qualquer projeto |
-| Skill + 6 references | `~/.claude/skills/buildbox-proposals/` | Qualquer projeto |
-| 4 commands | `~/.claude/commands/` | Qualquer projeto |
-| Engine Python | `~/.buildbox-engine/engine/` | Compartilhado |
-| Templates PPTX | `~/.buildbox-engine/templates/` | Compartilhado |
-| Specs JSON | `~/.buildbox-engine/specs/` | Compartilhado |
+| O que | Onde |
+|---|---|
+| 10 agents | `~/.claude/agents/` |
+| Skill + 6 references | `~/.claude/skills/buildbox-proposals/` |
+| 4 commands | `~/.claude/commands/` |
 
-### Alternativa: por projeto
-
-Se quiser versionar os agents junto com um projeto específico:
+### Por projeto
 
 ```bash
 ./install.sh --project /caminho/do/projeto
@@ -68,110 +142,25 @@ Se quiser versionar os agents junto com um projeto específico:
 
 Instala em `/caminho/do/projeto/.claude/` em vez de `~/.claude/`.
 
-### Outros comandos
+## Padrão Buildbox Squad
 
-```bash
-./install.sh --engine-only    # Só instala engine (sem agents/skills)
-./install.sh --uninstall      # Remove agents, skills e commands de ~/.claude/
-./install.sh --help           # Mostra todas as opções
-```
-
-## Estrutura no repositório
+Este projeto segue o padrão Buildbox Squad definido em `squad.yaml`. A estrutura é reutilizável para qualquer squad futuro:
 
 ```
-proposals/
-├── SKILL.md              ← Skill principal
-├── install.sh            ← Script de instalação
-├── README.md
-├── TESTING.md
-├── agents/               ← 9 agents (Claude Code format)
-│   ├── analista-briefing.md
-│   ├── arquiteto-solucao.md
-│   ├── especialista-produto.md
-│   ├── gerador-atomico.md
-│   ├── gerador-content-json.md
-│   ├── executor-engine.md
-│   ├── revisor-coesao.md
-│   ├── revisor-estrategico.md
-│   └── revisor-viabilidade.md
-├── commands/             ← 4 slash commands
-│   ├── gerar-propostas.md
-│   ├── proposta-tecnica.md
-│   ├── proposta-comercial.md
-│   └── proposta-executiva.md
-├── references/           ← 6 knowledge files
-│   ├── squads-precos.md
-│   ├── icp-posicionamento.md
-│   ├── narrativa-coesao.md
-│   ├── arquitetura-decisoes.md
-│   ├── produto-discovery-ux.md
-│   └── workflow.md
-├── engine/               ← Motor Python
-├── specs/                ← Mapas de tokens
-├── templates/            ← Templates PPTX
-└── content_examples/     ← Exemplo fictício
-```
-
-## Estrutura após instalação
-
-```
-~/.claude/                          ← Global (qualquer projeto)
+{squad-name}/
+├── squad.yaml          # buildbox: runtime: claude-code
 ├── agents/
-│   ├── analista-briefing.md
-│   ├── arquiteto-solucao.md
-│   ├── especialista-produto.md
-│   ├── gerador-atomico.md
-│   ├── gerador-content-json.md
-│   ├── executor-engine.md
-│   ├── revisor-coesao.md
-│   ├── revisor-estrategico.md
-│   └── revisor-viabilidade.md
-├── skills/
-│   └── buildbox-proposals/
-│       ├── SKILL.md
-│       └── references/
-│           ├── squads-precos.md
-│           ├── icp-posicionamento.md
-│           ├── narrativa-coesao.md
-│           ├── arquitetura-decisoes.md
-│           ├── produto-discovery-ux.md
-│           └── workflow.md
-└── commands/
-    ├── gerar-propostas.md
-    ├── proposta-tecnica.md
-    ├── proposta-comercial.md
-    └── proposta-executiva.md
-
-~/.buildbox-engine/                 ← Engine (binários)
-├── engine/*.py
-├── specs/*.json
-├── templates/*.pptx
-└── content_examples/*.json
-```
-
-## Variáveis de ambiente
-
-| Variável | Default | Descrição |
-|----------|---------|-----------|
-| `BUILDBOX_ENGINE_DIR` | `~/.buildbox-engine` | Path do engine, specs e templates |
-
-## Dependências
-
-- Python 3.8+
-- `lxml` (instalado automaticamente pelo install.sh)
-
-## Atualização
-
-Para atualizar após um `git pull`:
-
-```bash
-./install.sh    # Sobrescreve os arquivos em ~/.claude/ e ~/.buildbox-engine/
+├── tasks/
+├── workflows/
+├── checklists/
+├── config/
+└── references/
 ```
 
 ## Compatibilidade
 
 | Ambiente | Suporte |
-|----------|---------|
+|---|---|
 | Claude Code (CLI) | ✅ Completo |
 | Claude Code (VS Code) | ✅ Completo |
 | Cursor / Copilot | ⚠️ Skills funcionam, agents não |

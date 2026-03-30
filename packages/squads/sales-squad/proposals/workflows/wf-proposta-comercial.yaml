@@ -1,0 +1,108 @@
+workflow:
+  id: wf-proposta-comercial
+  name: "Proposta Comercial"
+  trigger: "/proposta-comercial"
+  entry_agent: analista-briefing
+  type: sequential
+  estimated_duration: "25-45 minutos"
+  version: "3.1.0"
+
+  resume:
+    state_file: "output/{slug}/STATE.md"
+    on_existing_state: "perguntar ao usuário se deseja retomar"
+
+  differences_from_complete:
+    - "tipo fixo: comercial"
+    - "pergunta adicional P-decisor (CTO / CEO / CFO / Comitê)"
+    - "arquiteto-solucao pode ser pulado — foco comercial"
+    - "gerador-atomico recebe perfil do decisor para calibrar tom Parte 2"
+    - "revisor-estrategico com peso extra em tom vs. perfil do decisor (C3)"
+
+  phases:
+    - id: phase_0
+      name: "Coleta inicial + perfil do decisor"
+      action: user_input
+      outputs:
+        slug: string
+        cliente: string
+        projeto: string
+        perfil_decisor: "CTO | CEO | CFO | Comite"
+      state_update: "Criar STATE.md com command: /proposta-comercial"
+
+    - id: phase_1
+      name: "Análise do briefing"
+      agent: analista-briefing
+      task: extrair-analise.md
+      depends_on: [phase_0]
+      outputs: {analise_json: object}
+
+    - id: phase_2
+      name: "Confirmações P1-P4 + P-decisor"
+      action: user_confirmation
+      depends_on: [phase_1]
+      outputs:
+        squad: string
+        sustain: string
+        duracao_meses: integer
+        condicionais: object
+        perfil_decisor_confirmado: string
+
+    - id: phase_3
+      name: "Assessment de produto (opcional)"
+      agents: [especialista-produto]
+      parallel: false
+      depends_on: [phase_2]
+      skip_if: "squad == BX Start AND integracoes == 0 AND duracao_meses <= 3"
+      note: "arquiteto-solucao pulado — comercial tem foco em valor de negócio"
+      outputs: {assessment_produto: markdown}
+
+    - id: phase_4
+      name: "Documento Atômico (tom comercial)"
+      agent: gerador-atomico
+      task: gerar-atomico.md
+      depends_on: [phase_3]
+      inputs:
+        instrucao_tom: "Tom calibrado para decisor {perfil_decisor}. Foco em ROI, risco e valor de negócio."
+      outputs: {atomico: markdown}
+      checkpoint:
+        gate: "Usuário aprova explicitamente"
+
+    - id: phase_4b
+      name: "Resumo de oportunidade"
+      agent: gerador-resumo-oportunidade
+      task: gerar-resumo.md
+      depends_on: [phase_4]
+      checklist: checklist-atomico.md
+      outputs: {resumo: markdown}
+
+    - id: phase_5
+      name: "Content JSON comercial"
+      agent: gerador-content-json
+      task: gerar-content-json.md
+      depends_on: [phase_4b]
+      inputs: {tipo: "comercial"}
+      outputs: {content_json: json}
+
+    - id: phase_6
+      name: "Review gate (C3 com peso extra)"
+      agents: [revisor-coesao, revisor-estrategico, revisor-viabilidade]
+      parallel: true
+      depends_on: [phase_5]
+      checklist: output-quality.md
+      note: "revisor-estrategico: peso extra em C3 (tom vs. perfil do decisor)"
+      checkpoint:
+        gate: "Coesão APROVADO AND Estratégico >= 18 AND Viabilidade != RISCO ALTO"
+        max_cycles: 2
+
+    - id: phase_7
+      name: "Publicar deck"
+      agent: publicador-deck
+      task: publicar-deck.md
+      depends_on: [phase_6]
+      inputs: {type: "comercial"}
+      state_update: "Marcar STATE.md como completed"
+
+  shortcut:
+    condition: "content JSON e Atômico já existem em output/{slug}/"
+    skip_to: phase_6
+    description: "Confirmar que type=comercial, ir direto ao review gate"

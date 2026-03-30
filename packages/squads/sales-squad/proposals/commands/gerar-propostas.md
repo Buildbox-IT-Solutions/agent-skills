@@ -42,12 +42,63 @@ ETAPA 8 → Entrega com caminhos dos arquivos
 
 ---
 
-## ETAPA 0 — Perguntas iniciais (antes do briefing)
-
-Antes de processar qualquer briefing, confirme:
+## ETAPA 0 — Verificação de Estado e Perguntas Iniciais
 
 **P0. Nome do cliente**
 > "Qual o nome do cliente e do projeto? (será usado como slug para a pasta de output)"
+
+**Após receber o slug**, verifique se existe `output/{slug}/STATE.md` com `status: in_progress`:
+
+```
+SE output/{slug}/STATE.md existe E status != "completed":
+  → Informar: "Encontrei uma execução pausada para [cliente] em [current_phase]. Deseja retomar de onde parou ou iniciar do zero?"
+  → SE retomar:
+      Carregar outputs disponíveis listados no STATE.md
+      Pular as fases já marcadas como [x]
+      Continuar a partir de current_phase
+  → SE iniciar do zero:
+      Prosseguir normalmente — arquivos anteriores ficam em output/{slug}/ como backup
+
+SE output/{slug}/STATE.md não existe:
+  → Criar STATE.md com status: in_progress e current_phase: phase_1
+  → Prosseguir normalmente
+```
+
+**Formato do STATE.md a criar/atualizar:**
+```markdown
+---
+slug: {slug}
+cliente: {nome do cliente}
+command: /gerar-propostas
+started_at: {timestamp}
+updated_at: {timestamp}
+status: in_progress
+current_phase: phase_1
+---
+
+# Estado da Execução
+
+## Fases
+
+- [ ] phase_1 — Análise do briefing
+- [ ] phase_2 — Confirmações do usuário
+- [ ] phase_3 — Assessments paralelos
+- [ ] phase_4 — Documento Atômico
+- [ ] phase_4b — Resumo de oportunidade
+- [ ] phase_5 — Content JSON
+- [ ] phase_6 — Review gate
+- [ ] phase_7 — Publicar deck
+
+## Outputs Disponíveis
+
+(preenchido ao longo do pipeline)
+
+## Contexto para Retomada
+
+(preenchido após phase_2)
+```
+
+**Atualizar STATE.md ao concluir cada fase:** marcar `[x]` na fase, atualizar `current_phase` para a próxima, registrar outputs salvos e contexto relevante para retomada.
 
 ---
 

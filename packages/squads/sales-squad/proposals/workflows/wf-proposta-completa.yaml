@@ -1,0 +1,159 @@
+workflow:
+  id: wf-proposta-completa
+  name: "Proposta Técnica + Comercial (Completa)"
+  trigger: "/gerar-propostas"
+  entry_agent: analista-briefing
+  type: sequential
+  estimated_duration: "30-60 minutos"
+  version: "3.1.0"
+
+  resume:
+    state_file: "output/{slug}/STATE.md"
+    on_existing_state: "perguntar ao usuário se deseja retomar"
+
+  phases:
+    - id: phase_0
+      name: "Coleta inicial"
+      action: user_input
+      description: "Perguntar nome do cliente e projeto (slug)"
+      outputs:
+        cliente: string
+        projeto: string
+        slug: string
+      state_update: "Registrar slug e criar STATE.md inicial"
+
+    - id: phase_1
+      name: "Análise do briefing"
+      agent: analista-briefing
+      task: extrair-analise.md
+      depends_on: [phase_0]
+      inputs:
+        briefing: "markdown fornecido pelo usuário"
+      outputs:
+        analise_json: object
+      state_update: "Marcar phase_1 como concluída, salvar analise_json"
+
+    - id: phase_2
+      name: "Confirmações do usuário"
+      action: user_confirmation
+      depends_on: [phase_1]
+      description: "Perguntas P1-P4: squad, sustain, cronograma, condicionais"
+      outputs:
+        squad: "BX Start | BX Engage | BX Accelerate | BX Pro"
+        sustain: "Essential | Tuning | Growth | null"
+        duracao_meses: integer
+        condicionais:
+          compromisso: boolean
+          experiencia_previa: boolean
+          exibir_investimento: boolean
+      state_update: "Marcar phase_2 como concluída, salvar confirmações"
+
+    - id: phase_3
+      name: "Assessments paralelos"
+      agents: [arquiteto-solucao, especialista-produto]
+      tasks: [assessment-arquitetural.md, assessment-produto.md]
+      parallel: true
+      depends_on: [phase_2]
+      skip_if: "squad == BX Start AND integracoes == 0 AND duracao_meses <= 3"
+      inputs:
+        analise_json: "output de phase_1"
+        confirmacoes: "output de phase_2"
+        briefing_original: "markdown original"
+      outputs:
+        assessment_arquitetural: markdown
+        assessment_produto: markdown
+      checkpoint:
+        gate: "Ambos assessments concluídos"
+        user_validation: "Apresentar resumo consolidado — aguardar aprovação"
+      state_update: "Marcar phase_3 como concluída, salvar assessments"
+
+    - id: phase_4
+      name: "Documento Atômico"
+      agent: gerador-atomico
+      task: gerar-atomico.md
+      depends_on: [phase_3]
+      inputs:
+        analise_json: "output de phase_1"
+        assessment_arquitetural: "output de phase_3 (ou null se pulado)"
+        assessment_produto: "output de phase_3 (ou null se pulado)"
+        confirmacoes: "output de phase_2"
+      outputs:
+        atomico: markdown
+      checkpoint:
+        gate: "Usuário aprova o Atômico explicitamente"
+        veto: "HALT se usuário solicitar revisão — retornar ao gerador-atomico"
+        note: "O Atômico é imutável após aprovação"
+      state_update: "Marcar phase_4 como concluída, salvar atomico"
+
+    - id: phase_4b
+      name: "Resumo de oportunidade"
+      agent: gerador-resumo-oportunidade
+      task: gerar-resumo.md
+      depends_on: [phase_4]
+      checklist: checklist-atomico.md
+      description: "Validar Atômico via PROPOSALS-CL-001 antes de prosseguir"
+      inputs:
+        atomico: "output de phase_4"
+        assessments: "outputs de phase_3 (se disponíveis)"
+      outputs:
+        resumo: markdown
+      state_update: "Marcar phase_4b como concluída, salvar resumo"
+
+    - id: phase_5
+      name: "Content JSON"
+      agent: gerador-content-json
+      task: gerar-content-json.md
+      depends_on: [phase_4b]
+      inputs:
+        atomico: "output de phase_4"
+        assessments: "outputs de phase_3 (se disponíveis)"
+        tipo: "tecnica+comercial"
+      outputs:
+        content_json: json
+      state_update: "Marcar phase_5 como concluída, salvar content_json path"
+
+    - id: phase_6
+      name: "Review gate"
+      agents: [revisor-coesao, revisor-estrategico, revisor-viabilidade]
+      tasks: [revisar-coesao.md, revisar-estrategia.md, revisar-viabilidade.md]
+      parallel: true
+      depends_on: [phase_5]
+      checklist: output-quality.md
+      inputs:
+        content_json: "output de phase_5"
+        atomico: "output de phase_4"
+      outputs:
+        resultado_coesao: "APROVADO | REVISÃO | REJEITADO"
+        resultado_estrategico: "score 0-28 + status"
+        resultado_viabilidade: "FACTÍVEL | FACTÍVEL COM RESSALVAS | RISCO ALTO"
+      checkpoint:
+        gate: "Coesão APROVADO AND Estratégico >= 18 AND Viabilidade != RISCO ALTO"
+        on_fail_coesao_rejeitado: "Regenerar JSON (retornar a phase_5)"
+        on_fail_coesao_revisao: "Corrigir JSON + re-executar revisor-coesao"
+        on_fail_estrategico_reposicionar: "Refazer Atômico Parte 2 (retornar a phase_4)"
+        on_fail_estrategico_ajustes: "Corrigir JSON + re-avaliar estratégico"
+        on_fail_viabilidade_alto: "Pausar — apresentar riscos ao usuário antes de publicar"
+        max_cycles: 2
+      state_update: "Marcar phase_6 como concluída, salvar resultados do gate"
+
+    - id: phase_7
+      name: "Publicar deck"
+      agent: publicador-deck
+      task: publicar-deck.md
+      depends_on: [phase_6]
+      inputs:
+        content_json: "object"
+        atomico: "markdown"
+        resumo: "markdown"
+        cliente_slug: "string"
+        type: "tecnica+comercial"
+      outputs:
+        output_path: "output/{slug}/"
+      state_update: "Marcar STATE.md como completed"
+
+completion_criteria:
+  - "content_json salvo em output/{slug}/"
+  - "atomico salvo em output/{slug}/"
+  - "resumo salvo em output/{slug}/"
+  - "review gate: coesão APROVADO + estratégico >= 18 + viabilidade factível"
+  - "STATE.md com status: completed"

@@ -1,0 +1,78 @@
+squad:
+  name: proposals
+  version: "3.1.0"
+  entry_agent: analista-briefing
+  runtime: claude-code
+
+tiers:
+  tier_0:
+    name: "Orquestração"
+    note: "Via slash commands — gerar-propostas, proposta-tecnica, proposta-comercial, proposta-executiva"
+  tier_1_generation:
+    name: "Geração"
+    agents:
+      - analista-briefing
+      - arquiteto-solucao
+      - especialista-produto
+      - gerador-atomico
+      - gerador-resumo-oportunidade
+      - gerador-content-json
+      - publicador-deck
+  tier_2_review:
+    name: "Revisão"
+    agents:
+      - revisor-coesao
+      - revisor-estrategico
+      - revisor-viabilidade
+
+handoffs:
+  analista-briefing:
+    routes_to: [arquiteto-solucao, especialista-produto]
+    note: "Paralelo — ambos recebem analise_json + briefing"
+  arquiteto-solucao:
+    collaborates_with: [especialista-produto]
+    routes_to: [gerador-atomico]
+    conflict_resolution: "Divergência de arquitetura → segue arquiteto"
+  especialista-produto:
+    collaborates_with: [arquiteto-solucao]
+    routes_to: [gerador-atomico]
+    conflict_resolution: "Divergência de escopo/produto → segue especialista"
+  gerador-atomico:
+    routes_to: [gerador-resumo-oportunidade]
+    note: "Atômico é imutável após aprovação do usuário"
+  gerador-resumo-oportunidade:
+    routes_to: [gerador-content-json]
+  gerador-content-json:
+    routes_to: [revisor-coesao, revisor-estrategico, revisor-viabilidade]
+    note: "Review gate paralelo"
+  revisor-coesao:
+    routes_to: [publicador-deck]
+    on_fail_rejeitado: [gerador-content-json]
+    on_fail_revisao: [gerador-content-json]
+  revisor-estrategico:
+    routes_to: [publicador-deck]
+    on_fail_reposicionar: [gerador-atomico]
+    on_fail_ajustes: [gerador-content-json]
+  revisor-viabilidade:
+    routes_to: [publicador-deck]
+    on_fail_risco_alto: null  # Escalar para o usuário — não redireciona automaticamente
+  publicador-deck:
+    routes_to: null  # Fim do pipeline
+
+skip_conditions:
+  assessments_paralelos:
+    agents: [arquiteto-solucao, especialista-produto]
+    skip_if: "squad == BX Start AND integracoes == 0 AND duracao_meses <= 3"
+    fallback: "Ir direto da ETAPA 2 para ETAPA 4 (gerador-atomico)"
+
+resume:
+  state_file_path: "output/{slug}/STATE.md"
+  check_at_startup: true
+  prompt_user: "Encontrei execução pausada para '{cliente}' em {current_phase}. Retomar de onde parou?"
+  on_resume: "Carregar outputs existentes dos arquivos em output/{slug}/ e continuar a partir da fase indicada"
+  on_new: "Iniciar do zero — manter arquivos anteriores em output/{slug}/ como backup"
+
+context_strategy:
+  model: "fresh_context_per_agent"
+  note: "Cada agent é um subagente com contexto limpo de 200K tokens"
+  pass_only_required_inputs: true

@@ -1,0 +1,124 @@
+workflow:
+  id: wf-proposta-executiva
+  name: "Proposta Executiva (Deck C-Level)"
+  trigger: "/proposta-executiva"
+  entry_agent: analista-briefing
+  type: sequential
+  estimated_duration: "20-35 minutos"
+  version: "3.1.0"
+
+  resume:
+    state_file: "output/{slug}/STATE.md"
+    on_existing_state: "perguntar ao usuário se deseja retomar"
+
+  differences_from_complete:
+    - "tipo fixo: executiva"
+    - "pergunta adicional P-exec: UMA mensagem principal para o decisor C-level"
+    - "pipeline enxuto: apenas 3 perguntas de confirmação"
+    - "gerador-atomico recebe instrução de tom EXECUTIVO obrigatória"
+    - "gerador-content-json produz ~12 slides (vs. 20-25 do completo)"
+    - "revisor-estrategico: C3 (tom) com peso MÁXIMO — linguagem técnica = nota 1"
+
+  phases:
+    - id: phase_0
+      name: "Coleta inicial + mensagem principal"
+      action: user_input
+      outputs:
+        slug: string
+        cliente: string
+        projeto: string
+        mensagem_principal: "UMA mensagem que o decisor C-level deve levar da reunião"
+      state_update: "Criar STATE.md com command: /proposta-executiva"
+
+    - id: phase_1
+      name: "Análise do briefing (tom executivo)"
+      agent: analista-briefing
+      task: extrair-analise.md
+      depends_on: [phase_0]
+      inputs:
+        instrucao_tom: "tom = executivo"
+      outputs: {analise_json: object}
+
+    - id: phase_2
+      name: "3 confirmações simplificadas"
+      action: user_confirmation
+      depends_on: [phase_1]
+      description: "P1: squad+investimento / P2: cronograma macro / P3: exibir valores"
+      outputs:
+        squad: string
+        duracao_meses: integer
+        exibir_investimento: boolean
+
+    - id: phase_3
+      name: "Assessments (opcionais)"
+      agents: [especialista-produto]
+      parallel: false
+      depends_on: [phase_2]
+      skip_if: "briefing suficientemente claro para narrativa executiva"
+      note: "Executiva raramente precisa de assessment técnico profundo"
+      outputs: {assessment_produto: markdown}
+
+    - id: phase_4
+      name: "Documento Atômico (tom EXECUTIVO)"
+      agent: gerador-atomico
+      task: gerar-atomico.md
+      depends_on: [phase_3]
+      inputs:
+        instrucao_tom: |
+          Tom calibrado: EXECUTIVO. Decisor C-level.
+          Foco em risco, valor de negócio e diferencial estratégico.
+          Sem detalhes técnicos profundos.
+          Cada slide deve ter UMA mensagem que o decisor leva da reunião.
+          A mensagem principal '{mensagem_principal}' deve aparecer explicitamente
+          no Atômico Parte 2 e ser resgatada no closing.
+      outputs: {atomico: markdown}
+      checkpoint:
+        gate: "Usuário aprova explicitamente"
+
+    - id: phase_4b
+      name: "Resumo de oportunidade"
+      agent: gerador-resumo-oportunidade
+      task: gerar-resumo.md
+      depends_on: [phase_4]
+      checklist: checklist-atomico.md
+      outputs: {resumo: markdown}
+
+    - id: phase_5
+      name: "Content JSON executivo (~12 slides)"
+      agent: gerador-content-json
+      task: gerar-content-json.md
+      depends_on: [phase_4b]
+      inputs:
+        tipo: "executiva"
+        target_slides: 12
+        mensagem_principal: "{mensagem_principal}"
+      outputs: {content_json: json}
+
+    - id: phase_6
+      name: "Review gate (C3 peso máximo)"
+      agents: [revisor-coesao, revisor-estrategico, revisor-viabilidade]
+      parallel: true
+      depends_on: [phase_5]
+      checklist: output-quality.md
+      note: |
+        revisor-estrategico critérios adicionais para executiva:
+        - C3 (tom) peso MÁXIMO — linguagem técnica = nota 1
+        - Cada slide funciona sozinho?
+        - Mensagem principal aparece no closing?
+        - Closing tem próximo passo concreto (data, ação, responsável)?
+      checkpoint:
+        gate: "Coesão APROVADO AND Estratégico >= 18 AND Viabilidade != RISCO ALTO"
+        max_cycles: 2
+
+    - id: phase_7
+      name: "Publicar deck"
+      agent: publicador-deck
+      task: publicar-deck.md
+      depends_on: [phase_6]
+      inputs: {type: "executiva"}
+      state_update: "Marcar STATE.md como completed"
+
+  shortcut:
+    condition: "content JSON e Atômico já existem em output/{slug}/"
+    skip_to: phase_6
+    description: "Confirmar que type=executiva, ir direto ao review gate"

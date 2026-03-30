@@ -1,0 +1,96 @@
+workflow:
+  id: wf-proposta-tecnica
+  name: "Proposta Técnica"
+  trigger: "/proposta-tecnica"
+  entry_agent: analista-briefing
+  type: sequential
+  estimated_duration: "25-45 minutos"
+  version: "3.1.0"
+
+  resume:
+    state_file: "output/{slug}/STATE.md"
+    on_existing_state: "perguntar ao usuário se deseja retomar"
+
+  differences_from_complete:
+    - "tipo fixo: tecnica"
+    - "gerador-content-json recebe tipo=tecnica"
+    - "revisor-estrategico avalia sem reforço executivo"
+    - "revisor-coesao valida apenas JSON técnico"
+
+  phases:
+    - id: phase_0
+      name: "Coleta inicial"
+      action: user_input
+      outputs: {slug: string, cliente: string, projeto: string}
+      state_update: "Criar STATE.md com command: /proposta-tecnica"
+
+    - id: phase_1
+      name: "Análise do briefing"
+      agent: analista-briefing
+      task: extrair-analise.md
+      depends_on: [phase_0]
+      outputs: {analise_json: object}
+
+    - id: phase_2
+      name: "Confirmações P1-P4"
+      action: user_confirmation
+      depends_on: [phase_1]
+      outputs: {squad: string, sustain: string, duracao_meses: integer, condicionais: object}
+
+    - id: phase_3
+      name: "Assessments paralelos"
+      agents: [arquiteto-solucao, especialista-produto]
+      parallel: true
+      depends_on: [phase_2]
+      skip_if: "squad == BX Start AND integracoes == 0 AND duracao_meses <= 3"
+      outputs: {assessment_arquitetural: markdown, assessment_produto: markdown}
+      checkpoint:
+        user_validation: "Apresentar resumo consolidado — aguardar aprovação"
+
+    - id: phase_4
+      name: "Documento Atômico"
+      agent: gerador-atomico
+      task: gerar-atomico.md
+      depends_on: [phase_3]
+      outputs: {atomico: markdown}
+      checkpoint:
+        gate: "Usuário aprova explicitamente"
+
+    - id: phase_4b
+      name: "Resumo de oportunidade"
+      agent: gerador-resumo-oportunidade
+      task: gerar-resumo.md
+      depends_on: [phase_4]
+      checklist: checklist-atomico.md
+      outputs: {resumo: markdown}
+
+    - id: phase_5
+      name: "Content JSON técnico"
+      agent: gerador-content-json
+      task: gerar-content-json.md
+      depends_on: [phase_4b]
+      inputs: {tipo: "tecnica"}
+      outputs: {content_json: json}
+
+    - id: phase_6
+      name: "Review gate"
+      agents: [revisor-coesao, revisor-estrategico, revisor-viabilidade]
+      parallel: true
+      depends_on: [phase_5]
+      checklist: output-quality.md
+      checkpoint:
+        gate: "Coesão APROVADO AND Estratégico >= 18 AND Viabilidade != RISCO ALTO"
+        max_cycles: 2
+
+    - id: phase_7
+      name: "Publicar deck"
+      agent: publicador-deck
+      task: publicar-deck.md
+      depends_on: [phase_6]
+      inputs: {type: "tecnica"}
+      state_update: "Marcar STATE.md como completed"
+
+  shortcut:
+    condition: "content JSON e Atômico já existem em output/{slug}/"
+    skip_to: phase_6
+    description: "Confirmar que type=tecnica, ir direto ao review gate"

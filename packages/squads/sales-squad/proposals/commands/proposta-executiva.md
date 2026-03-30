@@ -41,6 +41,19 @@ ETAPA 8 → Entrega com caminhos dos arquivos
 **P0. Cliente e projeto**
 > "Qual o nome do cliente e do projeto? (usado como slug para a pasta de output)"
 
+**Após receber o slug**, verifique se existe `output/{slug}/STATE.md` com `status: in_progress`:
+
+```
+SE output/{slug}/STATE.md existe E status != "completed":
+  → Informar: "Encontrei uma execução pausada para [cliente] em [current_phase]. Deseja retomar de onde parou ou iniciar do zero?"
+  → SE retomar: carregar outputs disponíveis e pular fases já marcadas [x]
+  → SE iniciar do zero: prosseguir normalmente
+
+SE não existe: criar STATE.md com status: in_progress, command: /proposta-executiva
+```
+
+Atualizar STATE.md ao concluir cada fase: marcar `[x]`, atualizar `current_phase`, registrar outputs.
+
 **P-exec. Mensagem principal**
 > "Qual a UMA mensagem que o decisor C-level precisa levar desta reunião?"
 > (Esta mensagem deve aparecer com destaque no closing e guiar o arco narrativo)
