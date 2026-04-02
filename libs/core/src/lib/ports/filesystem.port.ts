@@ -22,6 +22,15 @@ export interface FileSystemPort {
   writeFile(path: string, content: string, encoding: string): Promise<void>
 
   /**
+   * Writes a text file to disk synchronously, replacing any existing content.
+   *
+   * @param path - Absolute or relative file path to write.
+   * @param content - Text content to persist.
+   * @param encoding - Text encoding used to encode the file contents.
+   */
+  writeFileSync(path: string, content: string, encoding: string): void
+
+  /**
    * Appends text content to an existing file.
    *
    * @param path - Absolute or relative file path to append to.
@@ -41,6 +50,14 @@ export interface FileSystemPort {
   mkdir(path: string, options?: { recursive?: boolean }): Promise<void>
 
   /**
+   * Creates a directory synchronously.
+   *
+   * @param path - Directory path to create.
+   * @param options - Optional directory creation behavior.
+   */
+  mkdirSync(path: string, options?: { recursive?: boolean }): void
+
+  /**
    * Removes a file system path.
    *
    * @param path - File or directory path to remove.
@@ -48,6 +65,14 @@ export interface FileSystemPort {
    * @returns A promise that resolves when the path has been removed.
    */
   rm(path: string, options?: { recursive?: boolean; force?: boolean }): Promise<void>
+
+  /**
+   * Removes a file system path synchronously.
+   *
+   * @param path - File or directory path to remove.
+   * @param options - Optional removal behavior.
+   */
+  rmSync(path: string, options?: { recursive?: boolean; force?: boolean }): void
 
   /**
    * Renames or moves a file system path.
@@ -130,8 +155,5 @@ export interface FileSystemPort {
    * @param options - Optional read behavior.
    * @returns The discovered directory entries.
    */
-  readdirSync(
-    path: string,
-    options?: { withFileTypes: true },
-  ): { name: string; isDirectory(): boolean }[]
+  readdirSync(path: string, options?: { withFileTypes: true }): { name: string; isDirectory(): boolean }[]
 }

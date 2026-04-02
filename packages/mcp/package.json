@@ -1,6 +1,6 @@
 {
   "name": "@tech-leads-club/agent-skills-mcp",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "The official MCP for agent-skills. Curated catalog, progressive disclosure flow: Search → load canonical SKILL.md → fetch only validated references. Safe, lean, zero config.",
   "author": "Tech Leads Club",
   "license": "MIT",
@@ -38,12 +38,12 @@
     "start:dev": "nx build @tech-leads-club/agent-skills-mcp --configuration=development && npx @modelcontextprotocol/inspector node ../../dist/packages/mcp/main.js"
   },
   "dependencies": {
-    "fastmcp": "^3.33.0",
+    "fastmcp": "^3.34.0",
     "fuse.js": "^7.1.0",
     "ky": "^1.14.3",
     "zod": "^4.3.6"
   },
   "devDependencies": {
-    "@jest/globals": "30.2.0"
+    "@jest/globals": "30.3.0"
   }
 }

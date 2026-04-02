@@ -2,6 +2,9 @@ name: 'Security Scan'
 description: 'Run incremental security scan on skills catalog'
 
 inputs:
+  snyk_token:
+    description: 'Snyk API token (pass secrets.SNYK_TOKEN from the workflow — composite actions cannot read secrets directly)'
+    required: true
   artifact-name:
     description: 'Name for the uploaded scan results artifact'
     required: true
@@ -38,13 +41,14 @@ runs:
 
     - name: Run security scan
       id: scan
-      if: false # TODO: re-enable security scan
       shell: bash
+      env:
+        SNYK_TOKEN: ${{ inputs.snyk_token }}
       run: npx nx run @tech-leads-club/skills-catalog:security-scan || NX_NO_CLOUD=true npx nx run @tech-leads-club/skills-catalog:security-scan
       continue-on-error: true
 
     - name: Upload scan results
-      if: always()
+      if: always() && (steps.scan.outcome == 'success' || steps.scan.outcome == 'failure')
       uses: actions/upload-artifact@v4
       with:
         name: ${{ inputs.artifact-name }}
