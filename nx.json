@@ -69,7 +69,7 @@
         "refactor": {
           "semverBump": "patch"
         },
-        "chore": false,
+        "chore": { "semverBump": "patch", "changelog": { "hidden": true } },
         "test": false,
         "style": false,
         "build": false,
@@ -111,5 +111,6 @@
       "inputs": ["production", "^production"]
     }
   },
-  "defaultBase": "main"
+  "defaultBase": "main",
+  "analytics": false
 }

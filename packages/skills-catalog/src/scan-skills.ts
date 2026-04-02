@@ -88,6 +88,19 @@ const SKILLS_DIR = join(__dirname, '..', 'skills')
 const forceRescan = process.argv.includes('--force')
 const updateAllowlist = process.argv.includes('--update-allowlist')
 
+// Scanner infrastructure failure codes — do not cache these so the next run retries the scan
+const SCANNER_INFRASTRUCTURE_CODES = new Set([
+  'SCANNER_PROCESS_FAILED',
+  'SCANNER_SPAWN_ERROR',
+  'SCANNER_PARSE_ERROR',
+  'SCANNER_MISSING_OUTPUT',
+  'SCANNER_INTERNAL_ERROR',
+])
+
+function isOnlyInfrastructureFailures(issues: ScanIssue[]): boolean {
+  return issues.length > 0 && issues.every((i) => SCANNER_INFRASTRUCTURE_CODES.has(i.code))
+}
+
 // Main execution wrapper
 async function main() {
   try {
@@ -101,6 +114,12 @@ async function main() {
 
     // 2. Load cache and allowlist
     const cache = loadCache()
+    // Do not reuse cached scanner-infrastructure failures (e.g. old mcp-scan or broken-run cache from CI)
+    for (const [name, entry] of Object.entries(cache.skills)) {
+      if (isOnlyInfrastructureFailures(entry.issues)) {
+        delete cache.skills[name]
+      }
+    }
     const allowlist = loadAllowlist()
 
     // 3. Check for expired allowlist entries
@@ -141,20 +160,36 @@ async function main() {
     printSummaryLine('→', `${toScan.length} to scan (new/modified)`)
     console.log()
 
+    const currentRunResults = new Map<string, ScanIssue[]>() // filled by scan; infrastructure-only failures are not cached
+
     // 6. Scan changed skills
     if (toScan.length > 0) {
       console.log(
         chalk.cyan(`🚀 Scanning ${toScan.length} skills (parallel: ${Math.min(PARALLEL_JOBS, toScan.length)})...`),
       )
 
-      // Check uvx availability and pre-heat the scanner installation
+      // Check uvx availability and pre-heat the scanner installation (snyk-agent-scan; formerly mcp-scan)
       try {
-        process.stdout.write(chalk.cyan('⏳ Checking environment and updating mcp-scan tool...\n'))
-        execSync('uvx --refresh mcp-scan@latest --help', { stdio: 'ignore' })
-        process.stdout.write(chalk.green('✓ mcp-scan is ready and updated.\n\n'))
+        process.stdout.write(chalk.cyan('⏳ Checking environment and updating snyk-agent-scan tool...\n'))
+        execSync('uvx --refresh snyk-agent-scan@latest --help', { stdio: 'ignore' })
+        process.stdout.write(chalk.green('✓ snyk-agent-scan is ready and updated.\n\n'))
       } catch {
         console.error(chalk.red("❌ 'uvx' not found. Install uv: https://docs.astral.sh/uv/"))
         // Generate a failure report instead of just exiting
+        const failureReport: ScanReport = {
+          skills: [],
+          summary: { critical: 1, high: 0, medium: 0, low: 0, allowlisted: 0 },
+          scannedAt: new Date().toISOString(),
+          scanned: 0,
+          cached: 0,
+        }
+        writeFileSync(OUTPUT_FILE, JSON.stringify(failureReport, null, 2))
+        process.exit(1)
+      }
+
+      if (!process.env['SNYK_TOKEN']?.trim()) {
+        console.error(chalk.red('❌ SNYK_TOKEN is not set. snyk-agent-scan requires it for scanning.'))
+        console.error(chalk.gray('   Set it in CI secrets or run: SNYK_TOKEN=<your-token> npm run scan'))
         const failureReport: ScanReport = {
           skills: [],
           summary: { critical: 1, high: 0, medium: 0, low: 0, allowlisted: 0 },
@@ -200,7 +235,7 @@ async function main() {
           const mediumCount = issues.filter((i) => i.severity === 'medium').length
 
           if (critCount > 0 || highCount > 0) {
-            const parts = []
+            const parts: string[] = []
             if (critCount > 0) parts.push(chalk.red(`${critCount}C`))
             if (highCount > 0) parts.push(chalk.red(`${highCount}H`))
             if (mediumCount > 0) parts.push(chalk.yellow(`${mediumCount}M`))
@@ -213,8 +248,11 @@ async function main() {
             )
           }
 
-          // Update cache
-          cache.skills[skill.name] = { contentHash: skill.contentHash, issues, scannedAt: new Date().toISOString() }
+          currentRunResults.set(skill.name, issues)
+          // Do not cache scanner infrastructure failures so the next run retries instead of reusing the failure
+          if (!isOnlyInfrastructureFailures(issues)) {
+            cache.skills[skill.name] = { contentHash: skill.contentHash, issues, scannedAt: new Date().toISOString() }
+          }
         },
       )
 
@@ -231,13 +269,18 @@ async function main() {
       console.log()
     }
 
-    // 7. Merge all results (cached + newly scanned)
+    // 7. Merge all results (current run takes precedence; then cached — infrastructure failures are not cached)
     const allIssues: ScanIssue[] = []
 
     for (const skill of skills) {
-      const cacheEntry = cache.skills[skill.name]
-      if (cacheEntry) {
-        allIssues.push(...cacheEntry.issues)
+      const fromCurrentRun = currentRunResults.get(skill.name)
+      if (fromCurrentRun !== undefined) {
+        allIssues.push(...fromCurrentRun)
+      } else {
+        const cacheEntry = cache.skills[skill.name]
+        if (cacheEntry) {
+          allIssues.push(...cacheEntry.issues)
+        }
       }
     }
 
@@ -372,7 +415,10 @@ async function scanSkill(skill: SkillInfo): Promise<ScanIssue[]> {
     const chunks: Buffer[] = []
     const errChunks: Buffer[] = []
 
-    const proc = spawn('uvx', ['mcp-scan@latest', '--skills', skill.dir, '--json'], { timeout: 120_000 })
+    const proc = spawn('uvx', ['snyk-agent-scan@latest', '--skills', skill.dir, '--json'], {
+      timeout: 120_000,
+      env: process.env, // ensure SNYK_TOKEN is passed to the child
+    })
 
     proc.stdout.on('data', (chunk: Buffer) => chunks.push(chunk))
     proc.stderr.on('data', (chunk: Buffer) => errChunks.push(chunk))
@@ -388,10 +434,11 @@ async function scanSkill(skill: SkillInfo): Promise<ScanIssue[]> {
           .join('\n')
 
         if (!output || code !== 0) {
+          const errSnippet = stderr.trim().slice(0, 500) || 'No output (check SNYK_TOKEN and network)'
           return resolve([
             {
               code: 'SCANNER_PROCESS_FAILED',
-              message: `mcp-scan execution failed (code ${code}): ${stderr.slice(0, 250) || 'No output'}`,
+              message: `snyk-agent-scan execution failed (code ${code}): ${errSnippet}`,
               reference: [0, null],
               extra_data: {
                 risk_score: 10,
@@ -412,7 +459,7 @@ async function scanSkill(skill: SkillInfo): Promise<ScanIssue[]> {
           return resolve([
             {
               code: 'SCANNER_MISSING_OUTPUT',
-              message: `mcp-scan returned empty JSON for ${skill.name}`,
+              message: `snyk-agent-scan returned empty JSON for ${skill.name}`,
               reference: [0, null],
               extra_data: {
                 risk_score: 10,
@@ -429,15 +476,15 @@ async function scanSkill(skill: SkillInfo): Promise<ScanIssue[]> {
         const result = data[firstKey]!
         const issues: ScanIssue[] = []
 
-        // Catch internal mcp-scan errors
+        // Catch internal snyk-agent-scan errors
         if (result.error && result.error.is_failure !== false) {
           issues.push({
             code: 'SCANNER_INTERNAL_ERROR',
-            message: `mcp-scan error: ${result.error.message || result.error.category || 'Unknown error'}`,
+            message: `snyk-agent-scan error: ${result.error.message || result.error.category || 'Unknown error'}`,
             reference: [0, null],
             extra_data: {
               risk_score: 10,
-              reason: 'mcp-scan encountered an error while scanning',
+              reason: 'snyk-agent-scan encountered an error while scanning',
               thought_process: JSON.stringify(result.error.traceback || ''),
               severity: 'critical',
             },
@@ -477,7 +524,7 @@ async function scanSkill(skill: SkillInfo): Promise<ScanIssue[]> {
       resolve([
         {
           code: 'SCANNER_SPAWN_ERROR',
-          message: `Failed to spawn mcp-scan: ${err.message}`,
+          message: `Failed to spawn snyk-agent-scan: ${err.message}`,
           reference: [0, null],
           extra_data: { risk_score: 10, reason: 'Tool execution failed', thought_process: '', severity: 'critical' },
           skill: skill.name,

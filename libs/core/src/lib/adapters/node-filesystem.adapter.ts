@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import {
   appendFile,
   cp,
@@ -39,6 +39,13 @@ export class NodeFileSystemAdapter implements FileSystemPort {
   /**
    * @inheritdoc
    */
+  public writeFileSync(path: string, content: string, encoding: string): void {
+    writeFileSync(path, content, encoding as BufferEncoding)
+  }
+
+  /**
+   * @inheritdoc
+   */
   public async appendFile(path: string, content: string, encoding: string): Promise<void> {
     await appendFile(path, content, encoding as BufferEncoding)
   }
@@ -53,8 +60,22 @@ export class NodeFileSystemAdapter implements FileSystemPort {
   /**
    * @inheritdoc
    */
+  public mkdirSync(path: string, options?: { recursive?: boolean }): void {
+    mkdirSync(path, options)
+  }
+
+  /**
+   * @inheritdoc
+   */
   public async rm(path: string, options?: { recursive?: boolean; force?: boolean }): Promise<void> {
     await rm(path, options)
+  }
+
+  /**
+   * @inheritdoc
+   */
+  public rmSync(path: string, options?: { recursive?: boolean; force?: boolean }): void {
+    rmSync(path, options)
   }
 
   /**
