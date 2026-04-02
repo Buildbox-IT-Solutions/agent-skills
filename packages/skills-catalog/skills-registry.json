@@ -175,6 +175,17 @@
       "contentHash": "2abba650ba22a819e67f8c2fb09d0f5f33a24d66d945ee2ef824751bc97151ce"
     },
     {
+      "name": "buildbox-search-kb",
+      "description": "Searches the Buildbox internal knowledge base on Outline wiki. Use when the user asks about internal Buildbox processes, guidelines, policies, or best practices — \"como fazer X no buildbox\", \"qual o processo de Y\", \"tem alguma doc sobre Z\", \"o que diz a KB sobre\", \"existe policy sobre\". When in doubt, search. Do NOT use for general coding questions, external documentation, or non-Buildbox topics.",
+      "category": "tooling",
+      "path": "(tooling)/buildbox-search-kb",
+      "files": [
+        "SKILL.md"
+      ],
+      "version": "1.0.0",
+      "contentHash": "b895e82db54cd1e4c95f678a957965b26c44e44785aae9b42b2fcfb99f46e838"
+    },
+    {
       "name": "chrome-devtools",
       "description": "Browser debugging, performance profiling, and automation via Chrome DevTools MCP. Use when user says \"debug this page\", \"take a screenshot\", \"check network requests\", \"profile performance\", \"inspect console errors\", or \"analyze page load\". Do NOT use for full E2E test suites (use playwright-skill) or non-browser debugging.",
       "category": "tooling",

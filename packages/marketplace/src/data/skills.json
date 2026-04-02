@@ -128,6 +128,20 @@
       }
     },
     {
+      "id": "buildbox-search-kb",
+      "name": "buildbox-search-kb",
+      "description": "Searches the Buildbox internal knowledge base on Outline wiki. Use when the user asks about internal Buildbox processes, guidelines, policies, or best practices — \"como fazer X no buildbox\", \"qual o processo de Y\", \"tem alguma doc sobre Z\", \"o que diz a KB sobre\", \"existe policy sobre\". When in doubt, search. Do NOT use for general coding questions, external documentation, or non-Buildbox topics.",
+      "category": "tooling",
+      "path": "skills/(tooling)/buildbox-search-kb/SKILL.md",
+      "content": "# Search Wiki — Buildbox Knowledge Base\n\nSearch the **BX Knowledge Base** collection on Outline via REST API using a read-only token.\n\n## How to search\n\nAlways search only the BX Knowledge Base collection (`f268cd04-aa92-45f3-8d2e-a189b3e75a0d`):\n\n```bash\ncurl -s -X POST https://wiki.buildbox.com.br/api/documents.list \\\n  -H \"Authorization: Bearer $BUILDBOX_WIKI_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"query\": \"<search terms>\",\n    \"collectionId\": \"f268cd04-aa92-45f3-8d2e-a189b3e75a0d\",\n    \"limit\": 5\n  }'\n```\n\nIf the first search returns nothing useful, retry with shorter or simpler terms (e.g., \"code review\" em vez de \"como fazer code review\"). Never expand the search to other collections.\n\n## What to return\n\nFor each relevant document found, present:\n- **Title** as a link using the `url` field from the response\n- A concise summary of what the document covers\n- Direct answer to the user's question if the content is visible in the results\n\nPrioritize the most relevant documents — don't dump an unfiltered list.\n\nIf nothing useful is found after retrying, say so clearly.",
+      "metadata": {
+        "hasScripts": false,
+        "hasReferences": false,
+        "referenceFiles": [],
+        "lastModified": "2026-04-02"
+      }
+    },
+    {
       "id": "chrome-devtools",
       "name": "chrome-devtools",
       "description": "Browser debugging, performance profiling, and automation via Chrome DevTools MCP. Use when user says \"debug this page\", \"take a screenshot\", \"check network requests\", \"profile performance\", \"inspect console errors\", or \"analyze page load\". Do NOT use for full E2E test suites (use playwright-skill) or non-browser debugging.",

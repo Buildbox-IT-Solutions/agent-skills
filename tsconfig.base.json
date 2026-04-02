@@ -25,6 +25,9 @@
     "resolveJsonModule": true,
     "baseUrl": ".",
     "paths": {
+      "@tech-leads-club/skill-plugin": [
+        "tools/skill-plugin/src/generators/skill/skill.ts"
+      ],
       "@tech-leads-club/agent-skills": [
         "packages/cli/src/index.ts"
       ],
