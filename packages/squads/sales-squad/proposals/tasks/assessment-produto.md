@@ -18,7 +18,8 @@ Saida:
   - campo: assessment_produto
     tipo: markdown
     destino: gerador-atomico
-    persistido: false
+    persistido: true
+    path: "output/{slug}/assessment_produto_{slug}.md"
 
 Checklist:
   - "[ ] 5 seções canônicas presentes"

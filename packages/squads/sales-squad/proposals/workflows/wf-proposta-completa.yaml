@@ -62,10 +62,21 @@ workflow:
       outputs:
         assessment_arquitetural: markdown
         assessment_produto: markdown
+      persist:
+        - "output/{slug}/assessment_arquitetural_{slug}.md"
+        - "output/{slug}/assessment_produto_{slug}.md"
       checkpoint:
         gate: "Ambos assessments concluídos"
         user_validation: "Apresentar resumo consolidado — aguardar aprovação"
       state_update: "Marcar phase_3 como concluída, salvar assessments"
+
+    - id: phase_3b
+      name: "Gerar diagramas C4"
+      agent: gerador-diagrama-c4
+      task: gerar-diagramas-c4.md
+      depends_on: [phase_3]
+      skip_if: "assessment_arquitetural is null"
+      outputs: {diagrams_manifest: json}
 
     - id: phase_4
       name: "Documento Atômico"
@@ -103,14 +114,27 @@ workflow:
       name: "Content JSON"
       agent: gerador-content-json
       task: gerar-content-json.md
-      depends_on: [phase_4b]
+      depends_on: [phase_4b, phase_3b]
       inputs:
         atomico: "output de phase_4"
         assessments: "outputs de phase_3 (se disponíveis)"
+        diagrams_manifest: "output/{slug}/diagrams/diagrams_manifest.json"
         tipo: "tecnica+comercial"
       outputs:
         content_json: json
       state_update: "Marcar phase_5 como concluída, salvar content_json path"
+
+    - id: phase_5b
+      name: "Sprint planning"
+      agent: gerador-sprint-cards
+      task: gerar-sprint-cards.md
+      depends_on: [phase_5]
+      outputs:
+        sprint_cards_json: json
+        sprint_planning_md: markdown
+      persist:
+        - "output/{slug}/sprint_cards_{slug}.json"
+        - "output/{slug}/sprint_planning_{slug}.md"
 
     - id: phase_6
       name: "Review gate"
@@ -155,5 +179,8 @@ completion_criteria:
   - "content_json salvo em output/{slug}/"
   - "atomico salvo em output/{slug}/"
   - "resumo salvo em output/{slug}/"
+  - "assessments persistidos em output/{slug}/"
+  - "sprint_planning e sprint_cards salvos em output/{slug}/"
+  - "diagramas C4 em output/{slug}/diagrams/ (se assessment disponível)"
   - "review gate: coesão APROVADO + estratégico >= 18 + viabilidade factível"
   - "STATE.md com status: completed"

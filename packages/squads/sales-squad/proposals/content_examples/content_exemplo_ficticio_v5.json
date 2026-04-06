@@ -1,0 +1,1041 @@
+{
+  "type": "tecnica",
+  "client": "Acme Corp",
+  "project": "Portal de Autoatendimento B2B",
+  "slug": "acme-corp",
+  "generated_at": "2026-04-01",
+  "slides": [
+    {
+      "id": 1,
+      "layout": "cover",
+      "section": null,
+      "theme": "dark",
+      "content": {
+        "tipo_proposta": "Proposta Técnica",
+        "cliente": "Acme Corp",
+        "projeto": "Portal de Autoatendimento B2B",
+        "data": "1 de abril de 2026"
+      }
+    },
+    {
+      "id": 2,
+      "layout": "section_divider",
+      "section": 1,
+      "theme": "dark",
+      "content": {
+        "secao": "1",
+        "titulo": "Sumário Executivo"
+      }
+    },
+    {
+      "id": 3,
+      "layout": "content_bullets",
+      "section": 1,
+      "theme": "dark",
+      "content": {
+        "titulo": "1. Sumário Executivo",
+        "tag": "Contexto do Projeto",
+        "bullets": [
+          "A Acme Corp opera um processo de pedidos B2B baseado em planilhas e e-mail, gerando erros em 12% das transações e ciclos de 5 dias úteis para cotações simples.",
+          "O portal atual não suporta autoatendimento: representantes dependem do backoffice para consultar estoque, gerar cotações e acompanhar pedidos.",
+          "A Buildbox propõe a construção de um Portal de Autoatendimento B2B integrado ao ERP e ao CRM existentes, eliminando o gargalo operacional.",
+          "Modelo de execução: Squad BX Accelerate em 8 meses, 16 sprints quinzenais, com entregas incrementais em produção.",
+          "Compromisso Buildbox: governança semanal, documentação contínua e transferência de conhecimento ao time Acme."
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "layout": "content_bullets",
+      "section": 1,
+      "theme": "dark",
+      "content": {
+        "titulo": "1. Sumário Executivo",
+        "tag": "Visão da Build",
+        "bullets": [
+          "A Buildbox é Full Digital Partner — não alugamos pessoas, entregamos squads completos com responsabilidade integral sobre o resultado.",
+          "Para a Acme: squad BX Accelerate com Tech Lead Sênior, 2 Senior Backend, 1 Senior Frontend, 1 QA Sênior, PM e UX Designer.",
+          "Nossa abordagem: imersão no processo comercial da Acme, mapeamento de integrações ERP/CRM e construção iterativa com validação do time comercial.",
+          "Parceiros Oracle e Unicamp H.IAAC garantem acesso a especialistas em integrações enterprise e arquitetura cloud."
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "layout": "content_bullets",
+      "section": 1,
+      "theme": "dark",
+      "content": {
+        "titulo": "1. Sumário Executivo",
+        "tag": "Abordagem Inicial Proposta",
+        "bullets": [
+          "Discovery de 3 semanas: mapeamento do fluxo de pedidos AS-IS, integrações existentes e regras de negócio do pricing.",
+          "Arquitetura target definida no Sprint 1: React + Node.js, APIs RESTful, integração via API Gateway com ERP e CRM.",
+          "Entregas incrementais: cada épico entregue em produção ao final do seu ciclo — o time Acme valida em uso real."
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "layout": "content_bullets",
+      "section": 1,
+      "theme": "dark",
+      "content": {
+        "titulo": "1. Sumário Executivo",
+        "tag": "Estratégia de Execução",
+        "bullets": [
+          "Portal B2B operacional em 8 meses — representantes fazendo pedidos em autoatendimento desde o Sprint 6.",
+          "16 sprints quinzenais com demo e aceite a cada 2 sprints — visibilidade total do progresso.",
+          "Governança semanal: status report, backlog priorizado, riscos monitorados.",
+          "Handoff estruturado: documentação técnica + capacitação do time Acme nos sprints 15-16."
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "layout": "content_bullets",
+      "section": 1,
+      "theme": "dark",
+      "content": {
+        "titulo": "1. Sumário Executivo",
+        "tag": "Resultados esperados",
+        "bullets": [
+          "Portal B2B em produção com 100% das funcionalidades core: catálogo, cotação, pedido, acompanhamento.",
+          "Integração ERP bidirecional via APIs documentadas — eliminação de processos manuais.",
+          "Cobertura de testes acima de 80% — regressões identificadas antes de chegar a produção.",
+          "Time Acme capacitado para operar e evoluir a plataforma de forma autônoma."
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "layout": "content_paragraph",
+      "section": 1,
+      "theme": "dark",
+      "content": {
+        "titulo": "1. Sumário Executivo",
+        "tag": "Compromisso",
+        "paragrafos": [
+          "A Build deseja se consolidar como a **parceira estratégica da Acme Corp**, comprometida não apenas com a entrega dos projetos, mas com a construção de soluções sustentáveis e escaláveis que **tragam o sucesso de curto e longo prazo** da organização."
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "layout": "section_divider",
+      "section": 2,
+      "theme": "dark",
+      "content": {
+        "secao": "2",
+        "titulo": "Contexto e Objetivos do Projeto"
+      }
+    },
+    {
+      "id": 10,
+      "layout": "content_bullets",
+      "section": 2,
+      "theme": "dark",
+      "content": {
+        "titulo": "2. Contexto e Objetivos do Projeto",
+        "tag": "Visão atual do processo - AS IS",
+        "bullets": [
+          "O processo de pedidos B2B da Acme depende de planilhas compartilhadas e trocas de e-mail entre representantes e backoffice.",
+          "Integrações entre o portal atual, o ERP e o CRM são manuais — o backoffice redigita informações entre sistemas.",
+          "Representantes comerciais perdem vendas por lentidão: cotações que deveriam levar horas levam 5 dias úteis.",
+          "Concorrentes já oferecem autoatendimento digital — sem o portal, a Acme perde competitividade no canal B2B."
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "layout": "content_bullets",
+      "section": 2,
+      "theme": "dark",
+      "content": {
+        "titulo": "2. Contexto e Objetivos do Projeto",
+        "tag": "Objetivos do projeto | Visão de negócio",
+        "bullets": [
+          "Reduzir ciclo de cotação de 5 dias para menos de 4 horas.",
+          "Eliminar erros de digitação (12% das transações) com automação completa.",
+          "Disponibilizar canal de autoatendimento 24/7 para representantes.",
+          "Aumentar capacidade de processamento de pedidos sem expandir equipe de backoffice."
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "layout": "content_bullets",
+      "section": 2,
+      "theme": "dark",
+      "content": {
+        "titulo": "2. Contexto e Objetivos do Projeto",
+        "tag": "Objetivos do projeto | Visão técnica",
+        "bullets": [
+          "Integração bidirecional com ERP Oracle via API Gateway — estoque, preços, pedidos em tempo real.",
+          "Portal React com SSR para performance e SEO — mobile-first para representantes em campo.",
+          "Arquitetura de microserviços em AWS com auto-scaling para picos de demanda.",
+          "Pipeline CI/CD com testes automatizados e deploy blue-green para zero downtime."
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "layout": "section_divider",
+      "section": 3,
+      "theme": "dark",
+      "content": {
+        "secao": "3",
+        "titulo": "Arquitetura Geral da Solução"
+      }
+    },
+    {
+      "id": 14,
+      "layout": "diagram_centered",
+      "section": 3,
+      "theme": "dark",
+      "content": {
+        "titulo": "Arquitetura Geral da Solução",
+        "descricao": "Arquitetura cloud AWS com microserviços, API Gateway, integração ERP Oracle e CRM Salesforce.",
+        "image_url": "",
+        "legenda": "Este slide pode ser quebrado em mais slides se houver a necessidade de explorar níveis mais detalhados."
+      }
+    },
+    {
+      "id": 15,
+      "layout": "content_bullets",
+      "section": 3,
+      "theme": "green",
+      "content": {
+        "titulo": "3. Arquitetura Geral da Solução",
+        "tag": "Sugestão de Épicos",
+        "bullets": [
+          "Épico 1: Infraestrutura e DevOps",
+          "Épico 2: Portal de Autoatendimento (Frontend)",
+          "Épico 3: Motor de Cotações e Pricing",
+          "Épico 4: Integração ERP Oracle",
+          "Épico 5: Integração CRM Salesforce",
+          "Épico 6: Dashboard Gerencial e Relatórios"
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "layout": "section_divider",
+      "section": 4,
+      "theme": "dark",
+      "content": {
+        "secao": "4",
+        "titulo": "Governança de Projeto"
+      }
+    },
+    {
+      "id": 17,
+      "layout": "content_bullets_subheadings",
+      "section": 4,
+      "theme": "dark",
+      "content": {
+        "titulo": "4. Governança de Projeto",
+        "tag": "Modelo de Governança Sugerido",
+        "grupos": [
+          {
+            "subtitulo": "Objetivo da Governança",
+            "bullets": [
+              "Garantir previsibilidade e controle sem travar a execução",
+              "Assegurar alinhamento contínuo entre negócio e tecnologia, minimizando riscos de escopo, prazo e qualidade."
+            ]
+          },
+          {
+            "subtitulo": "Proposta de Modelo de Governança \"híbrido\"",
+            "bullets": [
+              "Governança preditiva (PMI) para controle, marcos, riscos e decisões executivas.",
+              "Execução iterativa e incremental (Ágil) para construção da solução e entregas parciais.",
+              "Entregas incrementais em produção, com validação e registro do que mudou"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "layout": "content_bullets_subheadings",
+      "section": 4,
+      "theme": "dark",
+      "content": {
+        "titulo": "4. Governança de Projeto",
+        "tag": "Gestão de Riscos e Issues",
+        "grupos": [
+          {
+            "subtitulo": "Abordagem Adotada",
+            "bullets": [
+              "A gestão de riscos e issues é tratada como um processo contínuo, integrado à governança do projeto."
+            ]
+          },
+          {
+            "subtitulo": "Categorias de Risco Consideradas",
+            "bullets": [
+              "**Riscos de Negócio:** Interpretação incorreta de regras de negócio; Exceções operacionais não mapeadas no AS IS do processo.",
+              "**Riscos Técnicos:** Dependências de integrações e sistemas satélite; Volumetria, performance, eventuais reprocessamentos.",
+              "**Riscos Operacionais:** [trazer riscos operacionais do projeto]",
+              "**Riscos de Projeto:** Mudanças de escopo, disponibilidade de stakeholders e prazos críticos."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 19,
+      "layout": "content_two_columns",
+      "section": 4,
+      "theme": "dark",
+      "content": {
+        "titulo": "4. Governança de Projeto",
+        "tag": "Gestão de Riscos e Issues",
+        "coluna_esquerda": {
+          "subtitulo": "Processo de Gestão",
+          "bullets": [
+            "Identificação e registro formal de riscos e issues.",
+            "Classificação por impacto e criticidade.",
+            "Definição de plano de mitigação e responsáveis.",
+            "Acompanhamento periódico nas instâncias de governança.",
+            "Escalonamento conforme impacto."
+          ]
+        },
+        "coluna_direita": {
+          "subtitulo": "Resultados Esperados",
+          "bullets": [
+            "Antecipação de problemas críticos.",
+            "Redução de impactos financeiros e operacionais.",
+            "Maior previsibilidade ao longo do projeto."
+          ]
+        }
+      }
+    },
+    {
+      "id": 20,
+      "layout": "content_bullets_subheadings",
+      "section": 4,
+      "theme": "green",
+      "content": {
+        "titulo": "4. Governança de Projeto",
+        "tag": "Comunicação e Cadência",
+        "grupos": [
+          {
+            "subtitulo": null,
+            "bullets": [
+              "Comunicação estruturada, objetiva e rastreável.",
+              "Informação adequada ao nível de decisão e ao impacto do tema.",
+              "Transparência contínua sobre progresso, riscos e próximos passos."
+            ]
+          },
+          {
+            "subtitulo": "Comunicação de Decisões e Mudanças",
+            "bullets": [
+              "As decisões relevantes devem ser formalizadas e comunicadas às áreas impactadas.",
+              "Mudanças aprovadas de escopo, prazo ou abordagem devem ser comunicadas de forma estruturada.",
+              "Deve haver registro das decisões (em email e/ou ferramenta de gestão) para rastreabilidade e alinhamento contínuo."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 21,
+      "layout": "governance_table",
+      "section": 4,
+      "theme": "purple",
+      "content": {
+        "titulo": "4. Governança de Projeto",
+        "subtitulo": "Comunicação & Cadência",
+        "colunas": ["Instância de Governança", "Finalidade", "Participantes", "Periodicidade", "Principais Inputs", "Principais Outputs"],
+        "linhas": [
+          [
+            "Comitê Executivo (Steering Committee)",
+            "Direcionamento estratégico e tomada de decisões críticas do projeto",
+            "Executivos da Acme Corp (TI e Negócio), Sponsor do Projeto, Liderança Executiva da Build",
+            "Mensal ou sob demanda",
+            "Status executivo do projeto, riscos e dependências de alto impacto, solicitações relevantes de mudança",
+            "Decisões estratégicas formalizadas, priorização de temas críticos, direcionamento para próximos ciclos"
+          ],
+          [
+            "Comitê Operacional / Técnico",
+            "Acompanhamento tático da execução e gestão de riscos e dependências",
+            "Lideranças técnicas e funcionais da Acme Corp, PM e líderes técnicos da Build",
+            "Semanal",
+            "Evolução das entregas, issues em aberto, funcionalidades, resultados de testes e validações",
+            "Planos de ação, direcionamentos técnicos e funcionais, decisões operacionais registradas"
+          ],
+          [
+            "Times de Execução",
+            "Construção, validação e entrega incremental da solução",
+            "Times técnicos e funcional da Build, representantes de negócio e TI da Acme Corp (quando aplicável)",
+            "Contínua (ritmo de execução)",
+            "Requisitos validados, backlog priorizado, feedbacks técnicos e funcionais",
+            "Entregas incrementais, evidências de qualidade, feedback contínuo para evolução do produto"
+          ]
+        ],
+        "rodape": {
+          "fluxo_escalonamento": [
+            "Issues operacionais → Comitê Operacional / Técnico",
+            "Temas críticos ou de alto impacto → Comitê Executivo"
+          ],
+          "rastreabilidade": [
+            "Todas as decisões relevantes são documentadas, versionadas e comunicadas às partes interessadas."
+          ]
+        }
+      }
+    },
+    {
+      "id": 22,
+      "layout": "content_bullets_subheadings",
+      "section": 4,
+      "theme": "green",
+      "content": {
+        "titulo": "4. Governança de Projeto",
+        "tag": "Comunicação e Cadência",
+        "grupos": [
+          {
+            "subtitulo": "Artefatos de Comunicação",
+            "bullets": [
+              "Relatórios periódicos de status.",
+              "Registro de decisões e mudanças.",
+              "Histórico de riscos e issues relevantes.",
+              "Visão atualizada do roadmap do projeto."
+            ]
+          },
+          {
+            "subtitulo": "Resultados Esperados",
+            "bullets": [
+              "Visibilidade contínua do andamento do projeto.",
+              "Redução de ruído e desalinhamento entre áreas.",
+              "Tomada de decisão informada e no tempo correto.",
+              "Confiança das áreas de negócio e TI ao longo de todo o ciclo do projeto."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 23,
+      "layout": "section_divider",
+      "section": 5,
+      "theme": "dark",
+      "content": {
+        "secao": "5",
+        "titulo": "Estratégia de Testes e Qualidade"
+      }
+    },
+    {
+      "id": 24,
+      "layout": "content_bullets",
+      "section": 5,
+      "theme": "dark",
+      "content": {
+        "titulo": "5. Estratégia de Testes e Qualidade",
+        "tag": "Estratégia de Execução",
+        "bullets": [
+          "QA como pilar estratégico no projeto.\n  ○ Produto ↔ **QA** ↔ Time de Desenvolvimento ↔ **QA** ↔ Negócio",
+          "Cobertura de testes completa:\n  ○ Fluxos ponta a ponta (E2E)\n  ○ Regras de negócio\n  ○ Integrações\n  ○ Performance (Carga e Stress)\n  ○ Segurança (Autenticação, Criptografia, OWASP TOP 10)"
+        ]
+      }
+    },
+    {
+      "id": 25,
+      "layout": "content_bullets",
+      "section": 5,
+      "theme": "dark",
+      "content": {
+        "titulo": "5. Estratégia de Testes e Qualidade",
+        "tag": "Metodologias e Kit Ferramental",
+        "bullets": [
+          "Testes acontecem desde o planejamento (Shift-left Testing).\n  ○ Definição, análise, e revisão de critérios de aceite.\n  ○ Revisão de telas, fluxos e cenários a partir dos protótipos.",
+          "Testes orientados a eventos (Event-driven Testing).",
+          "Testes baseados em risco (Risk-based Testing).",
+          "Testes de aceitação/homologação com áreas de negócio (User Acceptance Testing).",
+          "Testes automatizados com Maestro e integrados a pipeline."
+        ]
+      }
+    },
+    {
+      "id": 26,
+      "layout": "content_bullets",
+      "section": 5,
+      "theme": "dark",
+      "content": {
+        "titulo": "5. Estratégia de Testes e Qualidade",
+        "tag": "Estratégia de Homologação",
+        "bullets": [
+          "Ambientes isolados (DEV | HML | PRD).",
+          "Homologação conduzida de forma colaborativa com o cliente.",
+          "Execução de cenários reais do negócio.",
+          "Casos de teste definidos em conjunto com a área de negócio.",
+          "Documentação com registro de evidências e sign-off formal por fase.",
+          "Acompanhamento assistido no Go-Live (Hypercare) e KT estruturado após a cobertura de tempo acordada."
+        ]
+      }
+    },
+    {
+      "id": 27,
+      "layout": "section_divider",
+      "section": 6,
+      "theme": "dark",
+      "content": {
+        "secao": "6",
+        "titulo": "Estratégia de Entregas Parciais em Produção"
+      }
+    },
+    {
+      "id": 28,
+      "layout": "content_bullets",
+      "section": 6,
+      "theme": "dark",
+      "content": {
+        "titulo": "6. Estratégia de Entregas Parciais em Produção",
+        "tag": "Conceito de incremental delivery",
+        "bullets": [
+          "Abordagem onde funcionalidades são disponibilizadas em Produção assim que estão prontas e validadas",
+          "Ao invés de aguardar a conclusão total do projeto, a Acme Corp começa a usar partes do sistema durante o desenvolvimento",
+          "Ciclos curtos de desenvolvimento → validação → deploy em Produção"
+        ]
+      }
+    },
+    {
+      "id": 29,
+      "layout": "content_bullets",
+      "section": 6,
+      "theme": "dark",
+      "content": {
+        "titulo": "6. Estratégia de Entregas Parciais em Produção",
+        "tag": "Benefícios para a Acme Corp",
+        "bullets": [
+          "Retorno sobre investimento antecipado: valor de negócio gerado antes do término do projeto",
+          "Feedback real dos usuários: ajustes baseados em uso concreto, não em suposições",
+          "Menor curva de aprendizado: equipes absorvem mudanças gradualmente",
+          "Validação contínua: garantia de que o sistema atende às necessidades reais"
+        ]
+      }
+    },
+    {
+      "id": 30,
+      "layout": "content_bullets",
+      "section": 6,
+      "theme": "dark",
+      "content": {
+        "titulo": "6. Estratégia de Entregas Parciais em Produção",
+        "tag": "Redução de risco e geração de valor contínuo",
+        "bullets": [
+          "Problemas identificados cedo = correções de baixo custo",
+          "Elimina o \"big bang\" de go-live único (alto risco)",
+          "Cada entrega parcial já gera economia operacional ou ganho de eficiência",
+          "Projeto se paga progressivamente durante sua execução"
+        ]
+      }
+    },
+    {
+      "id": 31,
+      "layout": "section_divider",
+      "section": 7,
+      "theme": "dark",
+      "content": {
+        "secao": "7",
+        "titulo": "Plano de Implementação e Cronograma Macro"
+      }
+    },
+    {
+      "id": 32,
+      "layout": "content_bullets_subheadings",
+      "section": 7,
+      "theme": "dark",
+      "content": {
+        "titulo": "7. Plano de Implementação e Cronograma Macro",
+        "tag": "Premissas",
+        "grupos": [
+          {
+            "subtitulo": "Aprofundamento no contexto do produto digital",
+            "bullets": [
+              "Ao se constituir o Kick-off do projeto, queremos realizar uma Discovery Deep Dive de Produto que nos dirija melhor quanto às prioridades, complexidades e dependências entre as possibilidades de features e fluxos trazidos na oportunidade além de claro entender se existem novas dores e desejos a serem atendidos.",
+              "Estamos propondo um horizonte de planejamento de **8 meses** (macro e ajustável conforme a priorização e capacidade dos times após a Discovery).",
+              "As features listadas na oportunidade entram como direção de evolução."
+            ]
+          },
+          {
+            "subtitulo": "Dinâmica proposta",
+            "bullets": [
+              "Estamos trabalhando nesta proposta é de entregar um **MVP (mínimo produto viável)** do produto digital em até **4 meses**, lançar, ter feedback e então evoluir com as demais features do roadmap no prazo de contrato, este estipulado em 8 meses."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 33,
+      "layout": "sprint_card",
+      "section": 7,
+      "theme": "green",
+      "content": {
+        "titulo": "7. Plano de Implementação e Cronograma Macro",
+        "tag": "Plano de Implementação | MVP em 4 meses (16 Sprints quinzenais)",
+        "sprint_numero": "1",
+        "sprint_nome": "Foundation & Discovery",
+        "objetivo": "Estabelecer fundações técnicas e realizar discovery profunda com time comercial Acme.",
+        "entregas": [
+          "Setup de infraestrutura AWS (VPC, ECS, RDS, API Gateway)",
+          "Pipeline CI/CD configurado (GitHub Actions + Blue-Green deploy)",
+          "Discovery concluída: mapeamento AS-IS, integrações, regras de pricing",
+          "Protótipos de alta fidelidade validados com representantes"
+        ],
+        "epicos_cobertos": [
+          "Épico 1: Infraestrutura e DevOps",
+          "Épico 2: Portal de Autoatendimento (Frontend)"
+        ]
+      }
+    },
+    {
+      "id": 34,
+      "layout": "sprint_card",
+      "section": 7,
+      "theme": "green",
+      "content": {
+        "titulo": "7. Plano de Implementação e Cronograma Macro",
+        "tag": "Plano de Implementação | MVP em 4 meses (16 Sprints quinzenais)",
+        "sprint_numero": "2",
+        "sprint_nome": "Core Frontend + Cotações v1",
+        "objetivo": "Implementar fluxo básico de catálogo e cotação no portal.",
+        "entregas": [
+          "Catálogo de produtos com busca e filtros",
+          "Fluxo de cotação v1 (sem integração ERP ainda)",
+          "Autenticação e autorização de representantes",
+          "Design system componentizado"
+        ],
+        "epicos_cobertos": [
+          "Épico 2: Portal de Autoatendimento (Frontend)",
+          "Épico 3: Motor de Cotações e Pricing"
+        ]
+      }
+    },
+    {
+      "id": 35,
+      "layout": "sprint_card",
+      "section": 7,
+      "theme": "green",
+      "content": {
+        "titulo": "7. Plano de Implementação e Cronograma Macro",
+        "tag": "Plano de Implementação | MVP em 4 meses (16 Sprints quinzenais)",
+        "sprint_numero": "3-4",
+        "sprint_nome": "Integração ERP + Pricing Real",
+        "objetivo": "Conectar portal ao ERP Oracle para dados reais de estoque e preços.",
+        "entregas": [
+          "Integração bidirecional com ERP Oracle via API Gateway",
+          "Motor de pricing com regras de negócio reais da Acme",
+          "Consulta de estoque em tempo real",
+          "Testes de integração end-to-end"
+        ],
+        "epicos_cobertos": [
+          "Épico 3: Motor de Cotações e Pricing",
+          "Épico 4: Integração ERP Oracle"
+        ]
+      }
+    },
+    {
+      "id": 36,
+      "layout": "sprint_card",
+      "section": 7,
+      "theme": "green",
+      "content": {
+        "titulo": "7. Plano de Implementação e Cronograma Macro",
+        "tag": "Plano de Implementação | MVP em 4 meses (16 Sprints quinzenais)",
+        "sprint_numero": "5-6",
+        "sprint_nome": "CRM + Pedidos Completos",
+        "objetivo": "Integrar CRM Salesforce e completar fluxo de pedidos com acompanhamento.",
+        "entregas": [
+          "Integração CRM Salesforce (leads, oportunidades, histórico)",
+          "Fluxo completo de pedido com status em tempo real",
+          "Notificações para representantes (e-mail + push)",
+          "Testes de carga e performance"
+        ],
+        "epicos_cobertos": [
+          "Épico 5: Integração CRM Salesforce",
+          "Épico 2: Portal de Autoatendimento (Frontend)"
+        ]
+      }
+    },
+    {
+      "id": 37,
+      "layout": "sprint_card",
+      "section": 7,
+      "theme": "green",
+      "content": {
+        "titulo": "7. Plano de Implementação e Cronograma Macro",
+        "tag": "Plano de Implementação | MVP em 4 meses (16 Sprints quinzenais)",
+        "sprint_numero": "7-8",
+        "sprint_nome": "Dashboard + Go-Live",
+        "objetivo": "Dashboard gerencial, testes finais, go-live e handoff.",
+        "entregas": [
+          "Dashboard gerencial com KPIs de vendas e operação",
+          "Relatórios exportáveis (PDF, Excel)",
+          "Testes de segurança e penetração",
+          "Go-live progressivo + capacitação time Acme"
+        ],
+        "epicos_cobertos": [
+          "Épico 6: Dashboard Gerencial e Relatórios",
+          "Épico 1: Infraestrutura e DevOps"
+        ]
+      }
+    },
+    {
+      "id": 38,
+      "layout": "section_divider_with_subtitle",
+      "section": 8,
+      "theme": "dark",
+      "content": {
+        "secao": "8",
+        "titulo": "Time de Projeto",
+        "subtitulo": "Como funcionam os Squads da Buildbox e o que estamos sugerindo para o projeto?"
+      }
+    },
+    {
+      "id": 39,
+      "layout": "content_bullets_subheadings",
+      "section": 8,
+      "theme": "dark",
+      "content": {
+        "titulo": "8. Time de Projeto – Squads Buildbox",
+        "intro": "Atualmente a Buildbox trabalha com dois formatos de times multidisciplinares (squads). Os times são denominados:",
+        "grupos": [
+          {
+            "subtitulo": "Squad Value Stream",
+            "bullets": [
+              "Responsável pela entrega incremental de valor e evolução contínua da solução",
+              "Atuação orientada a roadmap, releases, priorização e outcomes de negócio",
+              "Engajamento com áreas de negócio, melhorias e novas capacidades"
+            ]
+          },
+          {
+            "subtitulo": "Squad Sustain",
+            "bullets": [
+              "Responsável por estabilidade em Produção, bugs, incidentes e pequenas melhorias, atua no formato Service Desk com chamados classificados por prioridades e fila de atendimento."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 40,
+      "layout": "squad_plans_infographic",
+      "section": 8,
+      "theme": "dark",
+      "content": {
+        "titulo": "Como funcionam os Squads de Value Stream da Buildbox?",
+        "image_url": "",
+        "planos": [
+          {
+            "nome": "Start",
+            "descricao": "1 Desenvolvedor dedicado + Equipe de apoio",
+            "preco": "R$ 79.600,00 / mês"
+          },
+          {
+            "nome": "Engage",
+            "descricao": "2 Desenvolvedores dedicados + Equipe de apoio",
+            "preco": "R$ 122.200,00 / mês"
+          },
+          {
+            "nome": "Accelerate",
+            "descricao": "3 Desenvolvedores dedicados + Equipe de apoio",
+            "preco": "R$ 158.700,00 / mês"
+          },
+          {
+            "nome": "Pro",
+            "descricao": "Equipe customizada",
+            "preco": "Valor customizado de acordo com a Equipe"
+          }
+        ],
+        "equipe_apoio": {
+          "titulo": "Equipe de apoio (Start, Engage, Accelerate)",
+          "nota": "(Senioridade é nossa responsabilidade)",
+          "papeis": [
+            {"papel": "Product Manager", "descricao": "direciona estratégia e conecta produto ao negócio"},
+            {"papel": "Product Owner", "descricao": "garante clareza do backlog e priorização junto ao time"},
+            {"papel": "Tech Lead", "descricao": "guia técnico, responsável por arquitetura e boas práticas"},
+            {"papel": "Engineering Manager", "descricao": "gestão de pessoas, performance e rituais de engenharia"},
+            {"papel": "Quality Assurance (QA)", "descricao": "garante qualidade, testes (funcionais e automatizados)"},
+            {"papel": "Arquiteto Cloud", "descricao": "estrutura e otimiza a infraestrutura (segurança, custo, escalabilidade)"},
+            {"papel": "AI Specialist", "descricao": "incorpora IA e automações estratégicas"},
+            {"papel": "UI Designer", "descricao": "cria interfaces visuais consistentes"},
+            {"papel": "UX Designer", "descricao": "garante experiência fluida e centrada no usuário"}
+          ]
+        }
+      }
+    },
+    {
+      "id": 41,
+      "layout": "content_bullets",
+      "section": 8,
+      "theme": "dark",
+      "content": {
+        "titulo": "8. Squad Value Stream",
+        "bullets": [
+          "Trabalho realizado e entregue em Sprints quinzenais (2 semanas).",
+          "Entregas contínuas e acompanhamento semanal via relatório de status report.",
+          "Gestão Ágil (Scrum).",
+          "Flexibilidade para ajustes de backlog conforme aprendizados, feedbacks e novos alinhamentos de expectativas.",
+          "SLA apurado com base no calendário civil (mensal)",
+          "Atendimento em horário comercial, das 9h às 18h, Segunda a Sexta-feira, com 1 hora de almoço",
+          "Atuações em horários especiais mediante aprovação pela contratante das horas extra, com cobrança adicional no valor de R$285,50/hora ou controle de Banco de Horas para compensação dos profissionais alocados nas Squads."
+        ]
+      }
+    },
+    {
+      "id": 42,
+      "layout": "squad_recommendation_card",
+      "section": 8,
+      "theme": "dark",
+      "content": {
+        "titulo": "Time de Projeto Sugerido",
+        "subtitulo": "Plano para o Squad Value Stream",
+        "plano": "Accelerate",
+        "descricao": "Squad multidisciplinar com 7 profissionais dedicados: Tech Lead Sênior, 2 Senior Backend (Node.js/Oracle), 1 Senior Frontend (React), 1 QA Sênior, PM e UX Designer.",
+        "justificativa": "O plano Accelerate é ideal para este projeto pela complexidade das integrações enterprise (ERP Oracle + CRM Salesforce), necessidade de performance para representantes em campo, e prazo de 8 meses que exige velocidade de entrega com qualidade."
+      }
+    },
+    {
+      "id": 43,
+      "layout": "section_divider",
+      "section": 9,
+      "theme": "dark",
+      "content": {
+        "secao": "9",
+        "titulo": "Hypercare e Transição Operacional"
+      }
+    },
+    {
+      "id": 44,
+      "layout": "content_bullets",
+      "section": 9,
+      "theme": "dark",
+      "content": {
+        "titulo": "9. Hypercare e Transição Operacional",
+        "tag": "Estratégia de Go-Live",
+        "bullets": [
+          "Go-live progressivo: entrada em Produção por módulos, não de forma simultânea passível de erros",
+          "Ambiente de Produção validado com dados reais em paralelo antes da virada",
+          "Checklist de prontidão: infraestrutura, integrações, treinamentos, dados migrados",
+          "Plano de rollback documentado caso necessário"
+        ]
+      }
+    },
+    {
+      "id": 45,
+      "layout": "content_bullets",
+      "section": 9,
+      "theme": "dark",
+      "content": {
+        "titulo": "9. Hypercare e Transição Operacional",
+        "tag": "Período de hypercare pelo Squad Value Stream",
+        "bullets": [
+          "Duração de 7 a 15 dias após cada go-live de módulo",
+          "Squad Value Stream fica dedicada em regime de prontidão estendida para eventuais incidentes",
+          "Monitoramento proativo nos primeiros dias"
+        ]
+      }
+    },
+    {
+      "id": 46,
+      "layout": "content_bullets",
+      "section": 9,
+      "theme": "dark",
+      "content": {
+        "titulo": "9. Hypercare e Transição Operacional",
+        "tag": "Transferência de conhecimento para o Squad Sustain",
+        "bullets": [
+          "Documentação técnica e operacional completa entregue",
+          "Transição do suporte via treinamento hands-on do Squad para o Squad Sustain",
+          "Runbooks de operação e troubleshooting"
+        ]
+      }
+    },
+    {
+      "id": 47,
+      "layout": "section_divider",
+      "section": 10,
+      "theme": "dark",
+      "content": {
+        "secao": "10",
+        "titulo": "Diferenciais da Build"
+      }
+    },
+    {
+      "id": 48,
+      "layout": "content_paragraph",
+      "section": 10,
+      "theme": "light",
+      "content": {
+        "titulo": "10. Diferenciais da Build",
+        "subtitulo_destaque": "Muito além da implementação: parceria de confiança para um processo crítico de negócio",
+        "paragrafos": [
+          "A Build não atua como fornecedora de sistemas, mas como parceira responsável por estruturar, implementar e sustentar soluções digitais em domínios críticos, onde o erro operacional, falta de governança ou decisões arquiteturais frágeis geram impacto direto no negócio.",
+          "Neste projeto, estamos diante de uma operação crítica de execução no ponto de venda, com uso intenso em campo, coleta de evidências, integrações com sistemas corporativos e necessidade de rastreabilidade ponta a ponta, com impacto direto na eficiência comercial e na relação com clientes estratégicos, além de ser uma ferramenta estratégica para a tomada de decisão.",
+          "Esse tipo de cenário exige mais do que capacidade de entrega: exige maturidade técnica, clareza arquitetural e responsabilidade sobre decisões de longo prazo."
+        ]
+      }
+    },
+    {
+      "id": 49,
+      "layout": "content_bullets",
+      "section": 10,
+      "theme": "light",
+      "content": {
+        "titulo": "10. Diferenciais da Build",
+        "bullets": [
+          "A Build atua em contextos onde o risco operacional é alto, envolvendo múltiplas áreas, regras complexas, integrações críticas e exigências de auditoria e a nossa abordagem combina:\n  ○ Entendimento profundo de negócio\n  ○ Excelência técnica e de design de soluções\n  ○ Governança prática\n  ○ Visão de longo prazo"
+        ]
+      }
+    },
+    {
+      "id": 50,
+      "layout": "content_bullets",
+      "section": 10,
+      "theme": "light",
+      "content": {
+        "titulo": "10. Diferenciais da Build",
+        "tag": "Abordagem Consultiva Transformacional",
+        "bullets": [
+          "A Build atua como parceira estratégica, não apenas executora:\n  ○ Questiona requisitos ambíguos ou frágeis\n  ○ Explicita riscos técnicos e operacionais desde o início\n  ○ Propõe alternativas viáveis, considerando restrições reais do ambiente",
+          "A transformação é conduzida de forma estruturada e pragmática:\n  ○ Clareza entre estado atual (AS-IS) e estado futuro (TO-BE)\n  ○ Evolução progressiva, sem rupturas desnecessárias\n  ○ Preservação da estabilidade operacional durante a mudança",
+          "No contexto desta RFP, isso significa:\n  ○ Traduzir políticas comerciais em regras sistêmicas governáveis\n  ○ Reduzir dependência de exceções manuais e conhecimento tácito\n  ○ Estruturar uma solução sustentável frente à evolução do negócio"
+        ]
+      }
+    },
+    {
+      "id": 51,
+      "layout": "content_bullets",
+      "section": 10,
+      "theme": "light",
+      "content": {
+        "titulo": "10. Diferenciais da Build",
+        "tag": "Parcerias de Longo Prazo",
+        "bullets": [
+          "A permanência da Build em clientes enterprise por múltiplos anos reflete um modelo de atuação baseado em confiança construída na prática e não apenas em contratos ou projetos pontuais.",
+          "Esses relacionamentos se sustentam porque a Build:\n  ○ Ajuda o cliente a enxergar consequências técnicas e operacionais antes que elas se tornem problemas\n  ○ Prioriza a saúde do ecossistema tecnológico no longo prazo, mesmo quando isso implica decisões mais difíceis no curto prazo\n  ○ Mantém uma postura flexível, madura e coloca o interesse do negócio e da operação do cliente acima de conveniências comerciais",
+          "**Exemplos de parcerias de longo prazo:**\n  ○ Grupo Petrópolis — 7 anos\n  ○ Lactalis — 2 anos\n  ○ Informa Markets — 4 anos\n  ○ B3 — 5 anos\n  ○ UNICAMP — 5 anos\n  ○ Estadão — 7 anos\n  ○ XP Investimentos — 5 anos\n  ○ PremieRpet — 3 anos"
+        ]
+      }
+    },
+    {
+      "id": 52,
+      "layout": "section_divider",
+      "section": 11,
+      "theme": "dark",
+      "content": {
+        "secao": "11",
+        "titulo": "Considerações Finais"
+      }
+    },
+    {
+      "id": 53,
+      "layout": "content_bullets_subheadings",
+      "section": 11,
+      "theme": "dark",
+      "content": {
+        "titulo": "11. Considerações Finais",
+        "grupos": [
+          {
+            "subtitulo": "Reforço do compromisso da Build",
+            "bullets": [
+              "A Build reafirma seu compromisso com a entrega de uma solução robusta, governável e sustentável, assumindo responsabilidade técnica e operacional sobre um domínio crítico para a Acme Corp."
+            ]
+          },
+          {
+            "subtitulo": "Visão de parceria estratégica",
+            "bullets": [
+              "Enxergamos este projeto como parte de uma parceria de longo prazo com a Acme Corp, baseada em confiança, transparência e evolução contínua das soluções, acompanhando a estratégia e a complexidade do negócio ao longo do tempo."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 54,
+      "layout": "content_bullets_subheadings",
+      "section": 11,
+      "theme": "dark",
+      "content": {
+        "titulo": "11. Considerações Finais",
+        "grupos": [
+          {
+            "subtitulo": "Próximos passos",
+            "bullets": [
+              "Caso selecionada para a próxima etapa, a Build está preparada avançar rapidamente para colocar em prática o plano de Implementação."
+            ]
+          },
+          {
+            "subtitulo": "Agradecimento",
+            "bullets": [
+              "Agradecemos a oportunidade de participar deste processo e ficamos à disposição para esclarecimentos técnicos ou aprofundamentos necessários."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 55,
+      "layout": "content_paragraph",
+      "section": null,
+      "theme": "green",
+      "content": {
+        "titulo": "Compromisso de Parceria com a Acme Corp",
+        "subtitulo_destaque": "Nosso compromisso é simples: se houver uma proposta equivalente com menor valor, a Build se compromete a revisar as condições comerciais",
+        "paragrafos": [
+          "para manter a melhor opção para a Acme Corp, desde que a comparação seja feita sobre o mesmo escopo, premissas e nível de serviço.",
+          "Assim, garantimos que a decisão não será travada por preço, e sim por capacidade de entrega, qualidade e segurança para a operação."
+        ],
+        "bullets": [
+          "Válido para propostas comparáveis (mesmo escopo e premissas)",
+          "Revisão mediante apresentação da proposta concorrente",
+          "Sem impacto no nível de serviço, segurança e operação acordados"
+        ]
+      }
+    },
+    {
+      "id": 56,
+      "layout": "content_long_text",
+      "section": null,
+      "theme": "dark",
+      "content": {
+        "titulo": "Premissa",
+        "subtitulo": "Execução ágil com escopo controlado",
+        "paragrafos": [
+          "Esta proposta combina os ganhos de uma execução ágil (ciclos curtos, validações frequentes e transparência total) com a disciplina exigida por um projeto estratégico aprovado pela diretoria. Usamos sprints como método de execução dentro de um modelo de capacidade fixa: o que muda ao longo do tempo não é 'aumentar escopo', e sim a priorização do que entra na fila. Toda decisão é registrada, com impacto claro em prazo e entrega.",
+          "No início do projeto existe uma etapa estruturada de imersão e detalhamento do cenário, focada no entendimento profundo do contexto operacional do cliente: mapeamento das regras de negócio, tipos e variações de dados e documentos envolvidos, volumetria e sazonalidades, fluxo operacional atual, critérios de validação e exceção já praticados pelas equipes, e os requisitos de integração com sistemas internos. Nessa fase também definimos o padrão de observabilidade, rastreabilidade e o modelo de auditoria da plataforma.",
+          "É natural que o aprofundamento revele detalhes que não estavam evidentes nos materiais iniciais. Quando isso acontecer, tratamos de forma simples e transparente por meio de repriorização: simplificar um módulo, fatiar entregas, reordenar épicos e ajustar o que entra em cada sprint, sempre protegendo a qualidade das entregas e a confiança da equipe do cliente no sistema. Ao aceitar esta proposta, o cliente concorda com essa abordagem: entregar valor cedo com um MVP funcional e validável, evoluir a plataforma com governança, e manter a evolução contínua como processo, não como correção pontual."
+        ]
+      }
+    },
+    {
+      "id": 57,
+      "layout": "back_cover",
+      "section": null,
+      "theme": "dark",
+      "content": {
+        "logo": "buildbox",
+        "tagline": "Building Impact, Driven by Purpose",
+        "enderecos": [
+          {
+            "pais": "Brazil",
+            "cidade": "Campinas - SP",
+            "endereco": "Rua Augusto César de Andrade, 1567 Nova R. Olimpíadas, 205 - Vila Olímpia, São Paulo -"
+          },
+          {
+            "pais": "Brazil",
+            "cidade": "São Paulo - SP",
+            "endereco": "SP, 04551-000"
+          },
+          {
+            "pais": "United States",
+            "cidade": "Troy - Michigan",
+            "endereco": "2945 Cedar Ridge Drive 48084"
+          }
+        ],
+        "ano": "2026"
+      }
+    }
+  ]
+}

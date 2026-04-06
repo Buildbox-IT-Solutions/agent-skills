@@ -1,0 +1,153 @@
+direction: right
+
+# --- Tier 1: Geracao ---
+tier1: {
+  label: "Tier 1 — Geracao (9 agents)"
+  style.fill: "#f0faf5"
+  style.stroke: "#3EB489"
+  style.font-color: "#2d8a6a"
+  style.font-size: 16
+  style.border-radius: 14
+
+  analista: {
+    label: "analista-briefing\nExtrai fatos, recomenda squad"
+    style.fill: "#3EB489"
+    style.stroke: "#2d8a6a"
+    style.font-color: "#ffffff"
+    style.font-size: 13
+    style.border-radius: 8
+  }
+
+  arquiteto: {
+    label: "arquiteto-solucao\nAssessment tecnico (6 secoes)"
+    style.fill: "#3EB489"
+    style.stroke: "#2d8a6a"
+    style.font-color: "#ffffff"
+    style.font-size: 13
+    style.border-radius: 8
+  }
+
+  produto: {
+    label: "especialista-produto\nAssessment produto (5 secoes)"
+    style.fill: "#3EB489"
+    style.stroke: "#2d8a6a"
+    style.font-color: "#ffffff"
+    style.font-size: 13
+    style.border-radius: 8
+  }
+
+  diagrama: {
+    label: "gerador-diagrama-c4\nD2 → PNG transparente"
+    style.fill: "#2d8a6a"
+    style.stroke: "#1a6a4a"
+    style.font-color: "#ffffff"
+    style.font-size: 12
+    style.border-radius: 8
+  }
+
+  atomico: {
+    label: "gerador-atomico\nFonte unica de verdade"
+    style.fill: "#3EB489"
+    style.stroke: "#2d8a6a"
+    style.font-color: "#ffffff"
+    style.font-size: 13
+    style.border-radius: 8
+    style.bold: true
+  }
+
+  resumo: {
+    label: "gerador-resumo\nresumo_{slug}.md"
+    style.fill: "#2d8a6a"
+    style.stroke: "#1a6a4a"
+    style.font-color: "#ffffff"
+    style.font-size: 12
+    style.border-radius: 8
+  }
+
+  content: {
+    label: "gerador-content-json\n17 layouts para Turing"
+    style.fill: "#3EB489"
+    style.stroke: "#2d8a6a"
+    style.font-color: "#ffffff"
+    style.font-size: 13
+    style.border-radius: 8
+  }
+
+  sprint: {
+    label: "gerador-sprint-cards\nSprint planning"
+    style.fill: "#2d8a6a"
+    style.stroke: "#1a6a4a"
+    style.font-color: "#ffffff"
+    style.font-size: 12
+    style.border-radius: 8
+  }
+
+  publicador: {
+    label: "publicador-deck\nSalva em output/{slug}/"
+    style.fill: "#4da6ff"
+    style.stroke: "#3a8ad6"
+    style.font-color: "#ffffff"
+    style.font-size: 13
+    style.border-radius: 8
+  }
+
+  analista -> arquiteto: "" {style.stroke: "#aaaaaa"}
+  analista -> produto: "" {style.stroke: "#aaaaaa"}
+  arquiteto -> diagrama: "" {style.stroke: "#aaaaaa"}
+  arquiteto -> atomico: "" {style.stroke: "#aaaaaa"}
+  produto -> atomico: "" {style.stroke: "#aaaaaa"}
+  atomico -> resumo: "" {style.stroke: "#aaaaaa"}
+  atomico -> content: "" {style.stroke: "#aaaaaa"}
+  content -> sprint: "" {style.stroke: "#aaaaaa"}
+  content -> publicador: "" {style.stroke: "#aaaaaa"; style.stroke-dash: 5}
+}
+
+# --- Tier 2: Revisao ---
+tier2: {
+  label: "Tier 2 — Revisao (3 agents)"
+  style.fill: "#f0f0ff"
+  style.stroke: "#7B61FF"
+  style.font-color: "#5a3fbe"
+  style.font-size: 16
+  style.border-radius: 14
+
+  coesao: {
+    label: "revisor-coesao\nEpicos, valores, JSON"
+    style.fill: "#7B61FF"
+    style.stroke: "#5a3fbe"
+    style.font-color: "#ffffff"
+    style.font-size: 13
+    style.border-radius: 8
+  }
+
+  estrategico: {
+    label: "revisor-estrategico\nRubrica 28 pts"
+    style.fill: "#7B61FF"
+    style.stroke: "#5a3fbe"
+    style.font-color: "#ffffff"
+    style.font-size: 13
+    style.border-radius: 8
+  }
+
+  viabilidade: {
+    label: "revisor-viabilidade\n5 lenses"
+    style.fill: "#7B61FF"
+    style.stroke: "#5a3fbe"
+    style.font-color: "#ffffff"
+    style.font-size: 13
+    style.border-radius: 8
+  }
+}
+
+# --- Conexao entre tiers ---
+tier1.content -> tier2: "content JSON + Atomico" {
+  style.stroke: "#7B61FF"
+  style.font-size: 12
+  style.font-color: "#666666"
+}
+
+tier2 -> tier1.publicador: "aprovado" {
+  style.stroke: "#4da6ff"
+  style.font-size: 12
+  style.font-color: "#666666"
+}

@@ -1,11 +1,11 @@
 ---
 name: gerar-propostas
-description: Gera proposta técnica E comercial da Buildbox. Pipeline completo com 10 agents — 7 geração (arquiteto + produto em paralelo, resumo) + 3 revisão + publicador.
+description: Gera proposta técnica E comercial da Buildbox. Pipeline completo com 12 agents — 9 geração (arquiteto + produto em paralelo, diagramas C4, sprint cards) + 3 revisão.
 ---
 
 # /gerar-propostas — Orquestrador v3.1
 
-Pipeline de 10 agents: analista → arquiteto + produto (paralelo) → atômico → resumo → content JSON → 3 revisores → publicador.
+Pipeline de 12 agents: analista → arquiteto + produto (paralelo) → diagramas C4 → atômico → resumo → content JSON → sprint cards → 3 revisores → publicador.
 
 **REGRA: Você é o maestro. Não gere conteúdo. Delegue e interaja com o usuário entre etapas.**
 
@@ -23,14 +23,19 @@ ETAPA 2 → Perguntas de confirmação   → Confirmações (squad, cronograma, 
 ETAPA 3 → EM PARALELO:
          ├─ arquiteto-solucao         → Assessment arquitetural (6 seções)
          └─ especialista-produto      → Assessment de produto (5 seções)
+         → PERSISTIR: assessment_arquitetural_{slug}.md + assessment_produto_{slug}.md
          ↓ (usuário valida resumo consolidado)
+ETAPA 3b → gerador-diagrama-c4       → Diagramas C4 (output/{slug}/diagrams/)
+         ↓
 ETAPA 4 → gerador-atomico            → Atômico (enriquecido por AMBOS assessments)
          ↓ (usuário revisa e aprova)
 ETAPA 4b → gerador-resumo-oportunidade → resumo_{CLIENTE}.md
          ↓
-ETAPA 5 → gerador-content-json       → content_{CLIENTE}_turing.json
+ETAPA 5  → gerador-content-json       → content_{CLIENTE}_turing.json
          ↓
-ETAPA 6 → REVIEW GATE (3 revisores em paralelo)
+ETAPA 5b → gerador-sprint-cards      → sprint_planning_{slug}.md + sprint_cards_{slug}.json
+         ↓
+ETAPA 6  → REVIEW GATE (3 revisores em paralelo)
          ├─ revisor-coesao            → Estrutura JSON, épicos, valores
          ├─ revisor-estrategico       → Posicionamento, narrativa, outcomes (rubrica 1-4)
          └─ revisor-viabilidade       → Arquitetura, integrações, cronograma (5 lenses)
@@ -82,10 +87,12 @@ current_phase: phase_1
 
 - [ ] phase_1 — Análise do briefing
 - [ ] phase_2 — Confirmações do usuário
-- [ ] phase_3 — Assessments paralelos
+- [ ] phase_3 — Assessments paralelos (persistir markdowns)
+- [ ] phase_3b — Diagramas C4
 - [ ] phase_4 — Documento Atômico
 - [ ] phase_4b — Resumo de oportunidade
 - [ ] phase_5 — Content JSON
+- [ ] phase_5b — Sprint planning
 - [ ] phase_6 — Review gate
 - [ ] phase_7 — Publicar deck
 
@@ -141,12 +148,28 @@ Invoque `arquiteto-solucao` E `especialista-produto` em PARALELO.
 
 Ambos recebem: análise do analista + respostas das perguntas + briefing original.
 
+**Persistir em disco** ao concluir:
+- `output/{slug}/assessment_arquitetural_{slug}.md`
+- `output/{slug}/assessment_produto_{slug}.md`
+
 Ao concluir, apresente resumo consolidado ao usuário:
 
 > "**Arquiteto** recomenda [arquitetura resumida]. Riscos principais: [top 2]. Kit de diagramas: [enxuto/intermediário/robusto].
 > **Produto** identifica o problema como [problem statement resumido]. Hipótese: [hipótese]. Outcomes: [top 2].
 > [Se há divergência: 'Nota: arquiteto e especialista divergem em [ponto] — vou resolver no Atômico da seguinte forma: [decisão].']
 > Aprovar os assessments ou ajustar?"
+
+---
+
+## ETAPA 3b — Diagramas C4
+
+Se o assessment arquitetural contém a seção 6 (Kit de Diagramas), invocar `gerador-diagrama-c4`:
+- Gera código D2 a partir da descrição textual do assessment
+- Renderiza diagramas C4 como PNG transparente (D2 → SVG → rsvg-convert)
+- Salva `.d2`, `.svg`, `.png` em `output/{slug}/diagrams/`
+- Gera `diagrams_manifest.json` consumido pelo `gerador-content-json` na ETAPA 5
+
+Se não há assessment arquitetural, pular esta etapa.
 
 ---
 
@@ -175,6 +198,16 @@ Entrega: `resumo_{CLIENTE}.md` — salvo pelo `publicador-deck` em `output/{clie
 Invoque `gerador-content-json` passando Atômico aprovado + ambos assessments + tipo de proposta.
 
 O agent entrega `content_{CLIENTE}_turing.json` com array de slides no formato de primitivos de layout.
+
+---
+
+## ETAPA 5b — Sprint Planning
+
+Após gerar o content JSON, invocar `gerador-sprint-cards` para produzir:
+- `output/{slug}/sprint_planning_{slug}.md` — cronograma legível para review humano
+- `output/{slug}/sprint_cards_{slug}.json` — fragmento JSON isolado dos sprint cards
+
+O agente extrai os dados de sprint do content JSON já gerado.
 
 ---
 
@@ -235,9 +268,14 @@ Estratégico: ✅/⚠️ ([score]/28)
 Viabilidade: ✅/⚠️
 
 --- Arquivos salvos ---
-output/{cliente_slug}/content_{cliente_slug}_turing.json
-output/{cliente_slug}/atomico_{cliente_slug}.md
-output/{cliente_slug}/resumo_{cliente_slug}.md
+output/{slug}/content_{slug}_turing.json          ← content JSON para o Turing
+output/{slug}/atomico_{slug}.md                    ← Documento Atômico
+output/{slug}/resumo_{slug}.md                     ← resumo de oportunidade
+output/{slug}/assessment_arquitetural_{slug}.md    ← assessment técnico
+output/{slug}/assessment_produto_{slug}.md         ← assessment de produto
+output/{slug}/sprint_planning_{slug}.md            ← cronograma para review
+output/{slug}/sprint_cards_{slug}.json             ← sprint cards isolados
+output/{slug}/diagrams/                            ← diagramas C4 (se gerados)
 
 Próximas decisões pendentes: [do assessment do arquiteto — decisões adiadas]
 ```

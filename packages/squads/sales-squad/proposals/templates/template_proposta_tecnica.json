@@ -1,0 +1,1271 @@
+{
+  "_meta": {
+    "template": "proposta_tecnica",
+    "version": "5.0",
+    "total_slides": 65,
+    "description": "Golden template — espelho pixel-perfect do PDF 'Proposta Técnica - Template.pdf'. Slides fixos com texto completo, variáveis com {{placeholders}}, opcionais com condition.",
+    "conditions": {
+      "has_sustain": "Oportunidade inclui Squad Sustain pós-projeto",
+      "has_roadmap_extras": "Há itens de roadmap fora do escopo das sprints mapeadas",
+      "has_previous_experience": "Existe relacionamento anterior Buildbox-cliente",
+      "has_compromisso": "Incluir slide de compromisso de parceria comercial"
+    },
+    "themes": {
+      "dark": "Fundo escuro (preto com gradiente roxo lateral)",
+      "green": "Fundo verde menta (#3EB489)",
+      "purple": "Fundo roxo",
+      "light": "Fundo claro (branco/cinza com textura)"
+    }
+  },
+  "slides": [
+    {
+      "id": 1,
+      "layout": "cover",
+      "section": null,
+      "theme": "dark",
+      "content_type": "variable",
+      "content": {
+        "tipo_proposta": "Proposta Técnica",
+        "cliente": "{{cliente}}",
+        "projeto": "{{projeto}}",
+        "data": "{{data_extenso}}"
+      }
+    },
+    {
+      "id": 2,
+      "layout": "section_divider",
+      "section": 1,
+      "theme": "dark",
+      "content_type": "fixed",
+      "content": {
+        "secao": "1",
+        "titulo": "Sumário Executivo"
+      }
+    },
+    {
+      "id": 3,
+      "layout": "content_bullets",
+      "section": 1,
+      "theme": "dark",
+      "content_type": "variable",
+      "content": {
+        "titulo": "1. Sumário Executivo",
+        "tag": "Contexto do Projeto",
+        "bullets": ["{{contexto_bullet_1}}", "{{contexto_bullet_2}}", "{{contexto_bullet_3}}", "{{contexto_bullet_4}}", "{{contexto_bullet_5}}"]
+      },
+      "_notes": "3-5 bullets descrevendo o contexto do projeto, dor do cliente, o que a Buildbox propõe, modelo de execução, compromisso"
+    },
+    {
+      "id": 4,
+      "layout": "content_bullets",
+      "section": 1,
+      "theme": "dark",
+      "content_type": "variable",
+      "content": {
+        "titulo": "1. Sumário Executivo",
+        "tag": "Visão da Build",
+        "bullets": ["{{visao_build_bullet_1}}", "{{visao_build_bullet_2}}", "{{visao_build_bullet_3}}", "{{visao_build_bullet_4}}"]
+      },
+      "_notes": "3-4 bullets sobre a visão e posicionamento da Buildbox para este projeto específico"
+    },
+    {
+      "id": 5,
+      "layout": "content_bullets",
+      "section": 1,
+      "theme": "dark",
+      "content_type": "variable",
+      "content": {
+        "titulo": "1. Sumário Executivo",
+        "tag": "Abordagem Inicial Proposta",
+        "bullets": ["{{abordagem_bullet_1}}", "{{abordagem_bullet_2}}", "{{abordagem_bullet_3}}"]
+      },
+      "_notes": "2-3 bullets sobre a abordagem inicial: discovery, MVP, alinhamento"
+    },
+    {
+      "id": 6,
+      "layout": "content_bullets",
+      "section": 1,
+      "theme": "dark",
+      "content_type": "variable",
+      "content": {
+        "titulo": "1. Sumário Executivo",
+        "tag": "Estratégia de Execução",
+        "bullets": ["{{estrategia_bullet_1}}", "{{estrategia_bullet_2}}", "{{estrategia_bullet_3}}"]
+      },
+      "_notes": "2-4 bullets sobre entregas incrementais, segurança, qualidade, demais estratégias"
+    },
+    {
+      "id": 7,
+      "layout": "content_bullets",
+      "section": 1,
+      "theme": "dark",
+      "content_type": "variable",
+      "content": {
+        "titulo": "1. Sumário Executivo",
+        "tag": "Resultados esperados",
+        "bullets": ["{{resultados_bullet_1}}", "{{resultados_bullet_2}}", "{{resultados_bullet_3}}", "{{resultados_bullet_4}}"]
+      },
+      "_notes": "3-5 bullets de resultados esperados com o projeto"
+    },
+    {
+      "id": 8,
+      "layout": "content_paragraph",
+      "section": 1,
+      "theme": "dark",
+      "content_type": "variable",
+      "content": {
+        "titulo": "1. Sumário Executivo",
+        "tag": "Compromisso",
+        "paragrafos": ["A Build deseja se consolidar como a **parceira estratégica do {{cliente}}**, comprometida não apenas com a entrega dos projetos, mas com a construção de soluções sustentáveis e escaláveis que **tragam o sucesso de curto e longo prazo** da organização."]
+      },
+      "_notes": "Parágrafo único com negritos inline. Substituir {{cliente}} pelo nome do cliente. Texto base pode ser adaptado mas manter o tom."
+    },
+    {
+      "id": 9,
+      "layout": "section_divider",
+      "section": 2,
+      "theme": "dark",
+      "content_type": "fixed",
+      "content": {
+        "secao": "2",
+        "titulo": "Contexto e Objetivos do Projeto"
+      }
+    },
+    {
+      "id": 10,
+      "layout": "content_bullets",
+      "section": 2,
+      "theme": "dark",
+      "content_type": "variable",
+      "content": {
+        "titulo": "2. Contexto e Objetivos do Projeto",
+        "tag": "Visão atual do processo - AS IS",
+        "bullets": ["{{as_is_bullet_1}}", "{{as_is_bullet_2}}", "{{as_is_bullet_3}}", "{{as_is_bullet_4}}", "{{as_is_bullet_5}}"]
+      },
+      "_notes": "3-6 bullets descrevendo o estado atual do processo/sistema do cliente"
+    },
+    {
+      "id": 11,
+      "layout": "content_bullets",
+      "section": 2,
+      "theme": "dark",
+      "content_type": "variable",
+      "content": {
+        "titulo": "2. Contexto e Objetivos do Projeto",
+        "tag": "Objetivos do projeto | Visão de negócio",
+        "bullets": ["{{obj_negocio_bullet_1}}", "{{obj_negocio_bullet_2}}", "{{obj_negocio_bullet_3}}", "{{obj_negocio_bullet_4}}", "{{obj_negocio_bullet_5}}"]
+      },
+      "_notes": "3-5 bullets com objetivos de negócio mensuráveis"
+    },
+    {
+      "id": 12,
+      "layout": "content_bullets",
+      "section": 2,
+      "theme": "dark",
+      "content_type": "variable",
+      "content": {
+        "titulo": "2. Contexto e Objetivos do Projeto",
+        "tag": "Objetivos do projeto | Visão técnica",
+        "bullets": ["{{obj_tecnico_bullet_1}}", "{{obj_tecnico_bullet_2}}", "{{obj_tecnico_bullet_3}}", "{{obj_tecnico_bullet_4}}", "{{obj_tecnico_bullet_5}}"]
+      },
+      "_notes": "3-5 bullets com objetivos técnicos: stack, integrações, observabilidade, etc."
+    },
+    {
+      "id": 13,
+      "layout": "section_divider",
+      "section": 3,
+      "theme": "dark",
+      "content_type": "fixed",
+      "content": {
+        "secao": "3",
+        "titulo": "Arquitetura Geral da Solução"
+      }
+    },
+    {
+      "id": 14,
+      "layout": "diagram_centered",
+      "section": 3,
+      "theme": "dark",
+      "content_type": "variable",
+      "duplicable": true,
+      "content": {
+        "titulo": "Arquitetura Geral da Solução",
+        "descricao": "{{diagrama_descricao}}",
+        "image_url": "",
+        "legenda": "{{diagrama_legenda}}"
+      },
+      "_notes": "1 ou mais slides de diagrama. image_url vazio = placeholder para upload manual. Pode gerar N slides conforme complexidade (solução, produto, cloud, integrações)."
+    },
+    {
+      "id": 15,
+      "layout": "content_bullets_subheadings",
+      "section": 3,
+      "theme": "green",
+      "content_type": "variable",
+      "duplicable": true,
+      "content": {
+        "titulo": "3. Arquitetura Geral da Solução",
+        "tag": "Sugestão de Épicos",
+        "grupos": [
+          {
+            "subtitulo": "Épico {{N}}. {{nome_epico}}",
+            "bullets": ["{{capacidade_1}}", "{{capacidade_2}}", "{{capacidade_3}}", "{{capacidade_4}}"]
+          },
+          {
+            "subtitulo": "Épico {{N}}. {{nome_epico}}",
+            "bullets": ["{{capacidade_1}}", "{{capacidade_2}}", "{{capacidade_3}}", "{{capacidade_4}}"]
+          }
+        ]
+      },
+      "_notes": "Épicos estruturados: max 2 por slide. Cada épico com 4-5 bullets descrevendo capacidades (não tasks). Duplicar slide conforme necessário. Fundo VERDE."
+    },
+    {
+      "id": 16,
+      "layout": "section_divider",
+      "section": 4,
+      "theme": "dark",
+      "content_type": "fixed",
+      "content": {
+        "secao": "4",
+        "titulo": "Governança de Projeto"
+      }
+    },
+    {
+      "id": 17,
+      "layout": "content_bullets_subheadings",
+      "section": 4,
+      "theme": "dark",
+      "content_type": "fixed",
+      "content": {
+        "titulo": "4. Governança de Projeto",
+        "tag": "Modelo de Governança Sugerido",
+        "grupos": [
+          {
+            "subtitulo": "Objetivo da Governança",
+            "bullets": [
+              "Garantir previsibilidade e controle sem travar a execução",
+              "Assegurar alinhamento contínuo entre negócio e tecnologia, minimizando riscos de escopo, prazo e qualidade."
+            ]
+          },
+          {
+            "subtitulo": "Proposta de Modelo de Governança \"híbrido\"",
+            "bullets": [
+              "Governança preditiva (PMI) para controle, marcos, riscos e decisões executivas.",
+              "Execução iterativa e incremental (Ágil) para construção da solução e entregas parciais.",
+              "Entregas incrementais em produção, com validação e registro do que mudou"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "layout": "content_bullets_subheadings",
+      "section": 4,
+      "theme": "dark",
+      "content_type": "fixed",
+      "content": {
+        "titulo": "4. Governança de Projeto",
+        "tag": "Gestão de Riscos e Issues",
+        "grupos": [
+          {
+            "subtitulo": "Abordagem Adotada",
+            "bullets": [
+              "A gestão de riscos e issues é tratada como um processo contínuo, integrado à governança do projeto."
+            ]
+          },
+          {
+            "subtitulo": "Categorias de Risco Consideradas",
+            "bullets": [
+              "**Riscos de Negócio:** Interpretação incorreta de regras de negócio; Exceções operacionais não mapeadas no AS IS do processo.",
+              "**Riscos Técnicos:** Dependências de integrações e sistemas satélite; Volumetria, performance, eventuais reprocessamentos.",
+              "**Riscos Operacionais:** [trazer riscos operacionais do projeto]",
+              "**Riscos de Projeto:** Mudanças de escopo, disponibilidade de stakeholders e prazos críticos."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 19,
+      "layout": "content_two_columns",
+      "section": 4,
+      "theme": "dark",
+      "content_type": "fixed",
+      "content": {
+        "titulo": "4. Governança de Projeto",
+        "tag": "Gestão de Riscos e Issues",
+        "coluna_esquerda": {
+          "subtitulo": "Processo de Gestão",
+          "bullets": [
+            "Identificação e registro formal de riscos e issues.",
+            "Classificação por impacto e criticidade.",
+            "Definição de plano de mitigação e responsáveis.",
+            "Acompanhamento periódico nas instâncias de governança.",
+            "Escalonamento conforme impacto."
+          ]
+        },
+        "coluna_direita": {
+          "subtitulo": "Resultados Esperados",
+          "bullets": [
+            "Antecipação de problemas críticos.",
+            "Redução de impactos financeiros e operacionais.",
+            "Maior previsibilidade ao longo do projeto."
+          ]
+        }
+      }
+    },
+    {
+      "id": 20,
+      "layout": "content_bullets_subheadings",
+      "section": 4,
+      "theme": "green",
+      "content_type": "fixed",
+      "content": {
+        "titulo": "4. Governança de Projeto",
+        "tag": "Comunicação e Cadência",
+        "grupos": [
+          {
+            "subtitulo": null,
+            "bullets": [
+              "Comunicação estruturada, objetiva e rastreável.",
+              "Informação adequada ao nível de decisão e ao impacto do tema.",
+              "Transparência contínua sobre progresso, riscos e próximos passos."
+            ]
+          },
+          {
+            "subtitulo": "Comunicação de Decisões e Mudanças",
+            "bullets": [
+              "As decisões relevantes devem ser formalizadas e comunicadas às áreas impactadas.",
+              "Mudanças aprovadas de escopo, prazo ou abordagem devem ser comunicadas de forma estruturada.",
+              "Deve haver registro das decisões (em email e/ou ferramenta de gestão) para rastreabilidade e alinhamento contínuo."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 21,
+      "layout": "governance_table",
+      "section": 4,
+      "theme": "purple",
+      "content_type": "fixed",
+      "content": {
+        "titulo": "4. Governança de Projeto",
+        "subtitulo": "Comunicação & Cadência",
+        "colunas": ["Instância de Governança", "Finalidade", "Participantes", "Periodicidade", "Principais Inputs", "Principais Outputs"],
+        "linhas": [
+          [
+            "Comitê Executivo (Steering Committee)",
+            "Direcionamento estratégico e tomada de decisões críticas do projeto",
+            "Executivos do [CLIENTE] (TI e Negócio), Sponsor do Projeto, Liderança Executiva da Build",
+            "Mensal ou sob demanda",
+            "Status executivo do projeto, riscos e dependências de alto impacto, solicitações relevantes de mudança",
+            "Decisões estratégicas formalizadas, priorização de temas críticos, direcionamento para próximos ciclos"
+          ],
+          [
+            "Comitê Operacional / Técnico",
+            "Acompanhamento tático da execução e gestão de riscos e dependências",
+            "Lideranças técnicas e funcionais do [CLIENTE], PM e líderes técnicos da Build",
+            "Semanal",
+            "Evolução das entregas, issues em aberto, funcionalidades, resultados de testes e validações",
+            "Planos de ação, direcionamentos técnicos e funcionais, decisões operacionais registradas"
+          ],
+          [
+            "Times de Execução",
+            "Construção, validação e entrega incremental da solução",
+            "Times técnicos e funcional da Build, representantes de negócio e TI do [CLIENTE] (quando aplicável)",
+            "Contínua (ritmo de execução)",
+            "Requisitos validados, backlog priorizado, feedbacks técnicos e funcionais",
+            "Entregas incrementais, evidências de qualidade, feedback contínuo para evolução do produto"
+          ]
+        ],
+        "rodape": {
+          "fluxo_escalonamento": [
+            "Issues operacionais → Comitê Operacional / Técnico",
+            "Temas críticos ou de alto impacto → Comitê Executivo"
+          ],
+          "rastreabilidade": [
+            "Todas as decisões relevantes são documentadas, versionadas e comunicadas às partes interessadas."
+          ]
+        }
+      }
+    },
+    {
+      "id": 22,
+      "layout": "content_bullets_subheadings",
+      "section": 4,
+      "theme": "green",
+      "content_type": "fixed",
+      "content": {
+        "titulo": "4. Governança de Projeto",
+        "tag": "Comunicação e Cadência",
+        "grupos": [
+          {
+            "subtitulo": "Artefatos de Comunicação",
+            "bullets": [
+              "Relatórios periódicos de status.",
+              "Registro de decisões e mudanças.",
+              "Histórico de riscos e issues relevantes.",
+              "Visão atualizada do roadmap do projeto."
+            ]
+          },
+          {
+            "subtitulo": "Resultados Esperados",
+            "bullets": [
+              "Visibilidade contínua do andamento do projeto.",
+              "Redução de ruído e desalinhamento entre áreas.",
+              "Tomada de decisão informada e no tempo correto.",
+              "Confiança das áreas de negócio e TI ao longo de todo o ciclo do projeto."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 23,
+      "layout": "section_divider",
+      "section": 5,
+      "theme": "dark",
+      "content_type": "fixed",
+      "content": {
+        "secao": "5",
+        "titulo": "Estratégia de Testes e Qualidade"
+      }
+    },
+    {
+      "id": 24,
+      "layout": "content_bullets",
+      "section": 5,
+      "theme": "dark",
+      "content_type": "fixed",
+      "content": {
+        "titulo": "5. Estratégia de Testes e Qualidade",
+        "tag": "Estratégia de Execução",
+        "bullets": [
+          "QA como pilar estratégico no projeto.\n  ○ Produto ↔ **QA** ↔ Time de Desenvolvimento ↔ **QA** ↔ Negócio",
+          "Cobertura de testes completa:\n  ○ Fluxos ponta a ponta (E2E)\n  ○ Regras de negócio\n  ○ Integrações\n  ○ Performance (Carga e Stress)\n  ○ Segurança (Autenticação, Criptografia, OWASP TOP 10)"
+        ]
+      }
+    },
+    {
+      "id": 25,
+      "layout": "content_bullets",
+      "section": 5,
+      "theme": "dark",
+      "content_type": "fixed",
+      "content": {
+        "titulo": "5. Estratégia de Testes e Qualidade",
+        "tag": "Metodologias e Kit Ferramental",
+        "bullets": [
+          "Testes acontecem desde o planejamento (Shift-left Testing).\n  ○ Definição, análise, e revisão de critérios de aceite.\n  ○ Revisão de telas, fluxos e cenários a partir dos protótipos.",
+          "Testes orientados a eventos (Event-driven Testing).",
+          "Testes baseados em risco (Risk-based Testing).",
+          "Testes de aceitação/homologação com áreas de negócio (User Acceptance Testing).",
+          "Testes automatizados com Maestro e integrados a pipeline."
+        ]
+      }
+    },
+    {
+      "id": 26,
+      "layout": "content_bullets",
+      "section": 5,
+      "theme": "dark",
+      "content_type": "fixed",
+      "content": {
+        "titulo": "5. Estratégia de Testes e Qualidade",
+        "tag": "Estratégia de Homologação",
+        "bullets": [
+          "Ambientes isolados (DEV | HML | PRD).",
+          "Homologação conduzida de forma colaborativa com o cliente.",
+          "Execução de cenários reais do negócio.",
+          "Casos de teste definidos em conjunto com a área de negócio.",
+          "Documentação com registro de evidências e sign-off formal por fase.",
+          "Acompanhamento assistido no Go-Live (Hypercare) e KT estruturado após a cobertura de tempo acordada."
+        ]
+      }
+    },
+    {
+      "id": 27,
+      "layout": "section_divider",
+      "section": 6,
+      "theme": "dark",
+      "content_type": "fixed",
+      "content": {
+        "secao": "6",
+        "titulo": "Estratégia de Entregas Parciais em Produção"
+      }
+    },
+    {
+      "id": 28,
+      "layout": "content_bullets",
+      "section": 6,
+      "theme": "dark",
+      "content_type": "fixed",
+      "content": {
+        "titulo": "6. Estratégia de Entregas Parciais em Produção",
+        "tag": "Conceito de incremental delivery",
+        "bullets": [
+          "Abordagem onde funcionalidades são disponibilizadas em Produção assim que estão prontas e validadas",
+          "Ao invés de aguardar a conclusão total do projeto, o [CLIENTE] começa a usar partes do sistema durante o desenvolvimento",
+          "Ciclos curtos de desenvolvimento → validação → deploy em Produção"
+        ]
+      }
+    },
+    {
+      "id": 29,
+      "layout": "content_bullets",
+      "section": 6,
+      "theme": "dark",
+      "content_type": "fixed",
+      "content": {
+        "titulo": "6. Estratégia de Entregas Parciais em Produção",
+        "tag": "Benefícios para o [CLIENTE]",
+        "bullets": [
+          "Retorno sobre investimento antecipado: valor de negócio gerado antes do término do projeto",
+          "Feedback real dos usuários: ajustes baseados em uso concreto, não em suposições",
+          "Menor curva de aprendizado: equipes absorvem mudanças gradualmente",
+          "Validação contínua: garantia de que o sistema atende às necessidades reais"
+        ]
+      }
+    },
+    {
+      "id": 30,
+      "layout": "content_bullets",
+      "section": 6,
+      "theme": "dark",
+      "content_type": "fixed",
+      "content": {
+        "titulo": "6. Estratégia de Entregas Parciais em Produção",
+        "tag": "Redução de risco e geração de valor contínuo",
+        "bullets": [
+          "Problemas identificados cedo = correções de baixo custo",
+          "Elimina o \"big bang\" de go-live único (alto risco)",
+          "Cada entrega parcial já gera economia operacional ou ganho de eficiência",
+          "Projeto se paga progressivamente durante sua execução"
+        ]
+      }
+    },
+    {
+      "id": 31,
+      "layout": "section_divider",
+      "section": 7,
+      "theme": "dark",
+      "content_type": "fixed",
+      "content": {
+        "secao": "7",
+        "titulo": "Plano de Implementação e Cronograma Macro"
+      }
+    },
+    {
+      "id": 32,
+      "layout": "content_bullets_subheadings",
+      "section": 7,
+      "theme": "dark",
+      "content_type": "variable",
+      "content": {
+        "titulo": "7. Plano de Implementação e Cronograma Macro",
+        "tag": "Premissas",
+        "grupos": [
+          {
+            "subtitulo": "Aprofundamento no contexto do produto digital",
+            "bullets": [
+              "Ao se constituir o Kick-off do projeto, queremos realizar uma Discovery Deep Dive de Produto que nos dirija melhor quanto às prioridades, complexidades e dependências entre as possibilidades de features e fluxos trazidos na oportunidade além de claro entender se existem novas dores e desejos a serem atendidos.",
+              "Estamos propondo um horizonte de planejamento de **{{duracao_meses}} meses** (macro e ajustável conforme a priorização e capacidade dos times após a Discovery).",
+              "As features listadas na oportunidade entram como direção de evolução."
+            ]
+          },
+          {
+            "subtitulo": "Dinâmica proposta",
+            "bullets": [
+              "Estamos trabalhando nesta proposta é de entregar um **MVP (mínimo produto viável)** do produto digital em até **{{mvp_meses}} meses**, lançar, ter feedback e então evoluir com as demais features do roadmap no prazo de contrato, este estipulado em {{duracao_meses}} meses."
+            ]
+          }
+        ]
+      },
+      "_notes": "Substituir {{duracao_meses}} e {{mvp_meses}} pelos valores do Atômico"
+    },
+    {
+      "id": 33,
+      "layout": "sprint_card",
+      "section": 7,
+      "theme": "green",
+      "content_type": "variable",
+      "duplicable": true,
+      "content": {
+        "titulo": "7. Plano de Implementação e Cronograma Macro",
+        "tag": "Plano de Implementação | MVP em {{mvp_meses}} meses ({{total_sprints}} Sprints quinzenais)",
+        "sprint_numero": "{{sprint_numero}}",
+        "sprint_nome": "{{sprint_nome}}",
+        "objetivo": "{{sprint_objetivo}}",
+        "entregas": ["{{entrega_1}}", "{{entrega_2}}", "{{entrega_3}}"],
+        "epicos_relacionados": "E{{N}} - {{nome_epico}} | E{{N}} - {{nome_epico}}"
+      },
+      "_notes": "1 slide por sprint. Duplicar N vezes conforme número de sprints. epicos_relacionados usa formato 'E[N] - [Nome]' com pipe separator, nomes idênticos à seção 3. Fundo VERDE."
+    },
+    {
+      "id": 34,
+      "layout": "content_bullets",
+      "section": 7,
+      "theme": "purple",
+      "content_type": "optional",
+      "condition": "has_roadmap_extras",
+      "content": {
+        "titulo": "7. Plano de Implementação e Cronograma Macro",
+        "tag": "Plano de Implementação | Evoluções de Roadmap",
+        "bullets": ["{{evolucao_1}}", "{{evolucao_2}}"]
+      },
+      "_notes": "OPCIONAL — só aparece se há itens fora do escopo das sprints mapeadas. Fundo ROXO. Cada bullet: 'Mês X-Y: Nome do Épico — descrição'"
+    },
+    {
+      "id": 35,
+      "layout": "content_bullets",
+      "section": 7,
+      "theme": "dark",
+      "content_type": "optional",
+      "condition": "has_sustain",
+      "content": {
+        "titulo": "7. Plano de Implementação e Cronograma Macro",
+        "tag": "Plano de Implementação do Squad Sustain",
+        "bullets": ["{{sustain_timeline}}"]
+      },
+      "_notes": "OPCIONAL — só se há oferta de sustentação. Ex: 'Mês 8-12: Incidentes, SLAs, causa raiz e ações preventivas, protegendo a operação em Produção no modelo Service Desk'"
+    },
+    {
+      "id": 36,
+      "layout": "section_divider_with_subtitle",
+      "section": 8,
+      "theme": "dark",
+      "content_type": "fixed",
+      "content": {
+        "secao": "8",
+        "titulo": "Time de Projeto",
+        "subtitulo": "Como funcionam os Squads da Buildbox e o que estamos sugerindo para o projeto?"
+      }
+    },
+    {
+      "id": 37,
+      "layout": "content_bullets_subheadings",
+      "section": 8,
+      "theme": "dark",
+      "content_type": "fixed",
+      "content": {
+        "titulo": "8. Time de Projeto – Squads Buildbox",
+        "intro": "Atualmente a Buildbox trabalha com dois formatos de times multidisciplinares (squads). Os times são denominados:",
+        "grupos": [
+          {
+            "subtitulo": "Squad Value Stream",
+            "bullets": [
+              "Responsável pela entrega incremental de valor e evolução contínua da solução",
+              "Atuação orientada a roadmap, releases, priorização e outcomes de negócio",
+              "Engajamento com áreas de negócio, melhorias e novas capacidades"
+            ]
+          },
+          {
+            "subtitulo": "Squad Sustain",
+            "bullets": [
+              "Responsável por estabilidade em Produção, bugs, incidentes e pequenas melhorias, atua no formato Service Desk com chamados classificados por prioridades e fila de atendimento."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 38,
+      "layout": "squad_plans_infographic",
+      "section": 8,
+      "theme": "dark",
+      "content_type": "fixed",
+      "content": {
+        "titulo": "Como funcionam os Squads de Value Stream da Buildbox?",
+        "image_url": "{{infografico_vs_url}}",
+        "planos": [
+          {
+            "nome": "Start",
+            "descricao": "1 Desenvolvedor dedicado + Equipe de apoio",
+            "preco": "R$ 79.600,00 / mês"
+          },
+          {
+            "nome": "Engage",
+            "descricao": "2 Desenvolvedores dedicados + Equipe de apoio",
+            "preco": "R$ 122.200,00 / mês"
+          },
+          {
+            "nome": "Accelerate",
+            "descricao": "3 Desenvolvedores dedicados + Equipe de apoio",
+            "preco": "R$ 158.700,00 / mês"
+          },
+          {
+            "nome": "Pro",
+            "descricao": "Equipe customizada",
+            "preco": "Valor customizado de acordo com a Equipe"
+          }
+        ],
+        "equipe_apoio": {
+          "titulo": "Equipe de apoio (Start, Engage, Accelerate)",
+          "nota": "(Senioridade é nossa responsabilidade)",
+          "papeis": [
+            {"papel": "Product Manager", "descricao": "direciona estratégia e conecta produto ao negócio"},
+            {"papel": "Product Owner", "descricao": "garante clareza do backlog e priorização junto ao time"},
+            {"papel": "Tech Lead", "descricao": "guia técnico, responsável por arquitetura e boas práticas"},
+            {"papel": "Engineering Manager", "descricao": "gestão de pessoas, performance e rituais de engenharia"},
+            {"papel": "Quality Assurance (QA)", "descricao": "garante qualidade, testes (funcionais e automatizados)"},
+            {"papel": "Arquiteto Cloud", "descricao": "estrutura e otimiza a infraestrutura (segurança, custo, escalabilidade)"},
+            {"papel": "AI Specialist", "descricao": "incorpora IA e automações estratégicas"},
+            {"papel": "UI Designer", "descricao": "cria interfaces visuais consistentes"},
+            {"papel": "UX Designer", "descricao": "garante experiência fluida e centrada no usuário"}
+          ]
+        }
+      },
+      "_notes": "Slide institucional FIXO. Usar image_url se disponível, senão o renderer monta a partir dos dados."
+    },
+    {
+      "id": 39,
+      "layout": "content_bullets",
+      "section": 8,
+      "theme": "dark",
+      "content_type": "fixed",
+      "content": {
+        "titulo": "8. Squad Value Stream",
+        "bullets": [
+          "Trabalho realizado e entregue em Sprints quinzenais (2 semanas).",
+          "Entregas contínuas e acompanhamento semanal via relatório de status report.",
+          "Gestão Ágil (Scrum).",
+          "Flexibilidade para ajustes de backlog conforme aprendizados, feedbacks e novos alinhamentos de expectativas.",
+          "SLA apurado com base no calendário civil (mensal)",
+          "Atendimento em horário comercial, das 9h às 18h, Segunda a Sexta-feira, com 1 hora de almoço",
+          "Atuações em horários especiais mediante aprovação pela contratante das horas extra, com cobrança adicional no valor de R$285,50/hora ou controle de Banco de Horas para compensação dos profissionais alocados nas Squads."
+        ]
+      }
+    },
+    {
+      "id": 40,
+      "layout": "sustain_plans_infographic",
+      "section": 8,
+      "theme": "light",
+      "content_type": "optional",
+      "condition": "has_sustain",
+      "content": {
+        "titulo": "Como funcionam os Squads de Sustain da Buildbox?",
+        "image_url": "{{infografico_sustain_url}}",
+        "planos": [
+          {
+            "nome": "Essential",
+            "descricao": "Manutenção corretiva em sistemas menos críticos",
+            "preco": "R$ 15.900 / mês",
+            "creditos": "20 créditos mensais",
+            "sla": "Crítico 1h | Urgente 6h | Alto 16h",
+            "melhorias_aceitas": "Tamanhos: P",
+            "creditos_melhorias": "Até 8 créditos (40% contratado)",
+            "chamados_melhorias": "Disponibilidade de Designers UI/UX"
+          },
+          {
+            "nome": "Tuning",
+            "descricao": "Sustentar e viabilizar pequenos ajustes e melhorias",
+            "preco": "R$ 31.800 / mês",
+            "creditos": "35 créditos mensais",
+            "sla": "Crítico 4h | Urgente 1h | Alto 6h",
+            "melhorias_aceitas": "Tamanhos: P & M",
+            "creditos_melhorias": "Até 16 créditos (46% contratado)",
+            "chamados_melhorias": "Disponibilidade de Designers UI/UX"
+          },
+          {
+            "nome": "Growth",
+            "descricao": "Sustentar e crescer lançando melhorias maiores",
+            "preco": "R$ 47.700 / mês",
+            "creditos": "65 créditos mensais",
+            "sla": "Crítico 1h | Urgente 4h | Alto 8h",
+            "melhorias_aceitas": "Tamanhos: P & M & G",
+            "creditos_melhorias": "Até 32 créditos (50% contratado)",
+            "chamados_melhorias": "Disponibilidade de Designers UI/UX"
+          }
+        ]
+      },
+      "_notes": "OPCIONAL — só aparece se has_sustain. Slide institucional. Usar image_url se disponível."
+    },
+    {
+      "id": 41,
+      "layout": "content_bullets_subheadings",
+      "section": 8,
+      "theme": "light",
+      "content_type": "optional",
+      "condition": "has_sustain",
+      "content": {
+        "titulo": "8. Squad Sustain",
+        "grupos": [
+          {
+            "subtitulo": null,
+            "bullets": [
+              "Registro estruturado de chamados, modelo Service Desk",
+              "Priorização com SLA de atendimento por categoria e criticidade",
+              "Homologação assistida, com validação em conjunto com a contratante",
+              "Publicação controlada em Produção com checklist e rollback definidos"
+            ]
+          },
+          {
+            "subtitulo": "Sustentação de Produto Digital",
+            "bullets": [
+              "Correção de falhas e bugs após go-live",
+              "Suporte técnico ao cliente (dúvidas e orientações)",
+              "Chamados de ajustes e melhorias com priorização da contratante (mediante plano selecionado)"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 42,
+      "layout": "content_bullets_subheadings",
+      "section": 8,
+      "theme": "light",
+      "content_type": "optional",
+      "condition": "has_sustain",
+      "content": {
+        "titulo": "8. Squad Sustain",
+        "tag": "Escopo de atuação (Tipos de Chamados)",
+        "grupos": [
+          {
+            "subtitulo": "Dúvidas",
+            "bullets": [
+              "Suporte consultivo para questões operacionais e técnicas de usuários autorizados",
+              "Canal principal durante o amadurecimento do sistema para tirar dúvidas, reportar problemas e solicitar ajustes ou melhorias"
+            ]
+          },
+          {
+            "subtitulo": "Incidentes",
+            "bullets": [
+              "Entende-se incidente qualquer evento de anormalidade do sistema, que comprometa o correto funcionamento do mesmo.",
+              "Consiste em manutenções corretivas reparando falhas no sistema, que se façam necessários para o seu correto funcionamento."
+            ]
+          },
+          {
+            "subtitulo": "Melhorias",
+            "bullets": [
+              "Consiste no desenvolvimento de demandas pontuais visando a contínua melhoria e evolução do sistema e suas interfaces.",
+              "O escopo de atuação desta frente será abrangente nas diferentes expertises da contratada, podendo ter caráter técnico para desenvolvimento de melhorias no sistema vigente, otimizações nas integrações, ou outras áreas atendidas pela contratada a serem alinhadas previamente entre as partes."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 43,
+      "layout": "content_bullets_subheadings",
+      "section": 8,
+      "theme": "light",
+      "content_type": "optional",
+      "condition": "has_sustain",
+      "content": {
+        "titulo": "8. Squad Sustain",
+        "tag": "Melhorias",
+        "grupos": [
+          {
+            "subtitulo": "Incrementais",
+            "bullets": [
+              "Ajustes e pequenos desenvolvimentos pontuais que melhoram a experiência dos usuários, otimizam o engajamento e impulsionam métricas de resultado.",
+              "São gerenciadas com a metodologia Kanban, na qual cada melhoria é priorizada, desenvolvida e validada antes do início da próxima."
+            ]
+          },
+          {
+            "subtitulo": "Evolutivas (não contemplado para este time)",
+            "bullets": [
+              "Baseadas no trabalho contínuo do Product Manager e do Product Owner, que conduz o Continuous Discovery para refinar o roadmap do produto e maximizar suas chances de sucesso no médio e longo prazo.",
+              "Abrangem o desenvolvimento de features complexas e grandes novos módulos, que podem necessitar de várias Sprints para serem finalizados, antes de subirem para Produção.",
+              "Entra no fluxo de trabalho do Squad Value Stream"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 44,
+      "layout": "incidents_table",
+      "section": 8,
+      "theme": "light",
+      "content_type": "optional",
+      "condition": "has_sustain",
+      "content": {
+        "titulo": "8. Squad Sustain",
+        "tag": "Chamados de Incidentes",
+        "intro": [
+          "O SLA define o tempo máximo de retorno do primeiro atendimento, com a análise técnica sobre a situação reportada e prazo para resolução; ou com a posição atual do chamado na fila de prioridades, caso o mesmo não seja o mais crítico da fila atual.",
+          "Por envolver um trabalho investigativo, caso a correção não seja possível de ser concluída dentro do SLA de primeiro atendimento, a Buildbox, dentro do SLA combinado, enviará a análise técnica do problema reportado e o prazo estimado para resolução.",
+          "Caso o limite de chamados do plano contratado seja atingido, o cliente poderá contratar pacotes de horas adicionais para atuação em novos chamados."
+        ],
+        "colunas": ["Criticidade", "Exemplo", "Créditos consumidos"],
+        "linhas": [
+          ["Crítico", "Sistema fora do ar ou impedindo acesso", "1"],
+          ["Urgente", "Problema em funcionalidades-chave", "1"],
+          ["Alto", "Bugs ou falhas não bloqueantes", "1"]
+        ]
+      }
+    },
+    {
+      "id": 45,
+      "layout": "improvements_table",
+      "section": 8,
+      "theme": "light",
+      "content_type": "optional",
+      "condition": "has_sustain",
+      "content": {
+        "titulo": "8. Squad Sustain",
+        "subtitulo": "Squad Sustain | Chamados de Melhorias",
+        "intro": [
+          "Conforme o plano contratado, a empresa terá um limite mensal de créditos para utilizar nas melhorias que priorizar. Exemplo: 20 créditos mensais podem ser utilizados em 4 melhorias P's (8 créditos), 1 melhorias M's (4 créditos) e 1 melhorias G's (8 créditos).",
+          "Caso o limite mensal de créditos seja totalmente utilizado, a atuação em novos chamados de melhorias precisará ser negociada pontualmente com a contratada, mediante a disponibilidade do time.",
+          "Desenvolvimento de features e módulos inteiros novos, não é suportado por nossos contratos de sustentação, demandando a alocação de um dos nossos Squads"
+        ],
+        "colunas": ["Tamanho", "Exemplos", "Créditos consumidos"],
+        "linhas": [
+          ["P", "Ajuste de layout em campo específico\nAjustes de texto, label ou mensagem\nInclusão de tooltip ou instrução", "2"],
+          ["M", "Novo filtro em tela de listagem no admin\nAjustar fluxo para tornar um campo opcional\nValidação condicional entre campos\nIntegração com serviço já existente", "4"],
+          ["G", "Novo endpoint com regra de negócio\nImplementação de nova tela\nRefatoração de componentes", "8"]
+        ]
+      }
+    },
+    {
+      "id": 46,
+      "layout": "content_bullets",
+      "section": 8,
+      "theme": "light",
+      "content_type": "optional",
+      "condition": "has_sustain",
+      "content": {
+        "titulo": "8. Squad Sustain",
+        "tag": "Compromisso",
+        "bullets": [
+          "SLA apurado com base no calendário civil (mensal), respeitando as expectativas colocadas na RFP.",
+          "Atendimento em horário comercial, das 9h às 18h, Segunda a Sexta-feira, com 1 hora de almoço",
+          "Painel de chamados com histórico e métricas",
+          "Um chamado por vez em tratativa, formato Kanban",
+          "Atuações em horários especiais mediante aprovação pela contratante das horas extra, com cobrança adicional no valor de R$285,50/hora ou controle de Banco de Horas para compensação dos profissionais alocados nas Squads.",
+          "Correções sempre homologadas antes de ir para Produção"
+        ]
+      }
+    },
+    {
+      "id": 47,
+      "layout": "squad_recommendation_card",
+      "section": 8,
+      "theme": "dark",
+      "content_type": "variable",
+      "content": {
+        "titulo": "Time de Projeto Sugerido",
+        "subtitulo": "Plano para o Squad Value Stream",
+        "plano": "{{vs_plano}}",
+        "descricao": "{{vs_descricao}}",
+        "justificativa": "{{vs_justificativa}}"
+      },
+      "_notes": "Sempre presente. O robô preenche com o plano recomendado (Start/Engage/Accelerate/Pro), descrição da composição e justificativa."
+    },
+    {
+      "id": 48,
+      "layout": "squad_recommendation_card",
+      "section": 8,
+      "theme": "light",
+      "content_type": "optional",
+      "condition": "has_sustain",
+      "content": {
+        "titulo": "Time de Projeto Sugerido",
+        "subtitulo": "Plano para o Squad Sustain",
+        "plano": "{{sustain_plano}}",
+        "descricao": "{{sustain_descricao}}",
+        "justificativa": "{{sustain_justificativa}}"
+      },
+      "_notes": "OPCIONAL — só se has_sustain. Plano recomendado (Essential/Tuning/Growth)."
+    },
+    {
+      "id": 49,
+      "layout": "section_divider",
+      "section": 9,
+      "theme": "dark",
+      "content_type": "fixed",
+      "content": {
+        "secao": "9",
+        "titulo": "Hypercare e Transição Operacional"
+      }
+    },
+    {
+      "id": 50,
+      "layout": "content_bullets",
+      "section": 9,
+      "theme": "dark",
+      "content_type": "fixed",
+      "content": {
+        "titulo": "9. Hypercare e Transição Operacional",
+        "tag": "Estratégia de Go-Live",
+        "bullets": [
+          "Go-live progressivo: entrada em Produção por módulos, não de forma simultânea passível de erros",
+          "Ambiente de Produção validado com dados reais em paralelo antes da virada",
+          "Checklist de prontidão: infraestrutura, integrações, treinamentos, dados migrados",
+          "Plano de rollback documentado caso necessário"
+        ]
+      }
+    },
+    {
+      "id": 51,
+      "layout": "content_bullets",
+      "section": 9,
+      "theme": "dark",
+      "content_type": "fixed",
+      "content": {
+        "titulo": "9. Hypercare e Transição Operacional",
+        "tag": "Período de hypercare pelo Squad Value Stream",
+        "bullets": [
+          "Duração de 7 a 15 dias após cada go-live de módulo",
+          "Squad Value Stream fica dedicada em regime de prontidão estendida para eventuais incidentes",
+          "Monitoramento proativo nos primeiros dias"
+        ]
+      }
+    },
+    {
+      "id": 52,
+      "layout": "content_bullets",
+      "section": 9,
+      "theme": "dark",
+      "content_type": "fixed",
+      "content": {
+        "titulo": "9. Hypercare e Transição Operacional",
+        "tag": "Transferência de conhecimento para o Squad Sustain",
+        "bullets": [
+          "Documentação técnica e operacional completa entregue",
+          "Transição do suporte via treinamento hands-on do Squad para o Squad Sustain",
+          "Runbooks de operação e troubleshooting"
+        ]
+      }
+    },
+    {
+      "id": 53,
+      "layout": "section_divider",
+      "section": 10,
+      "theme": "dark",
+      "content_type": "fixed",
+      "content": {
+        "secao": "10",
+        "titulo": "Diferenciais da Build"
+      }
+    },
+    {
+      "id": 54,
+      "layout": "content_paragraph",
+      "section": 10,
+      "theme": "light",
+      "content_type": "fixed",
+      "content": {
+        "titulo": "10. Diferenciais da Build",
+        "subtitulo_destaque": "Muito além da implementação: parceria de confiança para um processo crítico de negócio",
+        "paragrafos": [
+          "A Build não atua como fornecedora de sistemas, mas como parceira responsável por estruturar, implementar e sustentar soluções digitais em domínios críticos, onde o erro operacional, falta de governança ou decisões arquiteturais frágeis geram impacto direto no negócio.",
+          "Neste projeto, estamos diante de uma operação crítica de execução no ponto de venda, com uso intenso em campo, coleta de evidências, integrações com sistemas corporativos e necessidade de rastreabilidade ponta a ponta, com impacto direto na eficiência comercial e na relação com clientes estratégicos, além de ser uma ferramenta estratégica para a tomada de decisão.",
+          "Esse tipo de cenário exige mais do que capacidade de entrega: exige maturidade técnica, clareza arquitetural e responsabilidade sobre decisões de longo prazo."
+        ]
+      }
+    },
+    {
+      "id": 55,
+      "layout": "content_bullets",
+      "section": 10,
+      "theme": "light",
+      "content_type": "fixed",
+      "content": {
+        "titulo": "10. Diferenciais da Build",
+        "bullets": [
+          "A Build atua em contextos onde o risco operacional é alto, envolvendo múltiplas áreas, regras complexas, integrações críticas e exigências de auditoria e a nossa abordagem combina:\n  ○ Entendimento profundo de negócio\n  ○ Excelência técnica e de design de soluções\n  ○ Governança prática\n  ○ Visão de longo prazo"
+        ]
+      }
+    },
+    {
+      "id": 56,
+      "layout": "content_bullets",
+      "section": 10,
+      "theme": "light",
+      "content_type": "conditional",
+      "condition": "has_previous_experience",
+      "content": {
+        "titulo": "10. Diferenciais da Build",
+        "tag": "Experiência Prévia com o [CLIENTE]",
+        "intro": "{{experiencia_ano}} | {{experiencia_projeto}}",
+        "bullets": ["{{experiencia_bullet_1}}", "{{experiencia_bullet_2}}", "{{experiencia_bullet_3}}"]
+      },
+      "_notes": "CONDICIONAL — só aparece se has_previous_experience. Preencher com dados do relacionamento anterior."
+    },
+    {
+      "id": 57,
+      "layout": "content_bullets",
+      "section": 10,
+      "theme": "light",
+      "content_type": "conditional",
+      "condition": "has_previous_experience",
+      "content": {
+        "titulo": "10. Diferenciais da Build",
+        "tag": "Experiência Prévia com o [CLIENTE]",
+        "intro": "Por que isso importa para o projeto [PROJETO]?",
+        "bullets": [
+          "Já conhecemos contexto, áreas, dinâmica de operação e padrões de integração do ecossistema digital do [CLIENTE].",
+          "Menor curva de aprendizado e menor risco de desalinhamento, acelerando as primeiras entregas em Produção.",
+          "Mais previsibilidade: entramos com repertório real do que funciona e do que pode dar problema.",
+          "Parceria de longo prazo, foco em resultado: construímos confiança ao longo dos anos porque entregamos com previsibilidade, transparência e responsabilidade sobre a operação em Produção."
+        ]
+      },
+      "_notes": "CONDICIONAL — acompanha o slide anterior. [CLIENTE] e [PROJETO] serão substituídos."
+    },
+    {
+      "id": 58,
+      "layout": "content_bullets",
+      "section": 10,
+      "theme": "light",
+      "content_type": "fixed",
+      "content": {
+        "titulo": "10. Diferenciais da Build",
+        "tag": "Abordagem Consultiva Transformacional",
+        "bullets": [
+          "A Build atua como parceira estratégica, não apenas executora:\n  ○ Questiona requisitos ambíguos ou frágeis\n  ○ Explicita riscos técnicos e operacionais desde o início\n  ○ Propõe alternativas viáveis, considerando restrições reais do ambiente",
+          "A transformação é conduzida de forma estruturada e pragmática:\n  ○ Clareza entre estado atual (AS-IS) e estado futuro (TO-BE)\n  ○ Evolução progressiva, sem rupturas desnecessárias\n  ○ Preservação da estabilidade operacional durante a mudança",
+          "No contexto desta RFP, isso significa:\n  ○ Traduzir políticas comerciais em regras sistêmicas governáveis\n  ○ Reduzir dependência de exceções manuais e conhecimento tácito\n  ○ Estruturar uma solução sustentável frente à evolução do negócio"
+        ]
+      }
+    },
+    {
+      "id": 59,
+      "layout": "content_bullets",
+      "section": 10,
+      "theme": "light",
+      "content_type": "fixed",
+      "content": {
+        "titulo": "10. Diferenciais da Build",
+        "tag": "Parcerias de Longo Prazo",
+        "bullets": [
+          "A permanência da Build em clientes enterprise por múltiplos anos reflete um modelo de atuação baseado em confiança construída na prática e não apenas em contratos ou projetos pontuais.",
+          "Esses relacionamentos se sustentam porque a Build:\n  ○ Ajuda o cliente a enxergar consequências técnicas e operacionais antes que elas se tornem problemas\n  ○ Prioriza a saúde do ecossistema tecnológico no longo prazo, mesmo quando isso implica decisões mais difíceis no curto prazo\n  ○ Mantém uma postura flexível, madura e coloca o interesse do negócio e da operação do cliente acima de conveniências comerciais",
+          "**Exemplos de parcerias de longo prazo:**\n  ○ Grupo Petrópolis — 7 anos\n  ○ Lactalis — 2 anos\n  ○ Informa Markets — 4 anos\n  ○ B3 — 5 anos\n  ○ UNICAMP — 5 anos\n  ○ Estadão — 7 anos\n  ○ XP Investimentos — 5 anos\n  ○ PremieRpet — 3 anos"
+        ]
+      }
+    },
+    {
+      "id": 60,
+      "layout": "section_divider",
+      "section": 11,
+      "theme": "dark",
+      "content_type": "fixed",
+      "content": {
+        "secao": "11",
+        "titulo": "Considerações Finais"
+      }
+    },
+    {
+      "id": 61,
+      "layout": "content_bullets_subheadings",
+      "section": 11,
+      "theme": "dark",
+      "content_type": "fixed",
+      "content": {
+        "titulo": "11. Considerações Finais",
+        "grupos": [
+          {
+            "subtitulo": "Reforço do compromisso da Build",
+            "bullets": [
+              "A Build reafirma seu compromisso com a entrega de uma solução robusta, governável e sustentável, assumindo responsabilidade técnica e operacional sobre um domínio crítico para o [CLIENTE]."
+            ]
+          },
+          {
+            "subtitulo": "Visão de parceria estratégica",
+            "bullets": [
+              "Enxergamos este projeto como parte de uma parceria de longo prazo com o [CLIENTE], baseada em confiança, transparência e evolução contínua das soluções, acompanhando a estratégia e a complexidade do negócio ao longo do tempo."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 62,
+      "layout": "content_bullets_subheadings",
+      "section": 11,
+      "theme": "dark",
+      "content_type": "fixed",
+      "content": {
+        "titulo": "11. Considerações Finais",
+        "grupos": [
+          {
+            "subtitulo": "Próximos passos",
+            "bullets": [
+              "Caso selecionada para a próxima etapa, a Build está preparada avançar rapidamente para colocar em prática o plano de Implementação."
+            ]
+          },
+          {
+            "subtitulo": "Agradecimento",
+            "bullets": [
+              "Agradecemos a oportunidade de participar deste processo e ficamos à disposição para esclarecimentos técnicos ou aprofundamentos necessários."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 63,
+      "layout": "content_paragraph",
+      "section": null,
+      "theme": "green",
+      "content_type": "conditional",
+      "condition": "has_compromisso",
+      "content": {
+        "titulo": "Compromisso de Parceria com o [CLIENTE]",
+        "subtitulo_destaque": "Nosso compromisso é simples: se houver uma proposta equivalente com menor valor, a Build se compromete a revisar as condições comerciais",
+        "paragrafos": [
+          "para manter a melhor opção para o [CLIENTE], desde que a comparação seja feita sobre o mesmo escopo, premissas e nível de serviço.",
+          "Assim, garantimos que a decisão não será travada por preço, e sim por capacidade de entrega, qualidade e segurança para a operação."
+        ],
+        "bullets": [
+          "Válido para propostas comparáveis (mesmo escopo e premissas)",
+          "Revisão mediante apresentação da proposta concorrente",
+          "Sem impacto no nível de serviço, segurança e operação acordados"
+        ]
+      },
+      "_notes": "CONDICIONAL — só aparece se has_compromisso. [CLIENTE] será substituído."
+    },
+    {
+      "id": 64,
+      "layout": "content_long_text",
+      "section": null,
+      "theme": "dark",
+      "content_type": "fixed",
+      "content": {
+        "titulo": "Premissa",
+        "subtitulo": "Execução ágil com escopo controlado",
+        "paragrafos": [
+          "Esta proposta combina os ganhos de uma execução ágil (ciclos curtos, validações frequentes e transparência total) com a disciplina exigida por um projeto estratégico aprovado pela diretoria. Usamos sprints como método de execução dentro de um modelo de capacidade fixa: o que muda ao longo do tempo não é 'aumentar escopo', e sim a priorização do que entra na fila. Toda decisão é registrada, com impacto claro em prazo e entrega.",
+          "No início do projeto existe uma etapa estruturada de imersão e detalhamento do cenário, focada no entendimento profundo do contexto operacional do cliente: mapeamento das regras de negócio, tipos e variações de dados e documentos envolvidos, volumetria e sazonalidades, fluxo operacional atual, critérios de validação e exceção já praticados pelas equipes, e os requisitos de integração com sistemas internos. Nessa fase também definimos o padrão de observabilidade, rastreabilidade e o modelo de auditoria da plataforma.",
+          "É natural que o aprofundamento revele detalhes que não estavam evidentes nos materiais iniciais. Quando isso acontecer, tratamos de forma simples e transparente por meio de repriorização: simplificar um módulo, fatiar entregas, reordenar épicos e ajustar o que entra em cada sprint, sempre protegendo a qualidade das entregas e a confiança da equipe do cliente no sistema. Ao aceitar esta proposta, o cliente concorda com essa abordagem: entregar valor cedo com um MVP funcional e validável, evoluir a plataforma com governança, e manter a evolução contínua como processo, não como correção pontual."
+        ]
+      }
+    },
+    {
+      "id": 65,
+      "layout": "back_cover",
+      "section": null,
+      "theme": "dark",
+      "content_type": "fixed",
+      "content": {
+        "logo": "buildbox",
+        "tagline": "Building Impact, Driven by Purpose",
+        "enderecos": [
+          {
+            "pais": "Brazil",
+            "cidade": "Campinas - SP",
+            "endereco": "Rua Augusto César de Andrade, 1567 Nova R. Olimpíadas, 205 - Vila Olímpia, São Paulo -"
+          },
+          {
+            "pais": "Brazil",
+            "cidade": "São Paulo - SP",
+            "endereco": "SP, 04551-000"
+          },
+          {
+            "pais": "United States",
+            "cidade": "Troy - Michigan",
+            "endereco": "2945 Cedar Ridge Drive 48084"
+          }
+        ],
+        "ano": "2026"
+      }
+    }
+  ]
+}

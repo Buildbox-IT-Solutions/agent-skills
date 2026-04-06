@@ -1,49 +1,91 @@
 # Buildbox — Narrativa e Regras de Coesão
-**Versão:** 2.0 | **Escopo:** Arco narrativo por seção, regras de coesão, Documento Atômico
+**Versão:** 3.0 | **Escopo:** Arco narrativo por seção, regras de coesão, Documento Atômico
 
 ---
 
-## Proposta Técnica — Arco Narrativo
+## Proposta Técnica — Arco Narrativo (11 Seções)
 
-A proposta técnica conta uma história em sequência lógica. Cada seção constrói sobre a anterior. O decisor deve conseguir entender o projeto lendo apenas o sumário executivo — mas cada capítulo adiciona profundidade.
+A proposta técnica conta uma história em 11 seções. Cada seção constrói sobre a anterior. O decisor deve conseguir entender o projeto lendo apenas o Sumário Executivo — mas cada capítulo adiciona profundidade.
 
 ```
-Sumário Executivo
-  Contexto → Visão → Abordagem → Execução → Resultados
+Capa
+  Cliente, Projeto, Data
+  ↓
+1. Sumário Executivo (slides variáveis)
+  Contexto → Visão da Build → Abordagem → Estratégia → Resultados → Compromisso
   [O decisor lê só isso e já entende o projeto inteiro]
   ↓
-Contexto e Objetivos
-  Demonstrar que a Buildbox entendeu profundamente o cenário.
+2. Contexto e Objetivos (slides variáveis)
   AS-IS detalhado → objetivos de negócio → objetivos técnicos
   [Do problema para o que precisa mudar]
   ↓
-Arquitetura e Épicos
-  Mostrar competência técnica e visão de solução.
-  Abordagem macro → lista de épicos → detalhamento por épico
+3. Arquitetura e Épicos (slides variáveis)
+  Diagrama de arquitetura → lista de épicos
   [Do "o quê" para o "como"]
   ↓
-Governança e Riscos
-  Transmitir controle e previsibilidade.
-  Metodologia → gestão de riscos → comunicação → artefatos
-  [Reduzir percepção de risco do decisor]
+4. Governança de Projeto (slides FIXOS)
+  Modelo de governança → gestão de riscos → comunicação → tabela → artefatos
+  [Transmitir controle e previsibilidade]
   ↓
-Plano de Implementação
-  O coração operacional — cronograma, sprints, premissas.
-  Sprints → épicos referenciados → entregas por sprint
-  [Épicos e sprints DEVEM ser idênticos ao Atômico]
+5. Estratégia de Testes e Qualidade (slides FIXOS)
+  Estratégia → metodologias → homologação
+  [Qualidade como pilar]
   ↓
-Time de Projeto
-  Justificar a composição do squad e o plano escolhido.
-  [Pessoas por trás das entregas]
+6. Estratégia de Entregas Parciais (slides FIXOS, troca [CLIENTE])
+  Conceito → benefícios → redução de risco
+  [ROI antecipado, feedback real]
   ↓
-Diferenciais e Mensagens-Chave
-  Por que a Buildbox e não outro fornecedor.
-  [Diferenciais ESPECÍFICOS ao contexto, nunca genéricos]
+7. Plano de Implementação e Cronograma (slides variáveis)
+  Premissas → sprint cards (1 por sprint) → evoluções roadmap (opcional) → sustain (opcional)
+  [O coração operacional]
   ↓
-Considerações Finais
-  Fechar com compromisso e próximos passos.
-  [RESGATA mensagens do Atômico — NUNCA cria mensagens novas]
+8. Time de Projeto (slides FIXOS + variáveis)
+  Explicação squads (fixo) → infográfico VS (fixo) → detalhes VS (fixo)
+  → [bloco Sustain: infográfico + detalhes + tabelas] (OPCIONAL)
+  → recomendação VS (variável) → recomendação Sustain (opcional)
+  [Pessoas e planos por trás das entregas]
+  ↓
+9. Hypercare e Transição Operacional (slides FIXOS)
+  Go-live → hypercare → transferência para sustain
+  [Pós-entrega coberto]
+  ↓
+10. Diferenciais da Build (slides FIXOS, troca [CLIENTE]/[PROJETO])
+  Posicionamento → abordagem → experiência prévia (condicional) → consultiva → parcerias
+  [Por que a Buildbox e não outro fornecedor]
+  ↓
+11. Considerações Finais (slides FIXOS, troca [CLIENTE])
+  Compromisso → parceria → próximos passos → agradecimento
+  ↓
+Encerramento
+  Compromisso comercial (CONDICIONAL) → Premissa (fixo) → Contracapa (fixo)
 ```
+
+---
+
+## Tipos de Slide
+
+| Tipo | O que significa | Ação do gerador |
+|------|----------------|-----------------|
+| **FIXO** | Texto idêntico em todas as propostas | Copiar literal do golden template |
+| **VARIÁVEL** | Gerado pelo robô a partir do Atômico | Preencher com dados do Atômico |
+| **OPCIONAL** | Depende de flag da oportunidade | Incluir se condition = true, omitir se false |
+| **CONDICIONAL** | Depende de contexto do cliente | Incluir se condition = true |
+
+### Condições
+
+| Flag | Controla |
+|------|----------|
+| `has_sustain` | Bloco sustain (infográfico, detalhes, tabelas, recomendação) |
+| `has_roadmap_extras` | Slide de evoluções de roadmap pós-MVP |
+| `has_previous_experience` | Slides de experiência prévia com o cliente |
+| `has_compromisso` | Slide de compromisso de revisão comercial |
+
+### Substituições em slides fixos
+
+Mesmo em slides fixos, substituir:
+- `[CLIENTE]` → nome do cliente
+- `[PROJETO]` → nome do projeto
+- `[ANO]` → ano atual
 
 ---
 
@@ -85,39 +127,45 @@ Squad e investimento
 Closing: UMA mensagem + próximo passo concreto
 ```
 
-Cada slide tem uma mensagem. O decisor pode entrar no meio e entender.
-
 ---
 
-## 7 Regras de Coesão
+## 9 Regras de Coesão
 
 ### Regra 1 — Fonte única de verdade
 Todo fato é definido UMA VEZ no Atômico. Slides derivam do Atômico — nunca criam fatos novos.
 > **Quem valida:** `revisor-coesao`
 
 ### Regra 2 — Terminologia canônica
-Se o Atômico define "Q4P", toda ocorrência usa "Q4P". Sem variações, sem sinônimos, sem abreviações não documentadas.
+Se o Atômico define "Q4P", toda ocorrência usa "Q4P". Sem variações, sem sinônimos.
 > **Quem valida:** `revisor-coesao`
 
 ### Regra 3 — Épicos são imutáveis
-`items[]` do slide de lista de épicos = `tags[]` de todos os entries de timeline. Mesmo nome, mesma grafia.
+A lista de épicos no slide de seção 3 (formato "Épico [N]. [Nome]") = `epicos_relacionados` de todos os sprint cards (formato "E[N] - [Nome]"). Mesmo nome, mesma grafia.
 > **Quem valida:** `revisor-coesao`
 
 ### Regra 4 — Sprints referenciam épicos pelo nome exato
-`tags[]` de cada sprint = nome exato da lista canônica. Nenhum sinônimo, abreviação ou reformulação.
+`epicos_relacionados` de cada sprint card usa formato "E[N] - [Nome]" com o nome exato da lista canônica. Nenhum sinônimo.
 > **Quem valida:** `revisor-coesao`
 
 ### Regra 5 — Valores numéricos consistentes
-Investimento mensal × duração = total. Idênticos entre técnica e comercial quando ambas existem.
+Investimento mensal x duração = total. Idênticos entre técnica e comercial quando ambas existem.
 > **Quem valida:** `revisor-coesao`
 
 ### Regra 6 — Mensagens-chave são resgatadas, não criadas
-O slide de mensagens-chave e o closing reforçam o que já foi dito no Atômico Parte 2. Nunca inventam.
+Os slides de considerações finais reforçam o que já foi dito no Atômico Parte 2. Nunca inventam.
 > **Quem valida:** `revisor-estrategico`
 
 ### Regra 7 — Premissas são as mesmas
 Técnica e comercial derivam das mesmas premissas do Atômico. Podem diferir em nível de detalhe, nunca em substância.
 > **Quem valida:** `revisor-viabilidade`
+
+### Regra 8 — Slides fixos são intocáveis
+Slides com `content_type: "fixed"` no template são copiados literal. Só substituir [CLIENTE], [PROJETO], [ANO].
+> **Quem valida:** `revisor-coesao`
+
+### Regra 9 — Sprint cards por sprint, não por épico
+Cada sprint card representa uma sprint (quinzenal). Uma sprint pode cobrir partes de múltiplos épicos.
+> **Quem valida:** `revisor-coesao`
 
 ---
 
@@ -132,7 +180,7 @@ Técnica e comercial derivam das mesmas premissas do Atômico. Podem diferir em 
 - Mapeamento sprint → épicos
 - Stack tecnológico (termos exatos do cliente)
 - Premissas
-- Flags condicionais (compromisso, experiência prévia, exibir investimento)
+- Flags condicionais (has_sustain, has_roadmap_extras, has_previous_experience, has_compromisso)
 
 ### Parte 2 — Análise Estratégica
 - Contexto real do cliente (integra visão técnica + visão de produto)
@@ -147,21 +195,29 @@ Para cada seção: o que comunicar, quais fatos da Parte 1 usar, como conecta co
 
 ---
 
-## Formato do content_json
+## Formato do content_json (v2)
 
-O JSON de output usa um array de slides com primitivos de layout:
+O JSON de output usa um array de slides com layouts do catálogo Turing v2:
 
 ```json
 {
-  "type": "tecnica|comercial|executiva",
-  "briefing": {
-    "conditional": { "compromisso": false, "experiencia_previa": false, "exibir_investimento": false },
-    "squads": []
-  },
+  "type": "tecnica",
+  "client": "Nome do Cliente",
+  "project": "Nome do Projeto",
+  "slug": "slug-do-cliente",
+  "generated_at": "2026-04-01",
   "slides": [
-    { "key": "nome_livre", "layout": "um_dos_8_primitivos", "data": { ... } }
+    {
+      "id": 1,
+      "layout": "cover",
+      "section": null,
+      "theme": "dark",
+      "content": { "tipo_proposta": "Proposta Técnica", "cliente": "...", "projeto": "...", "data": "..." }
+    }
   ]
 }
 ```
 
-**Por que este formato:** O `key` é semântico e livre — se a proposta evoluir e uma seção deixar de existir ou mudar de nome, basta alterar o objeto no array. Nenhum schema externo quebra. Os 8 layouts (`cover`, `bullets`, `text`, `two_col`, `timeline`, `squad`, `investment`, `closing`) são primitivos estáveis do renderer Turing.
+**Por que este formato:** Cada slide tem `id` sequencial, `layout` do catálogo, `section` para agrupamento, `theme` para aparência visual, e `content` com os dados semânticos. O renderer Turing interpreta layout + theme para decidir a renderização.
+
+Consultar `references/json-schema-spec.md` para especificação completa dos layouts e campos.

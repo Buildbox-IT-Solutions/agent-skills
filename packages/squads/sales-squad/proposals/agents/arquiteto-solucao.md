@@ -113,21 +113,30 @@ Separar em dois blocos:
 
 ## 6. Kit de Diagramas
 
-Com base na complexidade, recomendar um kit e produzir a descrição textual de cada diagrama:
+Com base na complexidade, recomendar um kit e produzir **descrição textual** de cada diagrama (o código D2 é gerado automaticamente pelo `gerador-diagrama-c4` na ETAPA 3b):
 
 **Kit Enxuto** (BX Start, 2-4 meses, sem integrações complexas):
 - Contexto + Contêineres
 
 **Kit Intermediário** (BX Engage, 4-8 meses, 1-2 integrações enterprise):
-- Contexto + Contêineres + Componentes + Deployment
+- Contexto + Contêineres + Componentes + Fluxo de Integrações
 
 **Kit Robusto** (BX Accelerate/Pro, 8+ meses, múltiplas integrações, operação crítica):
-- Contexto + Contêineres + Componentes + Deployment por ambiente + Integrações + Resiliência + Segurança
+- Contexto + Contêineres + Componentes + Deployment + Integrações
 
-Para cada diagrama recomendado:
+Para cada diagrama recomendado, produzir:
 - O que aparece (elementos)
 - O que flui entre os blocos e como (protocolos, dados)
 - O que o diagrama comunica ao decisor (mensagem)
+
+**NÃO** é necessário incluir código de diagrama no assessment. O `gerador-diagrama-c4` (ETAPA 3b) gera o código D2 automaticamente a partir da descrição textual acima.
+
+**Referência:** A ferramenta de diagramação é D2 (d2lang.com). Ver `references/d2-architecture-reference.md` para sintaxe e paleta Buildbox.
+
+**Regras para a descrição:**
+- Max 15 elementos por diagrama — se ultrapassar, recomendar divisão
+- Textos em português, descrições com no máximo 60 caracteres
+- Relações sempre com protocolo/tecnologia (ex: "API REST", "HTTPS", "TCP/SQL")
 
 ---
 

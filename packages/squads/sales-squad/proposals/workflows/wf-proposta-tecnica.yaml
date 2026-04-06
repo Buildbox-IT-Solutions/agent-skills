@@ -44,8 +44,21 @@ workflow:
       depends_on: [phase_2]
       skip_if: "squad == BX Start AND integracoes == 0 AND duracao_meses <= 3"
       outputs: {assessment_arquitetural: markdown, assessment_produto: markdown}
+      persist:
+        - "output/{slug}/assessment_arquitetural_{slug}.md"
+        - "output/{slug}/assessment_produto_{slug}.md"
       checkpoint:
         user_validation: "Apresentar resumo consolidado — aguardar aprovação"
+
+    - id: phase_3b
+      name: "Gerar diagramas C4"
+      agent: gerador-diagrama-c4
+      task: gerar-diagramas-c4.md
+      depends_on: [phase_3]
+      skip_if: "assessment_arquitetural is null"
+      renderer: "d2 --theme 200 --layout elk → rsvg-convert (PNG transparente)"
+      prerequisites: ["d2 (brew install d2)", "librsvg (brew install librsvg)"]
+      outputs: {diagrams_manifest: json}
 
     - id: phase_4
       name: "Documento Atômico"
@@ -68,9 +81,21 @@ workflow:
       name: "Content JSON técnico"
       agent: gerador-content-json
       task: gerar-content-json.md
-      depends_on: [phase_4b]
-      inputs: {tipo: "tecnica"}
+      depends_on: [phase_4b, phase_3b]
+      inputs: {tipo: "tecnica", diagrams_manifest: "output/{slug}/diagrams/diagrams_manifest.json"}
       outputs: {content_json: json}
+
+    - id: phase_5b
+      name: "Sprint planning"
+      agent: gerador-sprint-cards
+      task: gerar-sprint-cards.md
+      depends_on: [phase_5]
+      outputs:
+        sprint_cards_json: json
+        sprint_planning_md: markdown
+      persist:
+        - "output/{slug}/sprint_cards_{slug}.json"
+        - "output/{slug}/sprint_planning_{slug}.md"
 
     - id: phase_6
       name: "Review gate"

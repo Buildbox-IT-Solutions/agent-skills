@@ -1,0 +1,167 @@
+direction: right
+
+# --- ETAPA 0-2: Coleta ---
+e0: {
+  label: "ETAPA 0\nColeta inicial\n(nome, slug)"
+  style.fill: "#FF8C42"
+  style.stroke: "#d6732f"
+  style.font-color: "#ffffff"
+  style.font-size: 14
+  style.border-radius: 10
+  style.bold: true
+}
+
+e1: {
+  label: "ETAPA 1\nanalista-briefing\nAnalise estruturada"
+  style.fill: "#3EB489"
+  style.stroke: "#2d8a6a"
+  style.font-color: "#ffffff"
+  style.font-size: 14
+  style.border-radius: 10
+}
+
+e2: {
+  label: "ETAPA 2\nConfirmacoes P1-P4\n(squad, sustain, cronograma)"
+  style.fill: "#FF8C42"
+  style.stroke: "#d6732f"
+  style.font-color: "#ffffff"
+  style.font-size: 14
+  style.border-radius: 10
+  style.bold: true
+}
+
+# --- ETAPA 3: Assessments paralelos ---
+e3: {
+  label: "ETAPA 3 — Assessments"
+  style.fill: "#f0f4f8"
+  style.stroke: "#3EB489"
+  style.font-color: "#2d8a6a"
+  style.font-size: 13
+  style.border-radius: 12
+
+  arq: {
+    label: "arquiteto-solucao\n6 secoes tecnicas"
+    style.fill: "#3EB489"
+    style.stroke: "#2d8a6a"
+    style.font-color: "#ffffff"
+    style.font-size: 12
+    style.border-radius: 8
+  }
+
+  prod: {
+    label: "especialista-produto\n5 secoes produto"
+    style.fill: "#3EB489"
+    style.stroke: "#2d8a6a"
+    style.font-color: "#ffffff"
+    style.font-size: 12
+    style.border-radius: 8
+  }
+}
+
+e3b: {
+  label: "ETAPA 3b\ngerador-diagrama-c4\nD2 → PNG transparente"
+  style.fill: "#3EB489"
+  style.stroke: "#2d8a6a"
+  style.font-color: "#ffffff"
+  style.font-size: 12
+  style.border-radius: 10
+}
+
+# --- ETAPA 4: Atomico ---
+e4: {
+  label: "ETAPA 4\ngerador-atomico\nFonte unica de verdade"
+  style.fill: "#FF8C42"
+  style.stroke: "#d6732f"
+  style.font-color: "#ffffff"
+  style.font-size: 14
+  style.border-radius: 10
+  style.bold: true
+}
+
+e4b: {
+  label: "ETAPA 4b\ngerador-resumo\nresumo_{slug}.md"
+  style.fill: "#3EB489"
+  style.stroke: "#2d8a6a"
+  style.font-color: "#ffffff"
+  style.font-size: 12
+  style.border-radius: 10
+}
+
+# --- ETAPA 5: Content JSON ---
+e5: {
+  label: "ETAPA 5\ngerador-content-json\ncontent_{slug}_turing.json"
+  style.fill: "#3EB489"
+  style.stroke: "#2d8a6a"
+  style.font-color: "#ffffff"
+  style.font-size: 14
+  style.border-radius: 10
+}
+
+e5b: {
+  label: "ETAPA 5b\ngerador-sprint-cards\nsprint_planning_{slug}.md"
+  style.fill: "#3EB489"
+  style.stroke: "#2d8a6a"
+  style.font-color: "#ffffff"
+  style.font-size: 12
+  style.border-radius: 10
+}
+
+# --- ETAPA 6: Review Gate ---
+e6: {
+  label: "ETAPA 6 — Review Gate"
+  style.fill: "#f0f0ff"
+  style.stroke: "#7B61FF"
+  style.font-color: "#5a3fbe"
+  style.font-size: 13
+  style.border-radius: 12
+
+  rc: {
+    label: "revisor-coesao\nEpicos, valores, JSON"
+    style.fill: "#7B61FF"
+    style.stroke: "#5a3fbe"
+    style.font-color: "#ffffff"
+    style.font-size: 11
+    style.border-radius: 8
+  }
+
+  re: {
+    label: "revisor-estrategico\nRubrica 28 pts"
+    style.fill: "#7B61FF"
+    style.stroke: "#5a3fbe"
+    style.font-color: "#ffffff"
+    style.font-size: 11
+    style.border-radius: 8
+  }
+
+  rv: {
+    label: "revisor-viabilidade\n5 lenses"
+    style.fill: "#7B61FF"
+    style.stroke: "#5a3fbe"
+    style.font-color: "#ffffff"
+    style.font-size: 11
+    style.border-radius: 8
+  }
+}
+
+# --- ETAPA 7: Publicar ---
+e7: {
+  label: "ETAPA 7\npublicador-deck\noutput/{slug}/"
+  style.fill: "#4da6ff"
+  style.stroke: "#3a8ad6"
+  style.font-color: "#ffffff"
+  style.font-size: 14
+  style.border-radius: 10
+}
+
+# --- Conexoes ---
+e0 -> e1: "" {style.stroke: "#888888"}
+e1 -> e2: "" {style.stroke: "#888888"}
+e2 -> e3: "" {style.stroke: "#888888"}
+e3 -> e3b: "assessment" {style.stroke: "#3EB489"; style.font-size: 11; style.font-color: "#666666"}
+e3 -> e4: "assessments" {style.stroke: "#3EB489"; style.font-size: 11; style.font-color: "#666666"}
+e4 -> e4b: "" {style.stroke: "#888888"}
+e4b -> e5: "Atomico" {style.stroke: "#3EB489"; style.font-size: 11; style.font-color: "#666666"}
+e3b -> e5: "manifesto" {style.stroke: "#3EB489"; style.font-size: 11; style.font-color: "#666666"; style.stroke-dash: 5}
+e5 -> e5b: "" {style.stroke: "#888888"}
+e5 -> e6: "content JSON" {style.stroke: "#7B61FF"; style.font-size: 11; style.font-color: "#666666"}
+e6 -> e7: "aprovado" {style.stroke: "#4da6ff"; style.font-size: 11; style.font-color: "#666666"}

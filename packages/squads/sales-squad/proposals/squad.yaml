@@ -3,8 +3,10 @@ version: "3.1.0"
 short-title: "Buildbox Proposals Squad"
 description: |
   Motor de geração de propostas técnicas, comerciais e executivas da Buildbox.
-  Pipeline de 10 agents com assessment arquitetural e de produto em paralelo.
-  Saída: content JSON para o Turing, Documento Atômico e resumo de oportunidade.
+  Pipeline de 12 agents com assessment arquitetural e de produto em paralelo,
+  geração de diagramas C4, sprint cards e review gate com 3 revisores.
+  Sub-comandos standalone: assessment, diagrama, sprint-cards.
+  Saída: content JSON para o Turing, Documento Atômico, resumo de oportunidade e diagramas C4.
   Inclui resume capability via STATE.md por execução.
 
 author: "Buildbox"
@@ -34,6 +36,8 @@ components:
     - gerador-atomico.md
     - gerador-resumo-oportunidade.md
     - gerador-content-json.md
+    - gerador-diagrama-c4.md
+    - gerador-sprint-cards.md
     - publicador-deck.md
     # Tier 2 — Revisão
     - revisor-coesao.md
@@ -51,6 +55,8 @@ components:
     - revisar-coesao.md
     - revisar-estrategia.md
     - revisar-viabilidade.md
+    - gerar-diagramas-c4.md
+    - gerar-sprint-cards.md
 
   workflows:
     - wf-proposta-completa.yaml

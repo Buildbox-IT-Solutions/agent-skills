@@ -18,7 +18,8 @@ Saida:
   - campo: assessment_arquitetural
     tipo: markdown
     destino: gerador-atomico
-    persistido: false
+    persistido: true
+    path: "output/{slug}/assessment_arquitetural_{slug}.md"
 
 Checklist:
   - "[ ] 6 seções canônicas presentes"

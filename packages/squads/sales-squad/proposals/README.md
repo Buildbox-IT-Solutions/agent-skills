@@ -1,7 +1,7 @@
 # proposals — Buildbox Proposal Engine v3.1
 
 Squad de geração de propostas técnicas, comerciais e executivas da Buildbox para Claude Code.
-Pipeline de 10 agents com assessment arquitetural e de produto em paralelo, review gate com 3 revisores e resume capability entre sessões.
+Pipeline de 12 agents com assessment arquitetural e de produto em paralelo, diagramas C4 em D2, review gate com 3 revisores e resume capability entre sessões.
 
 ## Quick Start
 
@@ -22,22 +22,14 @@ Depois, em qualquer pasta no Claude Code:
 
 Transforma um briefing de cliente em propostas estruturadas com validações de qualidade em múltiplas camadas.
 
-```
-briefing
-  → analista-briefing (análise estruturada)
-  → [arquiteto-solucao + especialista-produto] (paralelo)
-  → gerador-atomico (fonte única de verdade — aprovação obrigatória)
-  → gerador-resumo-oportunidade
-  → gerador-content-json (array de slides para o Turing)
-  → [revisor-coesao + revisor-estrategico + revisor-viabilidade] (review gate paralelo)
-  → publicador-deck
-  → output/{slug}/
-```
+![Pipeline](docs/diagrams/pipeline.png)
 
-**Saída:** 3 arquivos em `output/{cliente_slug}/`:
+**Saída:** artefatos em `output/{cliente_slug}/`:
 - `content_{slug}_turing.json` — input para o Turing (web renderer)
 - `atomico_{slug}.md` — fonte única de verdade
 - `resumo_{slug}.md` — brief da oportunidade com metadados YAML
+- `sprint_planning_{slug}.md` — cronograma detalhado para review
+- `diagrams/` — diagramas C4 em D2/SVG/PNG + manifesto
 
 ## Interações obrigatórias com o usuário
 
@@ -63,7 +55,9 @@ O estado é persistido em `output/{slug}/STATE.md` e atualizado a cada fase conc
 
 ## Agents
 
-### Tier 1 — Geração (7)
+![Agents](docs/diagrams/agents.png)
+
+### Tier 1 — Geração (9)
 
 | Agent | Responsabilidade |
 |---|---|
@@ -72,8 +66,10 @@ O estado é persistido em `output/{slug}/STATE.md` e atualizado a cada fase conc
 | `especialista-produto` | Assessment de produto com 5 seções — outcomes, hipótese, jornada UX |
 | `gerador-atomico` | Integra assessments, resolve divergências, produz Documento Atômico |
 | `gerador-resumo-oportunidade` | Gera `resumo_{slug}.md` com YAML frontmatter para base de conhecimento |
-| `gerador-content-json` | Transforma Atômico em array de slides com 8 layouts primitivos |
-| `publicador-deck` | Salva os 3 artefatos em `output/{slug}/` e finaliza STATE.md |
+| `gerador-diagrama-c4` | Gera diagramas C4 em D2 com estética Buildbox (PNG transparente) |
+| `gerador-sprint-cards` | Sprint planning detalhado com cards por sprint |
+| `gerador-content-json` | Transforma Atômico em array de slides com 17 layouts primitivos |
+| `publicador-deck` | Salva artefatos em `output/{slug}/` e finaliza STATE.md |
 
 ### Tier 2 — Revisão (3)
 
@@ -90,8 +86,8 @@ proposals/
 ├── squad.yaml              ← Manifesto Buildbox Squad (padrão reutilizável)
 ├── SKILL.md                ← Metadata e triggers da skill
 ├── install.sh              ← Script de instalação
-├── agents/                 ← 10 agents (7 geração + 3 revisão)
-├── tasks/                  ← 10 definições atômicas de tasks (input/output/checklist)
+├── agents/                 ← 12 agents (9 geração + 3 revisão)
+├── tasks/                  ← 12 definições atômicas de tasks (input/output/checklist)
 ├── workflows/              ← Fluxos declarativos YAML com fases e checkpoints
 │   ├── wf-proposta-completa.yaml
 │   ├── wf-proposta-tecnica.yaml
@@ -100,22 +96,30 @@ proposals/
 ├── checklists/             ← Quality gates declarativos
 │   ├── checklist-atomico.md    ← PROPOSALS-CL-001: gate antes do content JSON
 │   └── output-quality.md       ← PROPOSALS-CL-002: gate final (3 revisores)
-├── commands/               ← 4 slash commands (orquestradores)
+├── commands/               ← 7 slash commands (4 principais + 3 sub-commands)
 ├── config/
 │   └── config.yaml         ← Tiers, handoffs, skip conditions, resume config
-├── references/             ← 6 knowledge files (squads, preços, ICP, narrativa...)
-├── templates/              ← Templates reutilizáveis
-└── content_examples/       ← Exemplo fictício de content JSON
+├── references/             ← 8 knowledge files (squads, preços, ICP, narrativa, D2...)
+├── templates/              ← Templates reutilizáveis (golden template v2)
+├── content_examples/       ← Exemplo fictício de content JSON (v5, schema v2)
+└── docs/diagrams/          ← Diagramas do projeto (pipeline, agents, output)
 ```
 
 ### Output por execução
+
+![Output](docs/diagrams/output-structure.png)
 
 ```
 output/{cliente_slug}/
 ├── STATE.md                        ← Estado da execução (resume capability)
 ├── content_{slug}_turing.json      ← Input para o Turing
 ├── atomico_{slug}.md               ← Fonte única de verdade
-└── resumo_{slug}.md                ← Brief da oportunidade
+├── resumo_{slug}.md                ← Brief da oportunidade
+├── sprint_planning_{slug}.md       ← Cronograma para review
+├── sprint_cards_{slug}.json        ← Sprint cards isolados
+├── assessment_arquiteto_{slug}.md  ← Assessment técnico
+├── assessment_produto_{slug}.md    ← Assessment de produto
+└── diagrams/                       ← Diagramas C4 (D2/SVG/PNG + manifesto)
 ```
 
 ## Instalação
@@ -130,9 +134,9 @@ Instala em:
 
 | O que | Onde |
 |---|---|
-| 10 agents | `~/.claude/agents/` |
-| Skill + 6 references | `~/.claude/skills/buildbox-proposals/` |
-| 4 commands | `~/.claude/commands/` |
+| 12 agents | `~/.claude/agents/` |
+| Skill + 8 references | `~/.claude/skills/buildbox-proposals/` |
+| 7 commands | `~/.claude/commands/` |
 
 ### Por projeto
 

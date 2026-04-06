@@ -59,13 +59,26 @@ INVESTIMENTO VALUE STREAM: R$ [mensal]/mês × [N] meses = R$ [total]
 INVESTIMENTO SUSTAIN: R$ [mensal]/mês × [N] meses = R$ [total] (ou "não incluído")
 
 ÉPICOS (lista canônica — nomes IMUTÁVEIS, validados pelo arquiteto):
-  1. [Nome exato]
-  2. [Nome exato]
+
+  Épico 1. [Nome curto e conceitual]
+  - [capacidade/responsabilidade em lowercase, sem ponto final]
+  - [use parênteses para qualificar ou listar exemplos inline]
+  - [4-5 bullets por épico]
+  - [tom técnico-consultivo: escopo sem detalhe de implementação]
+
+  Épico 2. [Nome curto e conceitual]
+  - [idem]
   ...
 
+  Regras:
+  - Cada bullet descreve uma CAPACIDADE ou RESPONSABILIDADE, não uma task ou user story
+  - Não numere os bullets
+  - Referências a sistemas ou tecnologias entre parênteses no final do bullet
+  - Nomes de épicos são canônicos e imutáveis — usados em sprint cards, roadmap e revisões
+
 MAPEAMENTO SPRINT → ÉPICO:
-  Sprint 1-2: [épico(s)]
-  Sprint 3-4: [épico(s)]
+  Sprint 1-2: E[N] - [épico(s)]
+  Sprint 3-4: E[N] - [épico(s)]
   ...
 
 STACK TECNOLÓGICO: [termos exatos usados pelo cliente e confirmados pelo arquiteto]
